@@ -1075,7 +1075,8 @@
         "audio": "Audio",
         "gif": "GIF",
         "file": "File",
-        "storyMention": "Story mention"
+        "storyMention": "Story mention",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -1127,6 +1128,7 @@
     "sources": {
       "direct": "Direct",
       "comments": "Comments",
+      "liveComments": "Livestream comments",
       "ads": "Ads",
       "fbLeadAd": "FB Lead Ad",
       "inboundMessage": "Inbound Message",
@@ -1868,7 +1870,8 @@
       "audio": "Audio",
       "gif": "GIF",
       "file": "File",
-      "storyMention": "Story mention"
+      "storyMention": "Story mention",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Last month"
@@ -3814,7 +3817,8 @@
       "pipeline": "Pipelines",
       "moreOptions": "More options",
       "findPlacesNearMe": "Find places near me",
-      "callPhoneNumber": "Call Phone Number"
+      "callPhoneNumber": "Call Phone Number",
+      "copyText": "Copy Text"
     },
     "externalRequest": {
       "errors": {
@@ -4149,6 +4153,12 @@
       "invalidForCountry": "This isn't a valid phone number for {country}.",
       "needsCountry": "Pick the country, or start the number with + and the country code.",
       "invalidInternational": "This isn't a valid international phone number."
+    },
+    "copyText": {
+      "textLabel": "Text to copy",
+      "limitHint": "Up to {max} characters after variables are filled in.",
+      "fallbackHint": "On channels that cannot copy text, the contact receives this text as a reply instead.",
+      "viewerTitle": "Copies this text"
     }
   },
   "folders": {
@@ -5021,9 +5031,6 @@
     "description": "The page you're looking for doesn't exist or may have been moved.",
     "backToHome": "Back to homepage"
   },
-  "editProfile": {
-    "title": "Edit Profile"
-  },
   "messages": {
     "timeAgo": {
       "now": "now",
@@ -5238,6 +5245,7 @@
     "savedReplyImagesNotSentHere": "Images won't be sent here",
     "invalidPhoneNumber": "This isn't a valid phone number. Include the country code, for example +1.",
     "buttonCallPhoneNumberUnsupported": "This button cannot call a phone number here. Choose another action.",
+    "buttonCopyTextUnsupported": "This button cannot copy text here. Choose another action.",
     "paymentRequest": {
       "title": "Payment request",
       "cardEnding": "Card ending {lastFourDigits}",
@@ -6680,6 +6688,8 @@
       "productOrdered": "Product Ordered",
       "contactReferredANewContact": "Contact Referred A New Contact",
       "contactReferredExistingContact": "Contact Referred Existing Contact",
+      "contactBlockedBot": "Contact Blocked The Bot",
+      "contactUnblockedBot": "Contact Unblocked The Bot",
       "callRecorded": "Call Recorded",
       "callTranscribed": "Call Transcribed",
       "anyProduct": "Any product",
@@ -11817,6 +11827,117 @@
       "failed": "Couldn't create the booking link.",
       "noCalendars": "No appointment calendars yet.",
       "manageCalendars": "Manage appointment calendars"
+    }
+  },
+  "templateStore": {
+    "title": "Template store",
+    "description": "Templates approved for the public store. Each template appears in the categories you choose.",
+    "add": "Add",
+    "addCategory": "Add category",
+    "renameCategory": "Rename",
+    "editCategories": "Edit categories",
+    "templateId": "Template ID",
+    "template": "Template",
+    "categories": "Categories",
+    "categoriesPlaceholder": "No category",
+    "close": "Close",
+    "removeChip": "Remove {name}",
+    "categoriesHint": "Optional. Without a category the template only shows under “All”.",
+    "noCategoriesYet": "No categories yet.",
+    "added": "Template added to the store",
+    "updated": "Categories updated",
+    "removed": "Template removed from the store",
+    "removeError": "Could not remove the template",
+    "removeTitle": "Remove {name}?",
+    "removeDescription": "It disappears from the store. The template itself and its installs are not affected.",
+    "saveError": "Could not save",
+    "deleteError": "Could not delete the category",
+    "categoryCreated": "Category created",
+    "categoryUpdated": "Category updated",
+    "categoryMoved": "Category moved",
+    "categoryDeleted": "Category deleted",
+    "deleteCategoryTitle": "Delete {name}?",
+    "deleteCategoryDescription": "Templates in this category: {count}. They stay in the store and show under “All”.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "searchPlaceholder": "Search by name or template ID",
+    "emptyListings": "No approved templates yet.",
+    "noMatches": "No templates match your search or filters.",
+    "allCategories": "All categories",
+    "allStatuses": "All statuses",
+    "installs": "Installs",
+    "owner": "Owner",
+    "statusLabel": "Status",
+    "openInStore": "Open store",
+    "storeUnavailable": "Your store opens on your custom domain. Set one up to open it.",
+    "openTemplatePage": "Open template page",
+    "remove": "Remove",
+    "status": {
+      "published": "Published",
+      "templateUnavailable": "Template unavailable",
+      "shareDisabled": "Share link off"
+    },
+    "errors": {
+      "templateUnavailable": "No template with this ID can be added to your store.",
+      "listingExists": "This template is already in your store.",
+      "listingUnavailable": "This store entry no longer exists.",
+      "listingLimit": "A store can hold at most {templateLimit} templates.",
+      "categoryUnavailable": "This category no longer exists.",
+      "categoryNameTaken": "A category with this name already exists.",
+      "categoryLimit": "A store can have at most {categoryLimit} categories."
+    },
+    "store": {
+      "subtitle": "Ready-made templates you can install in one click.",
+      "pageTitle": "{tenantName} – Template store",
+      "empty": "No templates in the store yet.",
+      "search": "Search templates",
+      "all": "All",
+      "categories": "Store categories",
+      "noResults": "No templates match your search.",
+      "clearSearch": "Clear search",
+      "by": "By {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Select a template",
+      "search": "Search by name or Template ID",
+      "empty": "No template available to add.",
+      "error": "Could not load templates.",
+      "retry": "Retry",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Workspaces that will be deleted",
+    "noWorkspaces": "You do not own any workspaces.",
+    "warningGracePeriod": "Deletion starts after a 24-hour grace period.",
+    "warningIrreversible": "This action cannot be recovered.",
+    "warningSubscriptions": "Cancel any subscriptions first.",
+    "signedInAs": "Signed in as {email}",
+    "confirmationLabel": "Confirmation",
+    "confirmationHint": "Type <code>DELETE</code> to confirm.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Cancel",
+    "backToSignIn": "Back to sign in",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

@@ -154,6 +154,7 @@ import { productRelations } from "./product"
 import { productCategoryRelations } from "./product-category"
 import { questionnaireRelations } from "./questionnaire"
 import { reflinkRelations } from "./reflink"
+import { resourceDeletionLogRelations } from "./resource-deletion-log"
 import { savedReplyRelations } from "./save-reply"
 import { savedReplyImageRelations } from "./saved-reply-image"
 import { sequenceRelations } from "./sequence"
@@ -166,6 +167,7 @@ import { telegramChatRelations } from "./telegram-chat"
 import { templateRelations } from "./template"
 import { templateInstallationRelations } from "./template-installation"
 import { templateInstalledResourceRelations } from "./template-installed-resource"
+import { templateStoreRelations } from "./template-store"
 import { templateUninstallOperationRelations } from "./template-uninstall-operation"
 import { templateVersionRelations } from "./template-version"
 import { triggerRelations } from "./trigger"
@@ -320,6 +322,7 @@ export const relations = {
   ...telegramChatRelations,
   ...contactToTagChannelRelations,
   ...reflinkRelations,
+  ...resourceDeletionLogRelations,
   ...magicLinkRelations,
   ...sequenceRelations,
   ...sequenceStepRelations,
@@ -376,6 +379,7 @@ export const relations = {
   ...minigamePlayRelations,
   ...pollRelations,
   ...placeNearMeRelations,
+  ...templateStoreRelations,
   ...leaderboardRelations,
   ...leaderboardParticipantRelations,
   ...leaderboardAuditLogRelations,

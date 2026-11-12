@@ -1445,7 +1445,8 @@
       "audio": "Audio",
       "gif": "GIF",
       "file": "Bestand",
-      "storyMention": "Story-vermelding"
+      "storyMention": "Story-vermelding",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Afgelopen maand"
@@ -2710,7 +2711,8 @@
         "audio": "Audio",
         "gif": "GIF",
         "file": "Bestand",
-        "storyMention": "Story-vermelding"
+        "storyMention": "Story-vermelding",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -2762,6 +2764,7 @@
     "sources": {
       "direct": "Direct",
       "comments": "Opmerkingen",
+      "liveComments": "Livestream-reacties",
       "ads": "Advertenties",
       "fbLeadAd": "FB-leadadvertentie",
       "inboundMessage": "Inkomend bericht",
@@ -2976,7 +2979,8 @@
       "pipeline": "Pipelines",
       "moreOptions": "Meer opties",
       "findPlacesNearMe": "Plaatsen bij mij in de buurt zoeken",
-      "callPhoneNumber": "Telefoonnummer bellen"
+      "callPhoneNumber": "Telefoonnummer bellen",
+      "copyText": "Tekst kopiëren"
     },
     "externalRequest": {
       "errors": {
@@ -3311,6 +3315,12 @@
       "invalidForCountry": "Dit is geen geldig telefoonnummer voor {country}.",
       "needsCountry": "Kies het land of begin het nummer met + en de landcode.",
       "invalidInternational": "Dit is geen geldig internationaal telefoonnummer."
+    },
+    "copyText": {
+      "textLabel": "Te kopiëren tekst",
+      "limitHint": "Maximaal {max} tekens nadat de variabelen zijn ingevuld.",
+      "fallbackHint": "Op kanalen die geen tekst kunnen kopiëren, ontvangt het contact deze tekst als antwoord.",
+      "viewerTitle": "Kopieert deze tekst"
     }
   },
   "folders": {
@@ -4183,9 +4193,6 @@
     "description": "De pagina die je zoekt bestaat niet of is mogelijk verplaatst.",
     "backToHome": "Terug naar de startpagina"
   },
-  "editProfile": {
-    "title": "Profiel bewerken"
-  },
   "channels": {
     "title": "Kanalen",
     "duplicated": {
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Afbeeldingen worden hier niet verstuurd",
     "invalidPhoneNumber": "Dit is geen geldig telefoonnummer. Voeg de landcode toe, bijvoorbeeld +1.",
     "buttonCallPhoneNumberUnsupported": "Deze knop kan hier geen telefoonnummer bellen. Kies een andere actie.",
+    "buttonCopyTextUnsupported": "Deze knop kan hier geen tekst kopiëren. Kies een andere actie.",
     "paymentRequest": {
       "title": "Betaalverzoek",
       "cardEnding": "Kaart eindigend op {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Product besteld",
       "contactReferredANewContact": "Contact heeft een nieuw contact doorverwezen",
       "contactReferredExistingContact": "Contact heeft een bestaand contact doorverwezen",
+      "contactBlockedBot": "Contact heeft de bot geblokkeerd",
+      "contactUnblockedBot": "Contact heeft de bot gedeblokkeerd",
       "callRecorded": "Oproep opgenomen",
       "callTranscribed": "Oproep getranscribeerd",
       "anyProduct": "Elk product",
@@ -11817,6 +11827,117 @@
       "failed": "Kan de boekingslink niet maken.",
       "noCalendars": "Nog geen afspraakagenda's.",
       "manageCalendars": "Afspraakagenda's beheren"
+    }
+  },
+  "templateStore": {
+    "title": "Templatewinkel",
+    "description": "Templates die zijn goedgekeurd voor de openbare winkel. Elke template verschijnt in de categorieën die je kiest.",
+    "add": "Toevoegen",
+    "addCategory": "Categorie toevoegen",
+    "renameCategory": "Hernoemen",
+    "editCategories": "Categorieën bewerken",
+    "templateId": "Template-ID",
+    "template": "Template",
+    "categories": "Categorieën",
+    "categoriesPlaceholder": "Geen categorie",
+    "close": "Sluiten",
+    "removeChip": "{name} verwijderen",
+    "categoriesHint": "Optioneel. Zonder categorie verschijnt de template alleen onder “Alle”.",
+    "noCategoriesYet": "Nog geen categorieën.",
+    "added": "Template toegevoegd aan de winkel",
+    "updated": "Categorieën bijgewerkt",
+    "removed": "Template uit de winkel verwijderd",
+    "removeError": "Template kon niet worden verwijderd",
+    "removeTitle": "{name} verwijderen?",
+    "removeDescription": "Verdwijnt uit de winkel. De template zelf en de installaties blijven ongemoeid.",
+    "saveError": "Opslaan mislukt",
+    "deleteError": "Categorie kon niet worden verwijderd",
+    "categoryCreated": "Categorie aangemaakt",
+    "categoryUpdated": "Categorie bijgewerkt",
+    "categoryMoved": "Categorie verplaatst",
+    "categoryDeleted": "Categorie verwijderd",
+    "deleteCategoryTitle": "{name} verwijderen?",
+    "deleteCategoryDescription": "Templates in deze categorie: {count}. Ze blijven in de winkel en staan onder “Alle”.",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "searchPlaceholder": "Zoeken op naam of template-ID",
+    "emptyListings": "Nog geen goedgekeurde templates.",
+    "noMatches": "Geen templates komen overeen met zoekopdracht of filters.",
+    "allCategories": "Alle categorieën",
+    "allStatuses": "Alle statussen",
+    "installs": "Installaties",
+    "owner": "Eigenaar",
+    "statusLabel": "Status",
+    "openInStore": "Winkel openen",
+    "storeUnavailable": "Je winkel opent op je eigen domein. Stel er een in om hem te openen.",
+    "openTemplatePage": "Templatepagina openen",
+    "remove": "Verwijderen",
+    "status": {
+      "published": "Gepubliceerd",
+      "templateUnavailable": "Template niet beschikbaar",
+      "shareDisabled": "Deellink uit"
+    },
+    "errors": {
+      "templateUnavailable": "Er kan geen template met dit ID aan je winkel worden toegevoegd.",
+      "listingExists": "Deze template staat al in je winkel.",
+      "listingUnavailable": "Dit winkelitem bestaat niet meer.",
+      "listingLimit": "Een winkel kan maximaal {templateLimit} templates bevatten.",
+      "categoryUnavailable": "Deze categorie bestaat niet meer.",
+      "categoryNameTaken": "Er bestaat al een categorie met deze naam.",
+      "categoryLimit": "Een winkel kan maximaal {categoryLimit} categorieën hebben."
+    },
+    "store": {
+      "subtitle": "Kant-en-klare templates die je met één klik installeert.",
+      "pageTitle": "{tenantName} – Templatewinkel",
+      "empty": "Nog geen templates in de winkel.",
+      "search": "Templates zoeken",
+      "all": "Alle",
+      "categories": "Winkelcategorieën",
+      "noResults": "Geen templates komen overeen met je zoekopdracht.",
+      "clearSearch": "Zoekopdracht wissen",
+      "by": "Door {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Kies een template",
+      "search": "Zoeken op naam of template-ID",
+      "empty": "Geen template beschikbaar om toe te voegen.",
+      "error": "Templates konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Werkruimten die worden verwijderd",
+    "noWorkspaces": "Je bezit geen werkruimten.",
+    "warningGracePeriod": "De verwijdering begint na een respijtperiode van 24 uur.",
+    "warningIrreversible": "Deze actie kan niet worden hersteld.",
+    "warningSubscriptions": "Zeg eerst alle abonnementen op.",
+    "signedInAs": "Aangemeld als {email}",
+    "confirmationLabel": "Bevestiging",
+    "confirmationHint": "Typ <code>DELETE</code> om te bevestigen.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Annuleren",
+    "backToSignIn": "Terug naar aanmelden",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

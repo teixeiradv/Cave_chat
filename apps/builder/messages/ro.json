@@ -177,7 +177,8 @@
       "pipeline": "Pipeline-uri",
       "moreOptions": "Mai multe opțiuni",
       "findPlacesNearMe": "Găsește locuri în apropiere",
-      "callPhoneNumber": "Apelează un număr de telefon"
+      "callPhoneNumber": "Apelează un număr de telefon",
+      "copyText": "Copiază textul"
     },
     "externalRequest": {
       "errors": {
@@ -512,6 +513,12 @@
       "invalidForCountry": "Acesta nu este un număr de telefon valid pentru {country}.",
       "needsCountry": "Alege țara sau începe numărul cu + și prefixul țării.",
       "invalidInternational": "Acesta nu este un număr de telefon internațional valid."
+    },
+    "copyText": {
+      "textLabel": "Text de copiat",
+      "limitHint": "Până la {max} caractere după completarea variabilelor.",
+      "fallbackHint": "Pe canalele care nu pot copia text, contactul primește acest text ca răspuns.",
+      "viewerTitle": "Copiază acest text"
     }
   },
   "folders": {
@@ -1383,9 +1390,6 @@
     "title": "Pagina nu a fost găsită",
     "description": "Pagina pe care o cauți nu există sau ar putea fi mutată.",
     "backToHome": "Înapoi la pagina principală"
-  },
-  "editProfile": {
-    "title": "Editează profilul"
   },
   "actions": {
     "scrollToBottom": "Derulează în jos",
@@ -2421,7 +2425,8 @@
         "audio": "Audio",
         "gif": "GIF",
         "file": "Fișier",
-        "storyMention": "Mențiune în Story"
+        "storyMention": "Mențiune în Story",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -2473,6 +2478,7 @@
     "sources": {
       "direct": "Direct",
       "comments": "Comentarii",
+      "liveComments": "Comentarii la transmisiunea live",
       "ads": "Reclame",
       "fbLeadAd": "Reclamă FB pentru clienți potențiali",
       "inboundMessage": "Mesaj primit",
@@ -3049,7 +3055,8 @@
       "audio": "Audio",
       "gif": "GIF",
       "file": "Fișier",
-      "storyMention": "Mențiune în Story"
+      "storyMention": "Mențiune în Story",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Luna trecută"
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Imaginile nu vor fi trimise aici",
     "invalidPhoneNumber": "Acesta nu este un număr de telefon valid. Include prefixul țării, de exemplu +1.",
     "buttonCallPhoneNumberUnsupported": "Acest buton nu poate apela un număr de telefon aici. Alege altă acțiune.",
+    "buttonCopyTextUnsupported": "Acest buton nu poate copia text aici. Alege altă acțiune.",
     "paymentRequest": {
       "title": "Cerere de plată",
       "cardEnding": "Card care se termină în {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Produs comandat",
       "contactReferredANewContact": "Contactul a recomandat un contact nou",
       "contactReferredExistingContact": "Contactul a recomandat un contact existent",
+      "contactBlockedBot": "Contactul a blocat botul",
+      "contactUnblockedBot": "Contactul a deblocat botul",
       "callRecorded": "Apel înregistrat",
       "callTranscribed": "Apel transcris",
       "anyProduct": "Orice produs",
@@ -11817,6 +11827,117 @@
       "failed": "Linkul de rezervare nu a putut fi creat.",
       "noCalendars": "Nu există încă calendare de programări.",
       "manageCalendars": "Gestionează calendarele de programări"
+    }
+  },
+  "templateStore": {
+    "title": "Magazin de șabloane",
+    "description": "Șabloane aprobate pentru magazinul public. Fiecare șablon apare în categoriile alese de tine.",
+    "add": "Adaugă",
+    "addCategory": "Adaugă categorie",
+    "renameCategory": "Redenumește",
+    "editCategories": "Editează categoriile",
+    "templateId": "ID șablon",
+    "template": "Șablon",
+    "categories": "Categorii",
+    "categoriesPlaceholder": "Fără categorie",
+    "close": "Închide",
+    "removeChip": "Elimină {name}",
+    "categoriesHint": "Opțional. Fără categorie, șablonul apare doar la „Toate”.",
+    "noCategoriesYet": "Încă nu există categorii.",
+    "added": "Șablon adăugat în magazin",
+    "updated": "Categorii actualizate",
+    "removed": "Șablon eliminat din magazin",
+    "removeError": "Șablonul nu a putut fi eliminat",
+    "removeTitle": "Elimini {name}?",
+    "removeDescription": "Dispare din magazin. Șablonul în sine și instalările lui nu sunt afectate.",
+    "saveError": "Nu s-a putut salva",
+    "deleteError": "Categoria nu a putut fi ștearsă",
+    "categoryCreated": "Categorie creată",
+    "categoryUpdated": "Categorie actualizată",
+    "categoryMoved": "Categorie mutată",
+    "categoryDeleted": "Categorie ștearsă",
+    "deleteCategoryTitle": "Ștergi {name}?",
+    "deleteCategoryDescription": "Șabloane în această categorie: {count}. Rămân în magazin și apar la „Toate”.",
+    "moveUp": "Mută în sus",
+    "moveDown": "Mută în jos",
+    "searchPlaceholder": "Caută după nume sau ID șablon",
+    "emptyListings": "Încă nu există șabloane aprobate.",
+    "noMatches": "Niciun șablon nu corespunde căutării sau filtrelor.",
+    "allCategories": "Toate categoriile",
+    "allStatuses": "Toate stările",
+    "installs": "Instalări",
+    "owner": "Proprietar",
+    "statusLabel": "Stare",
+    "openInStore": "Deschide magazinul",
+    "storeUnavailable": "Magazinul tău se deschide pe domeniul tău personalizat. Configurează unul pentru a-l deschide.",
+    "openTemplatePage": "Deschide pagina șablonului",
+    "remove": "Elimină",
+    "status": {
+      "published": "Publicat",
+      "templateUnavailable": "Șablon indisponibil",
+      "shareDisabled": "Link de partajare dezactivat"
+    },
+    "errors": {
+      "templateUnavailable": "Niciun șablon cu acest ID nu poate fi adăugat în magazinul tău.",
+      "listingExists": "Acest șablon este deja în magazinul tău.",
+      "listingUnavailable": "Această intrare din magazin nu mai există.",
+      "listingLimit": "Un magazin poate conține cel mult {templateLimit} șabloane.",
+      "categoryUnavailable": "Această categorie nu mai există.",
+      "categoryNameTaken": "Există deja o categorie cu acest nume.",
+      "categoryLimit": "Un magazin poate avea cel mult {categoryLimit} categorii."
+    },
+    "store": {
+      "subtitle": "Șabloane gata făcute, instalate dintr-un clic.",
+      "pageTitle": "{tenantName} – Magazin de șabloane",
+      "empty": "Încă nu există șabloane în magazin.",
+      "search": "Caută șabloane",
+      "all": "Toate",
+      "categories": "Categoriile magazinului",
+      "noResults": "Niciun șablon nu corespunde căutării.",
+      "clearSearch": "Șterge căutarea",
+      "by": "De {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Alege un șablon",
+      "search": "Caută după nume sau ID șablon",
+      "empty": "Niciun șablon disponibil de adăugat.",
+      "error": "Șabloanele nu au putut fi încărcate.",
+      "retry": "Reîncearcă",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Spații de lucru care vor fi șterse",
+    "noWorkspaces": "Nu dețineți niciun spațiu de lucru.",
+    "warningGracePeriod": "Ștergerea începe după o perioadă de grație de 24 de ore.",
+    "warningIrreversible": "Această acțiune nu poate fi recuperată.",
+    "warningSubscriptions": "Anulați mai întâi toate abonamentele.",
+    "signedInAs": "Autentificat ca {email}",
+    "confirmationLabel": "Confirmare",
+    "confirmationHint": "Tastați <code>DELETE</code> pentru confirmare.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Anulare",
+    "backToSignIn": "Înapoi la autentificare",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

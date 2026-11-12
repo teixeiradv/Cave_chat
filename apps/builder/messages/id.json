@@ -1033,7 +1033,8 @@
         "audio": "Audio",
         "gif": "GIF",
         "file": "File",
-        "storyMention": "Sebutan di Story"
+        "storyMention": "Sebutan di Story",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "Langsung",
       "comments": "Komentar",
+      "liveComments": "Komentar siaran langsung",
       "ads": "Iklan",
       "fbLeadAd": "Iklan Prospek FB",
       "inboundMessage": "Pesan Masuk",
@@ -1661,7 +1663,8 @@
       "audio": "Audio",
       "gif": "GIF",
       "file": "File",
-      "storyMention": "Sebutan di Story"
+      "storyMention": "Sebutan di Story",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Terakhir month"
@@ -2976,7 +2979,8 @@
       "pipeline": "Pipeline",
       "moreOptions": "Opsi lainnya",
       "findPlacesNearMe": "Cari tempat di dekat saya",
-      "callPhoneNumber": "Telepon nomor"
+      "callPhoneNumber": "Telepon nomor",
+      "copyText": "Salin teks"
     },
     "externalRequest": {
       "errors": {
@@ -3311,6 +3315,12 @@
       "invalidForCountry": "Ini bukan nomor telepon yang valid untuk {country}.",
       "needsCountry": "Pilih negara, atau awali nomor dengan + dan kode negara.",
       "invalidInternational": "Ini bukan nomor telepon internasional yang valid."
+    },
+    "copyText": {
+      "textLabel": "Teks yang disalin",
+      "limitHint": "Maksimal {max} karakter setelah variabel diisi.",
+      "fallbackHint": "Di saluran yang tidak bisa menyalin teks, kontak menerima teks ini sebagai balasan.",
+      "viewerTitle": "Menyalin teks ini"
     }
   },
   "folders": {
@@ -4183,9 +4193,6 @@
     "description": "Halaman yang Anda cari tidak ada atau mungkin telah dipindahkan.",
     "backToHome": "Kembali ke halaman utama"
   },
-  "editProfile": {
-    "title": "Edit Profil"
-  },
   "channels": {
     "title": "Saluran",
     "duplicated": {
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Gambar tidak akan dikirim di sini",
     "invalidPhoneNumber": "Ini bukan nomor telepon yang valid. Sertakan kode negara, misalnya +1.",
     "buttonCallPhoneNumberUnsupported": "Tombol ini tidak dapat menelepon nomor di sini. Pilih tindakan lain.",
+    "buttonCopyTextUnsupported": "Tombol ini tidak bisa menyalin teks di sini. Pilih tindakan lain.",
     "paymentRequest": {
       "title": "Permintaan pembayaran",
       "cardEnding": "Kartu berakhiran {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Produk Dipesan",
       "contactReferredANewContact": "Kontak Mereferensikan Kontak Baru",
       "contactReferredExistingContact": "Kontak Mereferensikan Kontak yang Sudah Ada",
+      "contactBlockedBot": "Kontak Memblokir Bot",
+      "contactUnblockedBot": "Kontak Membuka Blokir Bot",
       "callRecorded": "Panggilan direkam",
       "callTranscribed": "Panggilan ditranskripsi",
       "anyProduct": "Produk apa pun",
@@ -11817,6 +11827,117 @@
       "failed": "Tidak dapat membuat tautan pemesanan.",
       "noCalendars": "Belum ada kalender janji temu.",
       "manageCalendars": "Kelola kalender janji temu"
+    }
+  },
+  "templateStore": {
+    "title": "Toko template",
+    "description": "Template yang disetujui untuk toko publik. Setiap template muncul di kategori yang Anda pilih.",
+    "add": "Tambah",
+    "addCategory": "Tambah kategori",
+    "renameCategory": "Ubah nama",
+    "editCategories": "Edit kategori",
+    "templateId": "ID template",
+    "template": "Template",
+    "categories": "Kategori",
+    "categoriesPlaceholder": "Tanpa kategori",
+    "close": "Tutup",
+    "removeChip": "Hapus {name}",
+    "categoriesHint": "Opsional. Tanpa kategori, template hanya muncul di “Semua”.",
+    "noCategoriesYet": "Belum ada kategori.",
+    "added": "Template ditambahkan ke toko",
+    "updated": "Kategori diperbarui",
+    "removed": "Template dihapus dari toko",
+    "removeError": "Tidak dapat menghapus template",
+    "removeTitle": "Hapus {name}?",
+    "removeDescription": "Template hilang dari toko. Template itu sendiri dan instalasinya tidak terpengaruh.",
+    "saveError": "Tidak dapat menyimpan",
+    "deleteError": "Tidak dapat menghapus kategori",
+    "categoryCreated": "Kategori dibuat",
+    "categoryUpdated": "Kategori diperbarui",
+    "categoryMoved": "Kategori dipindahkan",
+    "categoryDeleted": "Kategori dihapus",
+    "deleteCategoryTitle": "Hapus {name}?",
+    "deleteCategoryDescription": "Template dalam kategori ini: {count}. Template tetap ada di toko dan muncul di “Semua”.",
+    "moveUp": "Pindah ke atas",
+    "moveDown": "Pindah ke bawah",
+    "searchPlaceholder": "Cari berdasarkan nama atau ID template",
+    "emptyListings": "Belum ada template yang disetujui.",
+    "noMatches": "Tidak ada template yang cocok dengan pencarian atau filter.",
+    "allCategories": "Semua kategori",
+    "allStatuses": "Semua status",
+    "installs": "Instalasi",
+    "owner": "Pemilik",
+    "statusLabel": "Status",
+    "openInStore": "Buka toko",
+    "storeUnavailable": "Toko Anda terbuka di domain khusus Anda. Siapkan satu untuk membukanya.",
+    "openTemplatePage": "Buka halaman template",
+    "remove": "Hapus",
+    "status": {
+      "published": "Dipublikasikan",
+      "templateUnavailable": "Template tidak tersedia",
+      "shareDisabled": "Tautan berbagi nonaktif"
+    },
+    "errors": {
+      "templateUnavailable": "Tidak ada template dengan ID ini yang dapat ditambahkan ke toko Anda.",
+      "listingExists": "Template ini sudah ada di toko Anda.",
+      "listingUnavailable": "Entri toko ini sudah tidak ada.",
+      "listingLimit": "Satu toko dapat berisi paling banyak {templateLimit} template.",
+      "categoryUnavailable": "Kategori ini sudah tidak ada.",
+      "categoryNameTaken": "Kategori dengan nama ini sudah ada.",
+      "categoryLimit": "Satu toko dapat memiliki paling banyak {categoryLimit} kategori."
+    },
+    "store": {
+      "subtitle": "Template siap pakai yang bisa dipasang dengan satu klik.",
+      "pageTitle": "{tenantName} – Toko template",
+      "empty": "Belum ada template di toko.",
+      "search": "Cari template",
+      "all": "Semua",
+      "categories": "Kategori toko",
+      "noResults": "Tidak ada template yang cocok dengan pencarian Anda.",
+      "clearSearch": "Hapus pencarian",
+      "by": "Oleh {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Pilih template",
+      "search": "Cari berdasarkan nama atau ID template",
+      "empty": "Tidak ada template yang bisa ditambahkan.",
+      "error": "Tidak dapat memuat template.",
+      "retry": "Coba lagi",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Ruang kerja yang akan dihapus",
+    "noWorkspaces": "Anda tidak memiliki ruang kerja.",
+    "warningGracePeriod": "Penghapusan dimulai setelah masa tenggang 24 jam.",
+    "warningIrreversible": "Tindakan ini tidak dapat dipulihkan.",
+    "warningSubscriptions": "Batalkan semua langganan terlebih dahulu.",
+    "signedInAs": "Masuk sebagai {email}",
+    "confirmationLabel": "Konfirmasi",
+    "confirmationHint": "Ketik <code>DELETE</code> untuk mengonfirmasi.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Batal",
+    "backToSignIn": "Kembali ke masuk",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

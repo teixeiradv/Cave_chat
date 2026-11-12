@@ -283,6 +283,8 @@ export type FlowAnalyticsSessionModel =
 export type FlowNodeStatModel = typeof schema.flowNodeStatModel.$inferSelect
 export type MagicLinkStatModel = typeof schema.magicLinkStatModel.$inferSelect
 export type RefLinkStatModel = typeof schema.refLinkStatModel.$inferSelect
+export type ResourceDeletionLogModel =
+  typeof schema.resourceDeletionLogModel.$inferSelect
 export type WhatsappCoexistStagingModel =
   typeof schema.whatsappCoexistStagingModel.$inferSelect
 export type CoexistSyncRunModel = typeof schema.coexistSyncRunModel.$inferSelect
@@ -385,3 +387,9 @@ export type PipelineItemActivityModel =
   typeof schema.pipelineItemActivityModel.$inferSelect
 export type PipelineFieldModel = typeof schema.pipelineFieldModel.$inferSelect
 export type PipelineMemberModel = typeof schema.pipelineMemberModel.$inferSelect
+export type TemplateStoreCategoryModel =
+  typeof schema.templateStoreCategoryModel.$inferSelect
+export type TemplateStoreListingModel =
+  typeof schema.templateStoreListingModel.$inferSelect
+export type TemplateStoreListingCategoryModel =
+  typeof schema.templateStoreListingCategoryModel.$inferSelect

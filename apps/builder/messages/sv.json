@@ -1318,7 +1318,8 @@
         "refLink": "Referenslänk",
         "text": "Text",
         "video": "Video",
-        "storyMention": "Story-omnämnande"
+        "storyMention": "Story-omnämnande",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -1388,6 +1389,7 @@
       "botLink": "Botlänk",
       "chatPlugin": "C. chattplugin",
       "comments": "Kommentarer",
+      "liveComments": "Livestream-kommentarer",
       "direct": "Direkt",
       "fbLeadAd": "FB-leadannons",
       "imported": "Importerad",
@@ -3012,7 +3014,8 @@
       "refLink": "Referenslänk",
       "text": "Text",
       "video": "Video",
-      "storyMention": "Story-omnämnande"
+      "storyMention": "Story-omnämnande",
+      "reel": "Reel"
     },
     "lifeTime": {
       "label": "Livstid"
@@ -4097,7 +4100,8 @@
       "pipeline": "Pipelines",
       "moreOptions": "Fler alternativ",
       "findPlacesNearMe": "Hitta platser nära mig",
-      "callPhoneNumber": "Ring ett telefonnummer"
+      "callPhoneNumber": "Ring ett telefonnummer",
+      "copyText": "Kopiera text"
     },
     "externalRequest": {
       "errors": {
@@ -4480,6 +4484,12 @@
       "invalidForCountry": "Det här är inte ett giltigt telefonnummer för {country}.",
       "needsCountry": "Välj land eller börja numret med + och landskoden.",
       "invalidInternational": "Det här är inte ett giltigt internationellt telefonnummer."
+    },
+    "copyText": {
+      "textLabel": "Text att kopiera",
+      "limitHint": "Upp till {max} tecken när variablerna har fyllts i.",
+      "fallbackHint": "I kanaler som inte kan kopiera text får kontakten den här texten som svar i stället.",
+      "viewerTitle": "Kopierar den här texten"
     }
   },
   "folders": {
@@ -4578,9 +4588,6 @@
     "title": "Sidan hittades inte",
     "description": "Sidan du letar efter finns inte eller kan ha flyttats.",
     "backToHome": "Tillbaka till startsidan"
-  },
-  "editProfile": {
-    "title": "Redigera profil"
   },
   "inboxes": {
     "markReadOnOutbound": {
@@ -5697,6 +5704,7 @@
     "savedReplyImagesNotSentHere": "Bilder skickas inte här",
     "invalidPhoneNumber": "Det här är inte ett giltigt telefonnummer. Ange landskoden, till exempel +1.",
     "buttonCallPhoneNumberUnsupported": "Den här knappen kan inte ringa ett telefonnummer här. Välj en annan åtgärd.",
+    "buttonCopyTextUnsupported": "Den här knappen kan inte kopiera text här. Välj en annan åtgärd.",
     "paymentRequest": {
       "title": "Betalningsbegäran",
       "cardEnding": "Kort som slutar på {lastFourDigits}",
@@ -7403,6 +7411,8 @@
       "contactInfoUpdated": "Telefonnummer eller e-postadress har uppdaterats",
       "contactReferredANewContact": "Kontakt hänvisade en ny kontakt",
       "contactReferredExistingContact": "Kontakt hänvisade en befintlig kontakt",
+      "contactBlockedBot": "Kontakt blockerade boten",
+      "contactUnblockedBot": "Kontakt avblockerade boten",
       "contactUnsubscribedFormBroadcast": "Kontakt har avregistrerat sig från utskick",
       "conversationAssigned": "Konversation har tilldelats",
       "conversationTransferredToBot": "Konversation har överförts till en bot",
@@ -11817,6 +11827,117 @@
       "failed": "Det gick inte att skapa bokningslänken.",
       "noCalendars": "Inga bokningskalendrar ännu.",
       "manageCalendars": "Hantera bokningskalendrar"
+    }
+  },
+  "templateStore": {
+    "title": "Mallbutik",
+    "description": "Mallar som godkänts för den offentliga butiken. Varje mall visas i de kategorier du väljer.",
+    "add": "Lägg till",
+    "addCategory": "Lägg till kategori",
+    "renameCategory": "Byt namn",
+    "editCategories": "Redigera kategorier",
+    "templateId": "Mall-ID",
+    "template": "Mall",
+    "categories": "Kategorier",
+    "categoriesPlaceholder": "Ingen kategori",
+    "close": "Stäng",
+    "removeChip": "Ta bort {name}",
+    "categoriesHint": "Valfritt. Utan kategori visas mallen bara under “Alla”.",
+    "noCategoriesYet": "Inga kategorier ännu.",
+    "added": "Mallen har lagts till i butiken",
+    "updated": "Kategorierna har uppdaterats",
+    "removed": "Mallen har tagits bort från butiken",
+    "removeError": "Det gick inte att ta bort mallen",
+    "removeTitle": "Ta bort {name}?",
+    "removeDescription": "Den försvinner från butiken. Själva mallen och dess installationer påverkas inte.",
+    "saveError": "Det gick inte att spara",
+    "deleteError": "Det gick inte att ta bort kategorin",
+    "categoryCreated": "Kategorin har skapats",
+    "categoryUpdated": "Kategorin har uppdaterats",
+    "categoryMoved": "Kategorin har flyttats",
+    "categoryDeleted": "Kategorin har tagits bort",
+    "deleteCategoryTitle": "Ta bort {name}?",
+    "deleteCategoryDescription": "Mallar i den här kategorin: {count}. De finns kvar i butiken och visas under “Alla”.",
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ned",
+    "searchPlaceholder": "Sök efter namn eller mall-ID",
+    "emptyListings": "Inga godkända mallar ännu.",
+    "noMatches": "Inga mallar matchar sökning eller filter.",
+    "allCategories": "Alla kategorier",
+    "allStatuses": "Alla statusar",
+    "installs": "Installationer",
+    "owner": "Ägare",
+    "statusLabel": "Status",
+    "openInStore": "Öppna butiken",
+    "storeUnavailable": "Din butik öppnas på din egen domän. Ställ in en för att öppna den.",
+    "openTemplatePage": "Öppna mallsidan",
+    "remove": "Ta bort",
+    "status": {
+      "published": "Publicerad",
+      "templateUnavailable": "Mallen är inte tillgänglig",
+      "shareDisabled": "Delningslänk av"
+    },
+    "errors": {
+      "templateUnavailable": "Ingen mall med detta ID kan läggas till i din butik.",
+      "listingExists": "Den här mallen finns redan i din butik.",
+      "listingUnavailable": "Den här butiksposten finns inte längre.",
+      "listingLimit": "En butik kan innehålla högst {templateLimit} mallar.",
+      "categoryUnavailable": "Den här kategorin finns inte längre.",
+      "categoryNameTaken": "Det finns redan en kategori med det här namnet.",
+      "categoryLimit": "En butik kan ha högst {categoryLimit} kategorier."
+    },
+    "store": {
+      "subtitle": "Färdiga mallar som du installerar med ett klick.",
+      "pageTitle": "{tenantName} – Mallbutik",
+      "empty": "Inga mallar i butiken ännu.",
+      "search": "Sök mallar",
+      "all": "Alla",
+      "categories": "Butikskategorier",
+      "noResults": "Inga mallar matchar din sökning.",
+      "clearSearch": "Rensa sökningen",
+      "by": "Av {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Välj en mall",
+      "search": "Sök efter namn eller mall-ID",
+      "empty": "Ingen mall att lägga till.",
+      "error": "Det gick inte att läsa in mallar.",
+      "retry": "Försök igen",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Arbetsytor som kommer att tas bort",
+    "noWorkspaces": "Du äger inga arbetsytor.",
+    "warningGracePeriod": "Borttagningen börjar efter en respitperiod på 24 timmar.",
+    "warningIrreversible": "Den här åtgärden kan inte återställas.",
+    "warningSubscriptions": "Avsluta alla prenumerationer först.",
+    "signedInAs": "Inloggad som {email}",
+    "confirmationLabel": "Bekräftelse",
+    "confirmationHint": "Skriv <code>DELETE</code> för att bekräfta.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Avbryt",
+    "backToSignIn": "Tillbaka till inloggning",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

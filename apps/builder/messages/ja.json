@@ -1033,7 +1033,8 @@
         "audio": "音声",
         "gif": "GIF",
         "file": "ファイル",
-        "storyMention": "ストーリーメンション"
+        "storyMention": "ストーリーメンション",
+        "reel": "リール"
       },
       "ctwaConversionTypes": {
         "lead": "リード",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "直接",
       "comments": "コメント",
+      "liveComments": "ライブ配信コメント",
       "ads": "広告",
       "fbLeadAd": "Facebookリード広告",
       "inboundMessage": "受信メッセージ",
@@ -1661,7 +1663,8 @@
       "audio": "音声",
       "gif": "GIF",
       "file": "ファイル",
-      "storyMention": "ストーリーメンション"
+      "storyMention": "ストーリーメンション",
+      "reel": "リール"
     },
     "lastMonth": {
       "label": "先月"
@@ -2976,7 +2979,8 @@
       "pipeline": "パイプライン",
       "moreOptions": "その他のオプション",
       "findPlacesNearMe": "近くの場所を探す",
-      "callPhoneNumber": "電話番号に発信"
+      "callPhoneNumber": "電話番号に発信",
+      "copyText": "テキストをコピー"
     },
     "externalRequest": {
       "errors": {
@@ -3311,6 +3315,12 @@
       "invalidForCountry": "{country} の電話番号として正しくありません。",
       "needsCountry": "国を選択するか、+ と国番号から番号を入力してください。",
       "invalidInternational": "国際電話番号として正しくありません。"
+    },
+    "copyText": {
+      "textLabel": "コピーするテキスト",
+      "limitHint": "変数を埋めた後で最大{max}文字。",
+      "fallbackHint": "テキストをコピーできないチャネルでは、連絡先はこのテキストを返信として受け取ります。",
+      "viewerTitle": "このテキストをコピー"
     }
   },
   "folders": {
@@ -4535,6 +4545,7 @@
     "savedReplyImagesNotSentHere": "ここでは画像は送信されません",
     "invalidPhoneNumber": "電話番号が正しくありません。国番号（例: +1）を含めてください。",
     "buttonCallPhoneNumberUnsupported": "このボタンではここで電話番号に発信できません。別のアクションを選択してください。",
+    "buttonCopyTextUnsupported": "このボタンではここでテキストをコピーできません。別のアクションを選択してください。",
     "paymentRequest": {
       "title": "支払いリクエスト",
       "cardEnding": "末尾 {lastFourDigits} のカード",
@@ -5977,6 +5988,8 @@
       "productOrdered": "商品が注文された",
       "contactReferredANewContact": "連絡先が新しい連絡先を紹介した",
       "contactReferredExistingContact": "連絡先が既存の連絡先を紹介した",
+      "contactBlockedBot": "連絡先がボットをブロックした",
+      "contactUnblockedBot": "連絡先がボットのブロックを解除した",
       "callRecorded": "通話が録音されました",
       "callTranscribed": "通話が文字起こしされました",
       "anyProduct": "すべての商品",
@@ -7011,9 +7024,6 @@
     "title": "ページが見つかりません",
     "description": "お探しのページは存在しないか、移動された可能性があります。",
     "backToHome": "ホームに戻る"
-  },
-  "editProfile": {
-    "title": "プロフィールを編集"
   },
   "ecommerce": {
     "title": "Eコマース",
@@ -11817,6 +11827,117 @@
       "failed": "予約リンクを作成できませんでした。",
       "noCalendars": "予約カレンダーはまだありません。",
       "manageCalendars": "予約カレンダーを管理"
+    }
+  },
+  "templateStore": {
+    "title": "テンプレートストア",
+    "description": "公開ストア用に承認されたテンプレート。各テンプレートは選択したカテゴリに表示されます。",
+    "add": "追加",
+    "addCategory": "カテゴリを追加",
+    "renameCategory": "名前を変更",
+    "editCategories": "カテゴリを編集",
+    "templateId": "テンプレートID",
+    "template": "テンプレート",
+    "categories": "カテゴリ",
+    "categoriesPlaceholder": "カテゴリなし",
+    "close": "閉じる",
+    "removeChip": "{name}を外す",
+    "categoriesHint": "任意です。カテゴリがない場合、テンプレートは「すべて」にのみ表示されます。",
+    "noCategoriesYet": "カテゴリはまだありません。",
+    "added": "テンプレートをストアに追加しました",
+    "updated": "カテゴリを更新しました",
+    "removed": "テンプレートをストアから削除しました",
+    "removeError": "テンプレートを削除できませんでした",
+    "removeTitle": "{name}を削除しますか？",
+    "removeDescription": "ストアから表示されなくなります。テンプレート本体とインストールには影響しません。",
+    "saveError": "保存できませんでした",
+    "deleteError": "カテゴリを削除できませんでした",
+    "categoryCreated": "カテゴリを作成しました",
+    "categoryUpdated": "カテゴリを更新しました",
+    "categoryMoved": "カテゴリを移動しました",
+    "categoryDeleted": "カテゴリを削除しました",
+    "deleteCategoryTitle": "{name}を削除しますか？",
+    "deleteCategoryDescription": "このカテゴリのテンプレート数：{count}。ストアに残り、「すべて」に表示されます。",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "searchPlaceholder": "名前またはテンプレートIDで検索",
+    "emptyListings": "承認済みのテンプレートはまだありません。",
+    "noMatches": "検索または絞り込みに一致するテンプレートはありません。",
+    "allCategories": "すべてのカテゴリ",
+    "allStatuses": "すべてのステータス",
+    "installs": "インストール数",
+    "owner": "オーナー",
+    "statusLabel": "ステータス",
+    "openInStore": "ストアを開く",
+    "storeUnavailable": "ストアはカスタムドメインで開きます。開くにはドメインを設定してください。",
+    "openTemplatePage": "テンプレートページを開く",
+    "remove": "削除",
+    "status": {
+      "published": "公開中",
+      "templateUnavailable": "テンプレートは利用できません",
+      "shareDisabled": "共有リンクがオフ"
+    },
+    "errors": {
+      "templateUnavailable": "このIDのテンプレートはストアに追加できません。",
+      "listingExists": "このテンプレートはすでにストアにあります。",
+      "listingUnavailable": "このストアの項目は存在しなくなりました。",
+      "listingLimit": "ストアに入れられるテンプレートは最大{templateLimit}件です。",
+      "categoryUnavailable": "このカテゴリは存在しなくなりました。",
+      "categoryNameTaken": "この名前のカテゴリはすでに存在します。",
+      "categoryLimit": "ストアのカテゴリは最大{categoryLimit}個です。"
+    },
+    "store": {
+      "subtitle": "ワンクリックでインストールできる既製のテンプレート。",
+      "pageTitle": "{tenantName} – テンプレートストア",
+      "empty": "ストアにはまだテンプレートがありません。",
+      "search": "テンプレートを検索",
+      "all": "すべて",
+      "categories": "ストアのカテゴリ",
+      "noResults": "検索に一致するテンプレートはありません。",
+      "clearSearch": "検索をクリア",
+      "by": "作成者：{publisherName}"
+    },
+    "picker": {
+      "placeholder": "テンプレートを選択",
+      "search": "名前またはテンプレートIDで検索",
+      "empty": "追加できるテンプレートがありません。",
+      "error": "テンプレートを読み込めませんでした。",
+      "retry": "再試行",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "削除されるワークスペース",
+    "noWorkspaces": "所有しているワークスペースはありません。",
+    "warningGracePeriod": "削除は24時間の猶予期間後に開始されます。",
+    "warningIrreversible": "この操作は元に戻せません。",
+    "warningSubscriptions": "先にすべてのサブスクリプションを解約してください。",
+    "signedInAs": "{email} としてサインイン中",
+    "confirmationLabel": "確認",
+    "confirmationHint": "確認するには <code>DELETE</code> と入力してください。",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "キャンセル",
+    "backToSignIn": "サインインに戻る",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

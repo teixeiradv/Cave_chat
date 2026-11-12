@@ -731,6 +731,22 @@ export const isStoryMention = (contentAttributes: unknown): boolean =>
   )
 
 /**
+ * Carried on an inbound Instagram message whose attachment is a shared reel
+ * (`ig_reel` / `reel`), so `{{last_user_input_type}}` can say `reel` instead of
+ * the video/file the reel's media is stored as.
+ */
+export type MessageReelShareEntity = {
+  type: "reel_share"
+}
+
+export const isReelShare = (contentAttributes: unknown): boolean =>
+  Boolean(
+    contentAttributes &&
+      typeof contentAttributes === "object" &&
+      (contentAttributes as { type?: unknown }).type === "reel_share",
+  )
+
+/**
  * Centralized so the worker (writer) and inbox renderer (reader) cannot drift
  * on the shape check.
  */
@@ -1060,6 +1076,13 @@ export type MessageButtonTemplate = {
       /** Replayed on channels that cannot dial: the tap replies with the number. */
       postback: string
     }
+  | {
+      buttonType: "copyText"
+      /** Text a tap copies to the contact's clipboard (1–256 characters). */
+      copyText: string
+      /** Replayed on channels that cannot copy: the tap replies with the text. */
+      postback: string
+    }
 )
 
 /**
@@ -1134,7 +1157,7 @@ export const URL_QUICK_REPLY_CAPABLE_CHANNELS: ReadonlySet<string> = new Set([
 export function getCanonicalReplyPayload(
   button: MessageButtonTemplate,
 ): string {
-  if (button.buttonType === "postback" || button.buttonType === "phoneNumber") {
+  if (button.buttonType !== "url") {
     return button.postback
   }
 

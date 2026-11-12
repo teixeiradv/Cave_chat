@@ -1033,7 +1033,8 @@
         "audio": "Ses",
         "gif": "GIF",
         "file": "Dosya",
-        "storyMention": "Hikayede bahsetme"
+        "storyMention": "Hikayede bahsetme",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Potansiyel Müşteri",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "Doğrudan",
       "comments": "Yorumlar",
+      "liveComments": "Canlı yayın yorumları",
       "ads": "Reklamlar",
       "fbLeadAd": "FB Potansiyel Müşteri Reklamı",
       "inboundMessage": "Gelen Mesaj",
@@ -1817,7 +1819,8 @@
       "audio": "Ses",
       "gif": "GIF",
       "file": "Dosya",
-      "storyMention": "Hikayede bahsetme"
+      "storyMention": "Hikayede bahsetme",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Geçen ay"
@@ -3132,7 +3135,8 @@
       "pipeline": "İşlem Hatları",
       "moreOptions": "Daha fazla seçenek",
       "findPlacesNearMe": "Yakınımdaki yerleri bul",
-      "callPhoneNumber": "Telefon numarasını ara"
+      "callPhoneNumber": "Telefon numarasını ara",
+      "copyText": "Metni kopyala"
     },
     "externalRequest": {
       "errors": {
@@ -3467,6 +3471,12 @@
       "invalidForCountry": "Bu, {country} için geçerli bir telefon numarası değil.",
       "needsCountry": "Ülkeyi seçin veya numarayı + ve ülke koduyla başlatın.",
       "invalidInternational": "Bu geçerli bir uluslararası telefon numarası değil."
+    },
+    "copyText": {
+      "textLabel": "Kopyalanacak metin",
+      "limitHint": "Değişkenler doldurulduktan sonra en fazla {max} karakter.",
+      "fallbackHint": "Metin kopyalayamayan kanallarda kişi bu metni yanıt olarak alır.",
+      "viewerTitle": "Bu metni kopyalar"
     }
   },
   "folders": {
@@ -4339,9 +4349,6 @@
     "description": "Aradığınız sayfa mevcut değil veya taşınmış olabilir.",
     "backToHome": "Ana sayfaya dön"
   },
-  "editProfile": {
-    "title": "Profili Düzenle"
-  },
   "messages": {
     "timeAgo": {
       "now": "şimdi",
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Görseller burada gönderilmeyecek",
     "invalidPhoneNumber": "Bu geçerli bir telefon numarası değil. Ülke kodunu ekleyin, örneğin +1.",
     "buttonCallPhoneNumberUnsupported": "Bu düğme burada bir telefon numarasını arayamaz. Başka bir eylem seçin.",
+    "buttonCopyTextUnsupported": "Bu düğme burada metin kopyalayamaz. Başka bir eylem seçin.",
     "paymentRequest": {
       "title": "Ödeme talebi",
       "cardEnding": "{lastFourDigits} ile biten kart",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Ürün Sipariş Edildi",
       "contactReferredANewContact": "Kişi Yeni Bir Kişi Yönlendirdi",
       "contactReferredExistingContact": "Kişi Mevcut Bir Kişiyi Yönlendirdi",
+      "contactBlockedBot": "Kişi Botu Engelledi",
+      "contactUnblockedBot": "Kişi Botun Engelini Kaldırdı",
       "callRecorded": "Arama kaydedildi",
       "callTranscribed": "Arama yazıya döküldü",
       "anyProduct": "Herhangi bir ürün",
@@ -11817,6 +11827,117 @@
       "failed": "Rezervasyon bağlantısı oluşturulamadı.",
       "noCalendars": "Henüz randevu takvimi yok.",
       "manageCalendars": "Randevu takvimlerini yönet"
+    }
+  },
+  "templateStore": {
+    "title": "Şablon mağazası",
+    "description": "Herkese açık mağaza için onaylanan şablonlar. Her şablon seçtiğiniz kategorilerde görünür.",
+    "add": "Ekle",
+    "addCategory": "Kategori ekle",
+    "renameCategory": "Yeniden adlandır",
+    "editCategories": "Kategorileri düzenle",
+    "templateId": "Şablon kimliği",
+    "template": "Şablon",
+    "categories": "Kategoriler",
+    "categoriesPlaceholder": "Kategori yok",
+    "close": "Kapat",
+    "removeChip": "{name} kaldır",
+    "categoriesHint": "İsteğe bağlı. Kategori yoksa şablon yalnızca “Tümü” altında görünür.",
+    "noCategoriesYet": "Henüz kategori yok.",
+    "added": "Şablon mağazaya eklendi",
+    "updated": "Kategoriler güncellendi",
+    "removed": "Şablon mağazadan kaldırıldı",
+    "removeError": "Şablon kaldırılamadı",
+    "removeTitle": "{name} kaldırılsın mı?",
+    "removeDescription": "Mağazadan kaybolur. Şablonun kendisi ve kurulumları etkilenmez.",
+    "saveError": "Kaydedilemedi",
+    "deleteError": "Kategori silinemedi",
+    "categoryCreated": "Kategori oluşturuldu",
+    "categoryUpdated": "Kategori güncellendi",
+    "categoryMoved": "Kategori taşındı",
+    "categoryDeleted": "Kategori silindi",
+    "deleteCategoryTitle": "{name} silinsin mi?",
+    "deleteCategoryDescription": "Bu kategorideki şablonlar: {count}. Mağazada kalır ve “Tümü” altında görünür.",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "searchPlaceholder": "Ada veya şablon kimliğine göre ara",
+    "emptyListings": "Henüz onaylanmış şablon yok.",
+    "noMatches": "Aramanız veya filtrelerinizle eşleşen şablon yok.",
+    "allCategories": "Tüm kategoriler",
+    "allStatuses": "Tüm durumlar",
+    "installs": "Kurulumlar",
+    "owner": "Sahip",
+    "statusLabel": "Durum",
+    "openInStore": "Mağazayı aç",
+    "storeUnavailable": "Mağazanız kendi alan adınızda açılır. Açmak için bir tane ayarlayın.",
+    "openTemplatePage": "Şablon sayfasını aç",
+    "remove": "Kaldır",
+    "status": {
+      "published": "Yayında",
+      "templateUnavailable": "Şablon kullanılamıyor",
+      "shareDisabled": "Paylaşım bağlantısı kapalı"
+    },
+    "errors": {
+      "templateUnavailable": "Bu kimliğe sahip hiçbir şablon mağazanıza eklenemez.",
+      "listingExists": "Bu şablon zaten mağazanızda.",
+      "listingUnavailable": "Bu mağaza kaydı artık yok.",
+      "listingLimit": "Bir mağaza en fazla {templateLimit} şablon içerebilir.",
+      "categoryUnavailable": "Bu kategori artık yok.",
+      "categoryNameTaken": "Bu ada sahip bir kategori zaten var.",
+      "categoryLimit": "Bir mağazada en fazla {categoryLimit} kategori olabilir."
+    },
+    "store": {
+      "subtitle": "Tek tıkla kurabileceğiniz hazır şablonlar.",
+      "pageTitle": "{tenantName} – Şablon mağazası",
+      "empty": "Mağazada henüz şablon yok.",
+      "search": "Şablon ara",
+      "all": "Tümü",
+      "categories": "Mağaza kategorileri",
+      "noResults": "Aramanızla eşleşen şablon yok.",
+      "clearSearch": "Aramayı temizle",
+      "by": "Yayıncı: {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Bir şablon seçin",
+      "search": "Ada veya şablon kimliğine göre ara",
+      "empty": "Eklenebilecek şablon yok.",
+      "error": "Şablonlar yüklenemedi.",
+      "retry": "Tekrar dene",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Silinecek çalışma alanları",
+    "noWorkspaces": "Hiçbir çalışma alanına sahip değilsiniz.",
+    "warningGracePeriod": "Silme işlemi 24 saatlik bekleme süresinden sonra başlar.",
+    "warningIrreversible": "Bu işlem geri alınamaz.",
+    "warningSubscriptions": "Önce tüm abonelikleri iptal edin.",
+    "signedInAs": "{email} olarak giriş yapıldı",
+    "confirmationLabel": "Onay",
+    "confirmationHint": "Onaylamak için <code>DELETE</code> yazın.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "İptal",
+    "backToSignIn": "Girişe dön",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

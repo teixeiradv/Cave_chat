@@ -1033,7 +1033,8 @@
         "audio": "Lyd",
         "gif": "GIF",
         "file": "Fil",
-        "storyMention": "Story-omtale"
+        "storyMention": "Story-omtale",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Lead",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "Direkte",
       "comments": "Kommentarer",
+      "liveComments": "Livestream-kommentarer",
       "ads": "Annoncer",
       "fbLeadAd": "FB-leadannonce",
       "inboundMessage": "Indgående besked",
@@ -1661,7 +1663,8 @@
       "audio": "Lyd",
       "gif": "GIF",
       "file": "Fil",
-      "storyMention": "Story-omtale"
+      "storyMention": "Story-omtale",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Seneste måned"
@@ -2976,7 +2979,8 @@
       "pipeline": "Pipelines",
       "moreOptions": "Flere muligheder",
       "findPlacesNearMe": "Find steder i nærheden",
-      "callPhoneNumber": "Ring til telefonnummer"
+      "callPhoneNumber": "Ring til telefonnummer",
+      "copyText": "Kopiér tekst"
     },
     "externalRequest": {
       "errors": {
@@ -3311,6 +3315,12 @@
       "invalidForCountry": "Dette er ikke et gyldigt telefonnummer for {country}.",
       "needsCountry": "Vælg landet, eller start nummeret med + og landekoden.",
       "invalidInternational": "Dette er ikke et gyldigt internationalt telefonnummer."
+    },
+    "copyText": {
+      "textLabel": "Tekst der skal kopieres",
+      "limitHint": "Op til {max} tegn efter variablerne er udfyldt.",
+      "fallbackHint": "På kanaler, der ikke kan kopiere tekst, modtager kontakten i stedet denne tekst som svar.",
+      "viewerTitle": "Kopierer denne tekst"
     }
   },
   "folders": {
@@ -4183,9 +4193,6 @@
     "description": "Den side, du leder efter, findes ikke eller er muligvis blevet flyttet.",
     "backToHome": "Tilbage til forsiden"
   },
-  "editProfile": {
-    "title": "Rediger profil"
-  },
   "channels": {
     "title": "Kanaler",
     "duplicated": {
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Billeder bliver ikke sendt her",
     "invalidPhoneNumber": "Dette er ikke et gyldigt telefonnummer. Medtag landekoden, for eksempel +1.",
     "buttonCallPhoneNumberUnsupported": "Denne knap kan ikke ringe til et telefonnummer her. Vælg en anden handling.",
+    "buttonCopyTextUnsupported": "Denne knap kan ikke kopiere tekst her. Vælg en anden handling.",
     "paymentRequest": {
       "title": "Betalingsanmodning",
       "cardEnding": "Kort, der ender på {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Product Ordered",
       "contactReferredANewContact": "Kontakt Referred A Ny Kontakt",
       "contactReferredExistingContact": "Kontakt Referred Existing Kontakt",
+      "contactBlockedBot": "Kontakt blokerede botten",
+      "contactUnblockedBot": "Kontakt fjernede blokeringen af botten",
       "callRecorded": "Opkald optaget",
       "callTranscribed": "Opkald transskriberet",
       "anyProduct": "Alle produkter",
@@ -11817,6 +11827,117 @@
       "failed": "Bookinglinket kunne ikke oprettes.",
       "noCalendars": "Ingen aftalekalendere endnu.",
       "manageCalendars": "Administrer aftalekalendere"
+    }
+  },
+  "templateStore": {
+    "title": "Skabelonbutik",
+    "description": "Skabeloner godkendt til den offentlige butik. Hver skabelon vises i de kategorier, du vælger.",
+    "add": "Tilføj",
+    "addCategory": "Tilføj kategori",
+    "renameCategory": "Omdøb",
+    "editCategories": "Rediger kategorier",
+    "templateId": "Skabelon-ID",
+    "template": "Skabelon",
+    "categories": "Kategorier",
+    "categoriesPlaceholder": "Ingen kategori",
+    "close": "Luk",
+    "removeChip": "Fjern {name}",
+    "categoriesHint": "Valgfrit. Uden kategori vises skabelonen kun under “Alle”.",
+    "noCategoriesYet": "Ingen kategorier endnu.",
+    "added": "Skabelon tilføjet til butikken",
+    "updated": "Kategorier opdateret",
+    "removed": "Skabelon fjernet fra butikken",
+    "removeError": "Skabelonen kunne ikke fjernes",
+    "removeTitle": "Fjern {name}?",
+    "removeDescription": "Den forsvinder fra butikken. Selve skabelonen og dens installationer berøres ikke.",
+    "saveError": "Kunne ikke gemme",
+    "deleteError": "Kategorien kunne ikke slettes",
+    "categoryCreated": "Kategori oprettet",
+    "categoryUpdated": "Kategori opdateret",
+    "categoryMoved": "Kategori flyttet",
+    "categoryDeleted": "Kategori slettet",
+    "deleteCategoryTitle": "Slet {name}?",
+    "deleteCategoryDescription": "Skabeloner i denne kategori: {count}. De bliver i butikken og vises under “Alle”.",
+    "moveUp": "Flyt op",
+    "moveDown": "Flyt ned",
+    "searchPlaceholder": "Søg efter navn eller skabelon-ID",
+    "emptyListings": "Ingen godkendte skabeloner endnu.",
+    "noMatches": "Ingen skabeloner matcher søgning eller filtre.",
+    "allCategories": "Alle kategorier",
+    "allStatuses": "Alle statusser",
+    "installs": "Installationer",
+    "owner": "Ejer",
+    "statusLabel": "Status",
+    "openInStore": "Åbn butik",
+    "storeUnavailable": "Din butik åbner på dit eget domæne. Opsæt et for at åbne den.",
+    "openTemplatePage": "Åbn skabelonsiden",
+    "remove": "Fjern",
+    "status": {
+      "published": "Udgivet",
+      "templateUnavailable": "Skabelon ikke tilgængelig",
+      "shareDisabled": "Delingslink slået fra"
+    },
+    "errors": {
+      "templateUnavailable": "Ingen skabelon med dette ID kan føjes til din butik.",
+      "listingExists": "Denne skabelon er allerede i din butik.",
+      "listingUnavailable": "Dette butiksopslag findes ikke længere.",
+      "listingLimit": "En butik kan højst indeholde {templateLimit} skabeloner.",
+      "categoryUnavailable": "Denne kategori findes ikke længere.",
+      "categoryNameTaken": "Der findes allerede en kategori med dette navn.",
+      "categoryLimit": "En butik kan højst have {categoryLimit} kategorier."
+    },
+    "store": {
+      "subtitle": "Færdige skabeloner, du installerer med ét klik.",
+      "pageTitle": "{tenantName} – Skabelonbutik",
+      "empty": "Ingen skabeloner i butikken endnu.",
+      "search": "Søg efter skabeloner",
+      "all": "Alle",
+      "categories": "Butikkens kategorier",
+      "noResults": "Ingen skabeloner matcher din søgning.",
+      "clearSearch": "Ryd søgning",
+      "by": "Af {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Vælg en skabelon",
+      "search": "Søg efter navn eller skabelon-ID",
+      "empty": "Ingen skabelon at tilføje.",
+      "error": "Skabeloner kunne ikke indlæses.",
+      "retry": "Prøv igen",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Arbejdsområder, der bliver slettet",
+    "noWorkspaces": "Du ejer ingen arbejdsområder.",
+    "warningGracePeriod": "Sletning starter efter en frist på 24 timer.",
+    "warningIrreversible": "Denne handling kan ikke fortrydes.",
+    "warningSubscriptions": "Annuller eventuelle abonnementer først.",
+    "signedInAs": "Logget ind som {email}",
+    "confirmationLabel": "Bekræftelse",
+    "confirmationHint": "Skriv <code>DELETE</code> for at bekræfte.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Annuller",
+    "backToSignIn": "Tilbage til log ind",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

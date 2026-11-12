@@ -62,11 +62,9 @@ const LEGACY_UNINDEXED_FKS = [
   "AppointmentCalendarReminder:flowId",
   "AppointmentReminderDispatch:workspaceId",
   "AppointmentReminderDispatch:reminderConfigId",
-  "Account:userId",
   "Account:tenantId",
   "Invitation:workspaceId",
   "Invitation:invitedBy",
-  "Session:userId",
   "AutomatedResponse:folderId",
   "AutomatedResponse:flowId",
   "BotField:folderId",
@@ -77,20 +75,14 @@ const LEGACY_UNINDEXED_FKS = [
   "ConnectSession:actorUserId",
   "ConnectSession:actorTokenId",
   "Connection:createdBy",
-  "ContactNote:createdById",
-  "Conversation:assignedUserId",
   "Conversation:assignedInboxTeamId",
-  "ConversationParticipant:userId",
   "Coupon:topicId",
   "CouponTopic:createdById",
   "CustomField:folderId",
   "DynamicImage:customFieldId",
-  "AuditLog:userId",
-  "File:userId",
   "FacebookMarketingMessageRecipient:workspaceId",
   "Flow:folderId",
   "GoogleAdsConversionEvent:integrationGoogleAdsId",
-  "Import:userId",
   "InboxTeamMember:inboxTeamId",
   "IntegrationGoogleCalendar:workspaceId",
   "IntegrationGoogleSheet:workspaceId",
@@ -119,14 +111,11 @@ const LEGACY_UNINDEXED_FKS = [
   "TemplateInstallation:installFolderId",
   "TemplateInstallation:installedBy",
   "UserDeviceToken:workspaceId",
-  "WhatsappCall:answeredByUserId",
-  "WhatsappCall:initiatedByUserId",
   "WhatsappSignupSession:ownerId",
   "WhatsappSignupSession:workspaceId",
   "WorkingHoursDateOverride:workingHoursId,workspaceId",
   "WorkingHoursMember:userId",
   "WorkingHoursMember:workingHoursId,workspaceId",
-  "WorkspaceMember:userId",
 ]
 
 describe("workspace purge coverage", () => {
@@ -181,6 +170,7 @@ describe("workspace purge coverage", () => {
       "WorkspaceMac",
       "WorkspaceBotMessageUsage",
       "WorkspaceDeletionRecord",
+      "ResourceDeletionLog",
     ])
   })
 
@@ -218,5 +208,17 @@ describe("workspace purge coverage", () => {
       fixedBaseline,
       "Remove fixed FKs from LEGACY_UNINDEXED_FKS.",
     ).toEqual([])
+  })
+
+  test("keeps ResourceDeletionLog primary-key only so it outlives its workspace", () => {
+    const ofTable = (entityType: string) =>
+      entriesByType(entityType).filter(
+        (entry) => entry.table === "ResourceDeletionLog",
+      )
+
+    expect(ofTable("fks")).toEqual([])
+    expect(ofTable("indexes")).toEqual([])
+    expect(ofTable("uniques")).toEqual([])
+    expect(ofTable("pks").map(indexColumns)).toEqual([["id"]])
   })
 })

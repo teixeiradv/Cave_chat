@@ -23,7 +23,6 @@ import { getTenantSettings } from "@/features/tenant/utils"
 import { getUserAvatarUrl } from "@/lib/auth/avatar"
 import { buildPlanNotice, buildUsageLabels } from "@/lib/quota-metrics"
 import { resolveTrialMessage, trialMessageClassName } from "@/lib/trial-message"
-import { EditProfileDialog } from "./edit-profile-dialog"
 import { RefreshAllChannelTokensButton } from "./refresh-all-channel-tokens-button"
 
 type AccountRailProps = {
@@ -93,7 +92,10 @@ export const AccountRail = async ({
         <BrandLogo size="sm" />
       </Link>
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-6 md:pb-2">
-        <div className="relative flex items-center gap-3">
+        <Link
+          className="flex items-center gap-3 rounded-lg p-1 outline-hidden transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          href="/account"
+        >
           <Avatar className="size-11">
             <AvatarImage alt={displayName} src={avatarUrl ?? ""} />
             <AvatarFallback className="rounded-full text-sm">
@@ -108,8 +110,7 @@ export const AccountRail = async ({
               {user.email}
             </span>
           </div>
-          <EditProfileDialog className="absolute inset-e-0 top-0" user={user} />
-        </div>
+        </Link>
 
         {cloud && (
           <div className="flex flex-col gap-4 border-t pt-5">

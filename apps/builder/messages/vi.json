@@ -1075,7 +1075,8 @@
         "audio": "Âm thanh",
         "gif": "GIF",
         "file": "Tệp",
-        "storyMention": "Nhắc tới trong Story"
+        "storyMention": "Nhắc tới trong Story",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Khách hàng tiềm năng",
@@ -1127,6 +1128,7 @@
     "sources": {
       "direct": "Trực tiếp",
       "comments": "Bình luận",
+      "liveComments": "Bình luận livestream",
       "ads": "Quảng cáo",
       "fbLeadAd": "FB Lead Ad",
       "inboundMessage": "Tin nhắn đến",
@@ -2444,7 +2446,8 @@
       "audio": "Âm thanh",
       "gif": "GIF",
       "file": "Tệp",
-      "storyMention": "Nhắc tới trong Story"
+      "storyMention": "Nhắc tới trong Story",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Tháng trước"
@@ -3174,7 +3177,8 @@
       "pipeline": "Quản lý Pipeline",
       "moreOptions": "Tùy chọn khác",
       "findPlacesNearMe": "Tìm địa điểm gần tôi",
-      "callPhoneNumber": "Gọi số điện thoại"
+      "callPhoneNumber": "Gọi số điện thoại",
+      "copyText": "Sao chép văn bản"
     },
     "externalRequest": {
       "errors": {
@@ -3509,6 +3513,12 @@
       "invalidForCountry": "Số này không phải số điện thoại hợp lệ của {country}.",
       "needsCountry": "Chọn quốc gia, hoặc nhập số bắt đầu bằng + và mã quốc gia.",
       "invalidInternational": "Số điện thoại quốc tế không hợp lệ."
+    },
+    "copyText": {
+      "textLabel": "Nội dung cần sao chép",
+      "limitHint": "Tối đa {max} ký tự sau khi điền biến.",
+      "fallbackHint": "Ở kênh không hỗ trợ sao chép, khách sẽ nhận nội dung này dưới dạng tin nhắn trả lời.",
+      "viewerTitle": "Sao chép nội dung này"
     }
   },
   "folders": {
@@ -4381,9 +4391,6 @@
     "description": "Trang bạn đang tìm không tồn tại hoặc có thể đã được di chuyển.",
     "backToHome": "Về trang chủ"
   },
-  "editProfile": {
-    "title": "Chỉnh sửa hồ sơ"
-  },
   "messages": {
     "timeAgo": {
       "now": "Vừa xong",
@@ -4598,6 +4605,7 @@
     "savedReplyImagesNotSentHere": "Ảnh sẽ không được gửi ở đây",
     "invalidPhoneNumber": "Số điện thoại không hợp lệ. Hãy kèm mã quốc gia, ví dụ +1.",
     "buttonCallPhoneNumberUnsupported": "Nút này không thể gọi số điện thoại ở đây. Hãy chọn hành động khác.",
+    "buttonCopyTextUnsupported": "Nút này không sao chép văn bản được ở đây. Hãy chọn hành động khác.",
     "paymentRequest": {
       "title": "Yêu cầu thanh toán",
       "cardEnding": "Thẻ đuôi {lastFourDigits}",
@@ -5707,6 +5715,8 @@
       "productOrdered": "Sản phẩm đã đặt",
       "contactReferredANewContact": "Liên hệ giới thiệu liên hệ mới",
       "contactReferredExistingContact": "Liên hệ giới thiệu liên hệ hiện có",
+      "contactBlockedBot": "Liên hệ chặn bot",
+      "contactUnblockedBot": "Liên hệ bỏ chặn bot",
       "callRecorded": "Cuộc gọi đã ghi âm",
       "callTranscribed": "Cuộc gọi đã chuyển văn bản",
       "anyProduct": "Bất kỳ sản phẩm nào",
@@ -11817,6 +11827,117 @@
       "failed": "Không tạo được link đặt lịch.",
       "noCalendars": "Chưa có calendar đặt lịch nào.",
       "manageCalendars": "Quản lý calendar đặt lịch"
+    }
+  },
+  "templateStore": {
+    "title": "Cửa hàng template",
+    "description": "Các template đã được duyệt cho cửa hàng công khai. Mỗi template xuất hiện trong các danh mục bạn chọn.",
+    "add": "Thêm",
+    "addCategory": "Thêm danh mục",
+    "renameCategory": "Đổi tên",
+    "editCategories": "Sửa danh mục",
+    "templateId": "ID template",
+    "template": "Template",
+    "categories": "Danh mục",
+    "categoriesPlaceholder": "Không có category",
+    "close": "Đóng",
+    "removeChip": "Bỏ {name}",
+    "categoriesHint": "Tuỳ chọn. Không chọn category thì template chỉ hiện ở mục “Tất cả”.",
+    "noCategoriesYet": "Chưa có danh mục nào.",
+    "added": "Đã thêm template vào cửa hàng",
+    "updated": "Đã cập nhật danh mục",
+    "removed": "Đã gỡ template khỏi cửa hàng",
+    "removeError": "Không thể gỡ template",
+    "removeTitle": "Gỡ {name}?",
+    "removeDescription": "Template sẽ biến mất khỏi cửa hàng. Bản thân template và các lượt cài đặt không bị ảnh hưởng.",
+    "saveError": "Không thể lưu",
+    "deleteError": "Không thể xóa danh mục",
+    "categoryCreated": "Đã tạo danh mục",
+    "categoryUpdated": "Đã cập nhật danh mục",
+    "categoryMoved": "Đã di chuyển danh mục",
+    "categoryDeleted": "Đã xóa danh mục",
+    "deleteCategoryTitle": "Xóa {name}?",
+    "deleteCategoryDescription": "Số template trong danh mục này: {count}. Chúng vẫn ở trong cửa hàng và hiện ở mục “Tất cả”.",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "searchPlaceholder": "Tìm theo tên hoặc ID template",
+    "emptyListings": "Chưa có template nào được duyệt.",
+    "noMatches": "Không có template nào khớp với tìm kiếm hoặc bộ lọc.",
+    "allCategories": "Tất cả danh mục",
+    "allStatuses": "Tất cả trạng thái",
+    "installs": "Lượt cài đặt",
+    "owner": "Chủ sở hữu",
+    "statusLabel": "Trạng thái",
+    "openInStore": "Mở cửa hàng",
+    "storeUnavailable": "Cửa hàng của bạn mở trên tên miền riêng của bạn. Hãy thiết lập tên miền để mở.",
+    "openTemplatePage": "Mở trang template",
+    "remove": "Gỡ",
+    "status": {
+      "published": "Đã đăng",
+      "templateUnavailable": "Template không khả dụng",
+      "shareDisabled": "Liên kết chia sẻ đang tắt"
+    },
+    "errors": {
+      "templateUnavailable": "Không có template nào với ID này có thể thêm vào cửa hàng của bạn.",
+      "listingExists": "Template này đã có trong cửa hàng của bạn.",
+      "listingUnavailable": "Mục này không còn trong cửa hàng.",
+      "listingLimit": "Một cửa hàng chứa tối đa {templateLimit} template.",
+      "categoryUnavailable": "Danh mục này không còn tồn tại.",
+      "categoryNameTaken": "Đã có danh mục với tên này.",
+      "categoryLimit": "Một cửa hàng có tối đa {categoryLimit} danh mục."
+    },
+    "store": {
+      "subtitle": "Template dựng sẵn, cài đặt chỉ với một cú nhấp.",
+      "pageTitle": "{tenantName} – Cửa hàng template",
+      "empty": "Cửa hàng chưa có template nào.",
+      "search": "Tìm template",
+      "all": "Tất cả",
+      "categories": "Danh mục cửa hàng",
+      "noResults": "Không có template nào khớp với tìm kiếm.",
+      "clearSearch": "Xóa tìm kiếm",
+      "by": "Bởi {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Chọn template",
+      "search": "Tìm theo tên hoặc ID template",
+      "empty": "Không có template nào có thể thêm.",
+      "error": "Không tải được danh sách template.",
+      "retry": "Thử lại",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Không gian làm việc sẽ bị xoá",
+    "noWorkspaces": "Bạn không sở hữu không gian làm việc nào.",
+    "warningGracePeriod": "Việc xoá bắt đầu sau thời gian ân hạn 24 giờ.",
+    "warningIrreversible": "Không thể khôi phục thao tác này.",
+    "warningSubscriptions": "Hãy huỷ mọi gói đăng ký trước.",
+    "signedInAs": "Đã đăng nhập với {email}",
+    "confirmationLabel": "Xác nhận",
+    "confirmationHint": "Nhập <code>DELETE</code> để xác nhận.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Huỷ",
+    "backToSignIn": "Quay lại đăng nhập",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

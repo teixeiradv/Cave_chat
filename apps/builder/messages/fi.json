@@ -1033,7 +1033,8 @@
         "audio": "Ääni",
         "gif": "GIF",
         "file": "Tiedosto",
-        "storyMention": "Maininta tarinassa"
+        "storyMention": "Maininta tarinassa",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Liidi",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "Suora",
       "comments": "Kommentit",
+      "liveComments": "Livestream-kommentit",
       "ads": "Mainokset",
       "fbLeadAd": "FB-liidimainos",
       "inboundMessage": "Saapuva viesti",
@@ -1661,7 +1663,8 @@
       "audio": "Ääni",
       "gif": "GIF",
       "file": "Tiedosto",
-      "storyMention": "Maininta tarinassa"
+      "storyMention": "Maininta tarinassa",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Viime kuukausi"
@@ -2976,7 +2979,8 @@
       "pipeline": "Pipelinet",
       "moreOptions": "Lisää vaihtoehtoja",
       "findPlacesNearMe": "Etsi lähellä olevia paikkoja",
-      "callPhoneNumber": "Soita puhelinnumeroon"
+      "callPhoneNumber": "Soita puhelinnumeroon",
+      "copyText": "Kopioi teksti"
     },
     "externalRequest": {
       "errors": {
@@ -3311,6 +3315,12 @@
       "invalidForCountry": "Tämä ei ole kelvollinen puhelinnumero maassa {country}.",
       "needsCountry": "Valitse maa tai aloita numero +-merkillä ja maatunnuksella.",
       "invalidInternational": "Tämä ei ole kelvollinen kansainvälinen puhelinnumero."
+    },
+    "copyText": {
+      "textLabel": "Kopioitava teksti",
+      "limitHint": "Enintään {max} merkkiä muuttujien täyttämisen jälkeen.",
+      "fallbackHint": "Kanavilla, jotka eivät voi kopioida tekstiä, yhteyshenkilö saa tämän tekstin vastauksena.",
+      "viewerTitle": "Kopioi tämän tekstin"
     }
   },
   "folders": {
@@ -4183,9 +4193,6 @@
     "description": "Etsimääsi sivua ei ole olemassa tai se on voitu siirtää.",
     "backToHome": "Takaisin etusivulle"
   },
-  "editProfile": {
-    "title": "Muokkaa profiilia"
-  },
   "channels": {
     "title": "Kanavat",
     "duplicated": {
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Kuvia ei lähetetä täällä",
     "invalidPhoneNumber": "Tämä ei ole kelvollinen puhelinnumero. Lisää maatunnus, esimerkiksi +1.",
     "buttonCallPhoneNumberUnsupported": "Tämä painike ei voi soittaa puhelinnumeroon täällä. Valitse toinen toiminto.",
+    "buttonCopyTextUnsupported": "Tämä painike ei voi kopioida tekstiä tässä. Valitse toinen toiminto.",
     "paymentRequest": {
       "title": "Maksupyyntö",
       "cardEnding": "Kortti, joka päättyy {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Tuote tilattu",
       "contactReferredANewContact": "Yhteystieto suositteli uutta yhteystietoa",
       "contactReferredExistingContact": "Yhteystieto suositteli olemassa olevaa yhteystietoa",
+      "contactBlockedBot": "Yhteystieto esti botin",
+      "contactUnblockedBot": "Yhteystieto poisti botin eston",
       "callRecorded": "Puhelu tallennettu",
       "callTranscribed": "Puhelu litteroitu",
       "anyProduct": "Mikä tahansa tuote",
@@ -11817,6 +11827,117 @@
       "failed": "Varauslinkin luominen epäonnistui.",
       "noCalendars": "Ei vielä tapaamiskalentereita.",
       "manageCalendars": "Hallitse tapaamiskalentereita"
+    }
+  },
+  "templateStore": {
+    "title": "Mallikauppa",
+    "description": "Julkiseen kauppaan hyväksytyt mallit. Jokainen malli näkyy valitsemissasi luokissa.",
+    "add": "Lisää",
+    "addCategory": "Lisää luokka",
+    "renameCategory": "Nimeä uudelleen",
+    "editCategories": "Muokkaa luokkia",
+    "templateId": "Mallin tunnus",
+    "template": "Malli",
+    "categories": "Luokat",
+    "categoriesPlaceholder": "Ei luokkaa",
+    "close": "Sulje",
+    "removeChip": "Poista {name}",
+    "categoriesHint": "Valinnainen. Ilman luokkaa malli näkyy vain kohdassa “Kaikki”.",
+    "noCategoriesYet": "Ei vielä luokkia.",
+    "added": "Malli lisätty kauppaan",
+    "updated": "Luokat päivitetty",
+    "removed": "Malli poistettu kaupasta",
+    "removeError": "Mallia ei voitu poistaa",
+    "removeTitle": "Poistetaanko {name}?",
+    "removeDescription": "Se katoaa kaupasta. Itse malli ja sen asennukset eivät muutu.",
+    "saveError": "Tallennus epäonnistui",
+    "deleteError": "Luokkaa ei voitu poistaa",
+    "categoryCreated": "Luokka luotu",
+    "categoryUpdated": "Luokka päivitetty",
+    "categoryMoved": "Luokka siirretty",
+    "categoryDeleted": "Luokka poistettu",
+    "deleteCategoryTitle": "Poistetaanko {name}?",
+    "deleteCategoryDescription": "Malleja tässä luokassa: {count}. Ne pysyvät kaupassa ja näkyvät kohdassa “Kaikki”.",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "searchPlaceholder": "Hae nimellä tai mallin tunnuksella",
+    "emptyListings": "Ei vielä hyväksyttyjä malleja.",
+    "noMatches": "Mikään malli ei vastaa hakua tai suodattimia.",
+    "allCategories": "Kaikki luokat",
+    "allStatuses": "Kaikki tilat",
+    "installs": "Asennukset",
+    "owner": "Omistaja",
+    "statusLabel": "Tila",
+    "openInStore": "Avaa kauppa",
+    "storeUnavailable": "Kauppasi aukeaa omalla verkkotunnuksellasi. Ota sellainen käyttöön avataksesi sen.",
+    "openTemplatePage": "Avaa mallin sivu",
+    "remove": "Poista",
+    "status": {
+      "published": "Julkaistu",
+      "templateUnavailable": "Malli ei ole saatavilla",
+      "shareDisabled": "Jakolinkki pois päältä"
+    },
+    "errors": {
+      "templateUnavailable": "Tällä tunnuksella ei voi lisätä mallia kauppaasi.",
+      "listingExists": "Tämä malli on jo kaupassasi.",
+      "listingUnavailable": "Tätä kaupan kohdetta ei ole enää.",
+      "listingLimit": "Kauppa voi sisältää enintään {templateLimit} mallia.",
+      "categoryUnavailable": "Tätä luokkaa ei ole enää.",
+      "categoryNameTaken": "Tämänniminen luokka on jo olemassa.",
+      "categoryLimit": "Kaupassa voi olla enintään {categoryLimit} luokkaa."
+    },
+    "store": {
+      "subtitle": "Valmiita malleja, jotka asennat yhdellä napsautuksella.",
+      "pageTitle": "{tenantName} – Mallikauppa",
+      "empty": "Kaupassa ei ole vielä malleja.",
+      "search": "Hae malleja",
+      "all": "Kaikki",
+      "categories": "Kaupan luokat",
+      "noResults": "Mikään malli ei vastaa hakua.",
+      "clearSearch": "Tyhjennä haku",
+      "by": "Tekijä: {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Valitse malli",
+      "search": "Hae nimellä tai mallin tunnuksella",
+      "empty": "Ei lisättävää mallia.",
+      "error": "Malleja ei voitu ladata.",
+      "retry": "Yritä uudelleen",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Työtilat, jotka poistetaan",
+    "noWorkspaces": "Et omista yhtään työtilaa.",
+    "warningGracePeriod": "Poisto alkaa 24 tunnin lisäajan jälkeen.",
+    "warningIrreversible": "Tätä toimintoa ei voi palauttaa.",
+    "warningSubscriptions": "Peruuta kaikki tilaukset ensin.",
+    "signedInAs": "Kirjautunut sisään käyttäjänä {email}",
+    "confirmationLabel": "Vahvistus",
+    "confirmationHint": "Kirjoita <code>DELETE</code> vahvistaaksesi.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Peruuta",
+    "backToSignIn": "Takaisin kirjautumiseen",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

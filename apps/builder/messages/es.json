@@ -1033,7 +1033,8 @@
         "audio": "Audio",
         "gif": "GIF",
         "file": "Archivo",
-        "storyMention": "Mención en historia"
+        "storyMention": "Mención en historia",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Cliente potencial",
@@ -1085,6 +1086,7 @@
     "sources": {
       "direct": "Directo",
       "comments": "Comentarios",
+      "liveComments": "Comentarios en directo",
       "ads": "Anuncios",
       "fbLeadAd": "Anuncio de clientes potenciales de Facebook",
       "inboundMessage": "Mensaje entrante",
@@ -1817,7 +1819,8 @@
       "audio": "Audio",
       "gif": "GIF",
       "file": "Archivo",
-      "storyMention": "Mención en historia"
+      "storyMention": "Mención en historia",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Último mes"
@@ -3132,7 +3135,8 @@
       "pipeline": "Pipelines",
       "moreOptions": "Más opciones",
       "findPlacesNearMe": "Buscar lugares cerca de mí",
-      "callPhoneNumber": "Llamar a un número de teléfono"
+      "callPhoneNumber": "Llamar a un número de teléfono",
+      "copyText": "Copiar texto"
     },
     "externalRequest": {
       "errors": {
@@ -3467,6 +3471,12 @@
       "invalidForCountry": "No es un número de teléfono válido para {country}.",
       "needsCountry": "Elige el país o empieza el número con + y el código de país.",
       "invalidInternational": "No es un número de teléfono internacional válido."
+    },
+    "copyText": {
+      "textLabel": "Texto para copiar",
+      "limitHint": "Hasta {max} caracteres tras rellenar las variables.",
+      "fallbackHint": "En los canales que no pueden copiar texto, el contacto recibe este texto como respuesta.",
+      "viewerTitle": "Copia este texto"
     }
   },
   "folders": {
@@ -4339,9 +4349,6 @@
     "description": "La página que buscas no existe o puede que se haya movido.",
     "backToHome": "Volver al inicio"
   },
-  "editProfile": {
-    "title": "Editar perfil"
-  },
   "messages": {
     "timeAgo": {
       "now": "ahora",
@@ -4556,6 +4563,7 @@
     "savedReplyImagesNotSentHere": "Las imágenes no se enviarán aquí",
     "invalidPhoneNumber": "No es un número de teléfono válido. Incluye el código de país, por ejemplo +1.",
     "buttonCallPhoneNumberUnsupported": "Este botón no puede llamar a un número aquí. Elige otra acción.",
+    "buttonCopyTextUnsupported": "Este botón no puede copiar texto aquí. Elige otra acción.",
     "paymentRequest": {
       "title": "Solicitud de pago",
       "cardEnding": "Tarjeta terminada en {lastFourDigits}",
@@ -5998,6 +6006,8 @@
       "productOrdered": "Producto pedido",
       "contactReferredANewContact": "El contacto refirió a un contacto nuevo",
       "contactReferredExistingContact": "El contacto refirió a un contacto existente",
+      "contactBlockedBot": "El contacto bloqueó el bot",
+      "contactUnblockedBot": "El contacto desbloqueó el bot",
       "callRecorded": "Llamada grabada",
       "callTranscribed": "Llamada transcrita",
       "anyProduct": "Cualquier producto",
@@ -11817,6 +11827,117 @@
       "failed": "No se pudo crear el enlace de reserva.",
       "noCalendars": "Aún no hay calendarios de citas.",
       "manageCalendars": "Gestionar calendarios de citas"
+    }
+  },
+  "templateStore": {
+    "title": "Tienda de plantillas",
+    "description": "Plantillas aprobadas para la tienda pública. Cada plantilla aparece en las categorías que elijas.",
+    "add": "Añadir",
+    "addCategory": "Añadir categoría",
+    "renameCategory": "Renombrar",
+    "editCategories": "Editar categorías",
+    "templateId": "ID de plantilla",
+    "template": "Plantilla",
+    "categories": "Categorías",
+    "categoriesPlaceholder": "Sin categoría",
+    "close": "Cerrar",
+    "removeChip": "Quitar {name}",
+    "categoriesHint": "Opcional. Sin categoría, la plantilla solo aparece en «Todas».",
+    "noCategoriesYet": "Aún no hay categorías.",
+    "added": "Plantilla añadida a la tienda",
+    "updated": "Categorías actualizadas",
+    "removed": "Plantilla eliminada de la tienda",
+    "removeError": "No se pudo eliminar la plantilla",
+    "removeTitle": "¿Quitar {name}?",
+    "removeDescription": "Desaparece de la tienda. La plantilla y sus instalaciones no se ven afectadas.",
+    "saveError": "No se pudo guardar",
+    "deleteError": "No se pudo eliminar la categoría",
+    "categoryCreated": "Categoría creada",
+    "categoryUpdated": "Categoría actualizada",
+    "categoryMoved": "Categoría movida",
+    "categoryDeleted": "Categoría eliminada",
+    "deleteCategoryTitle": "¿Eliminar {name}?",
+    "deleteCategoryDescription": "Plantillas en esta categoría: {count}. Siguen en la tienda y aparecen en «Todas».",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "searchPlaceholder": "Buscar por nombre o ID de plantilla",
+    "emptyListings": "Aún no hay plantillas aprobadas.",
+    "noMatches": "Ninguna plantilla coincide con la búsqueda o los filtros.",
+    "allCategories": "Todas las categorías",
+    "allStatuses": "Todos los estados",
+    "installs": "Instalaciones",
+    "owner": "Propietario",
+    "statusLabel": "Estado",
+    "openInStore": "Abrir tienda",
+    "storeUnavailable": "Tu tienda se abre en tu dominio personalizado. Configura uno para abrirla.",
+    "openTemplatePage": "Abrir página de la plantilla",
+    "remove": "Quitar",
+    "status": {
+      "published": "Publicada",
+      "templateUnavailable": "Plantilla no disponible",
+      "shareDisabled": "Enlace para compartir desactivado"
+    },
+    "errors": {
+      "templateUnavailable": "Ninguna plantilla con este ID se puede añadir a tu tienda.",
+      "listingExists": "Esta plantilla ya está en tu tienda.",
+      "listingUnavailable": "Esta entrada de la tienda ya no existe.",
+      "listingLimit": "Una tienda puede contener como máximo {templateLimit} plantillas.",
+      "categoryUnavailable": "Esta categoría ya no existe.",
+      "categoryNameTaken": "Ya existe una categoría con este nombre.",
+      "categoryLimit": "Una tienda puede tener como máximo {categoryLimit} categorías."
+    },
+    "store": {
+      "subtitle": "Plantillas listas para instalar con un clic.",
+      "pageTitle": "{tenantName} – Tienda de plantillas",
+      "empty": "Aún no hay plantillas en la tienda.",
+      "search": "Buscar plantillas",
+      "all": "Todas",
+      "categories": "Categorías de la tienda",
+      "noResults": "Ninguna plantilla coincide con tu búsqueda.",
+      "clearSearch": "Borrar búsqueda",
+      "by": "Por {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Selecciona una plantilla",
+      "search": "Buscar por nombre o ID de plantilla",
+      "empty": "No hay plantillas disponibles para añadir.",
+      "error": "No se pudieron cargar las plantillas.",
+      "retry": "Reintentar",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Espacios de trabajo que se eliminarán",
+    "noWorkspaces": "No eres propietario de ningún espacio de trabajo.",
+    "warningGracePeriod": "La eliminación comienza tras un período de gracia de 24 horas.",
+    "warningIrreversible": "Esta acción no se puede recuperar.",
+    "warningSubscriptions": "Cancela primero las suscripciones.",
+    "signedInAs": "Has iniciado sesión como {email}",
+    "confirmationLabel": "Confirmación",
+    "confirmationHint": "Escribe <code>DELETE</code> para confirmar.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Cancelar",
+    "backToSignIn": "Volver a iniciar sesión",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }

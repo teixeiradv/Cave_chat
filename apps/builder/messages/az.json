@@ -1075,7 +1075,8 @@
         "audio": "Səs",
         "gif": "GIF",
         "file": "Fayl",
-        "storyMention": "Hekayədə qeyd"
+        "storyMention": "Hekayədə qeyd",
+        "reel": "Reel"
       },
       "ctwaConversionTypes": {
         "lead": "Potensial müştəri",
@@ -1127,6 +1128,7 @@
     "sources": {
       "direct": "Birbaşa",
       "comments": "Şərhlər",
+      "liveComments": "Canlı yayım şərhləri",
       "ads": "Reklamlar",
       "fbLeadAd": "FB potensial müştəri reklamı",
       "inboundMessage": "Daxil olan mesaj",
@@ -1868,7 +1870,8 @@
       "audio": "Səs",
       "gif": "GIF",
       "file": "Fayl",
-      "storyMention": "Hekayədə qeyd"
+      "storyMention": "Hekayədə qeyd",
+      "reel": "Reel"
     },
     "lastMonth": {
       "label": "Keçən ay"
@@ -3814,7 +3817,8 @@
       "pipeline": "Satış xətləri",
       "moreOptions": "Daha çox seçim",
       "findPlacesNearMe": "Yaxınlığımdakı yerləri tap",
-      "callPhoneNumber": "Telefon nömrəsinə zəng et"
+      "callPhoneNumber": "Telefon nömrəsinə zəng et",
+      "copyText": "Mətni kopyala"
     },
     "externalRequest": {
       "errors": {
@@ -4149,6 +4153,12 @@
       "invalidForCountry": "Bu, {country} üçün etibarlı telefon nömrəsi deyil.",
       "needsCountry": "Ölkəni seçin və ya nömrəni + və ölkə kodu ilə başlayın.",
       "invalidInternational": "Bu etibarlı beynəlxalq telefon nömrəsi deyil."
+    },
+    "copyText": {
+      "textLabel": "Kopyalanacaq mətn",
+      "limitHint": "Dəyişənlər doldurulduqdan sonra ən çox {max} simvol.",
+      "fallbackHint": "Mətn kopyalaya bilməyən kanallarda kontakt bu mətni cavab kimi alır.",
+      "viewerTitle": "Bu mətni kopyalayır"
     }
   },
   "folders": {
@@ -5021,9 +5031,6 @@
     "description": "Axtardığınız səhifə mövcud deyil və ya başqa yerə köçürülüb.",
     "backToHome": "Əsas səhifəyə qayıt"
   },
-  "editProfile": {
-    "title": "Profili redaktə et"
-  },
   "messages": {
     "timeAgo": {
       "now": "indi",
@@ -5238,6 +5245,7 @@
     "savedReplyImagesNotSentHere": "Şəkillər burada göndərilməyəcək",
     "invalidPhoneNumber": "Bu etibarlı telefon nömrəsi deyil. Ölkə kodunu daxil edin, məsələn +1.",
     "buttonCallPhoneNumberUnsupported": "Bu düymə burada telefon nömrəsinə zəng edə bilməz. Başqa əməliyyat seçin.",
+    "buttonCopyTextUnsupported": "Bu düymə burada mətn kopyalaya bilməz. Başqa əməliyyat seçin.",
     "paymentRequest": {
       "title": "Ödəniş sorğusu",
       "cardEnding": "Sonu {lastFourDigits} olan kart",
@@ -6680,6 +6688,8 @@
       "productOrdered": "Məhsul sifariş edilib",
       "contactReferredANewContact": "Kontakt yeni kontakt dəvət edib",
       "contactReferredExistingContact": "Kontakt mövcud kontaktı dəvət edib",
+      "contactBlockedBot": "Kontakt botu bloklayıb",
+      "contactUnblockedBot": "Kontakt botun blokunu açıb",
       "callRecorded": "Zəng qeydə alınıb",
       "callTranscribed": "Zəng mətnə çevrilib",
       "anyProduct": "İstənilən məhsul",
@@ -11817,6 +11827,117 @@
       "failed": "Rezervasiya linki yaradıla bilmədi.",
       "noCalendars": "Hələ görüş təqvimi yoxdur.",
       "manageCalendars": "Görüş təqvimlərini idarə et"
+    }
+  },
+  "templateStore": {
+    "title": "Şablon mağazası",
+    "description": "İctimai mağaza üçün təsdiqlənmiş şablonlar. Hər şablon seçdiyiniz kateqoriyalarda görünür.",
+    "add": "Əlavə et",
+    "addCategory": "Kateqoriya əlavə et",
+    "renameCategory": "Adını dəyiş",
+    "editCategories": "Kateqoriyaları redaktə et",
+    "templateId": "Şablon ID-si",
+    "template": "Şablon",
+    "categories": "Kateqoriyalar",
+    "categoriesPlaceholder": "Kateqoriya yoxdur",
+    "close": "Bağla",
+    "removeChip": "{name} sil",
+    "categoriesHint": "İstəyə bağlı. Kateqoriyasız şablon yalnız “Hamısı” altında görünür.",
+    "noCategoriesYet": "Hələ kateqoriya yoxdur.",
+    "added": "Şablon mağazaya əlavə edildi",
+    "updated": "Kateqoriyalar yeniləndi",
+    "removed": "Şablon mağazadan silindi",
+    "removeError": "Şablon silinə bilmədi",
+    "removeTitle": "{name} silinsin?",
+    "removeDescription": "Mağazadan itir. Şablonun özünə və quraşdırmalarına təsir etmir.",
+    "saveError": "Yadda saxlamaq mümkün olmadı",
+    "deleteError": "Kateqoriya silinə bilmədi",
+    "categoryCreated": "Kateqoriya yaradıldı",
+    "categoryUpdated": "Kateqoriya yeniləndi",
+    "categoryMoved": "Kateqoriya köçürüldü",
+    "categoryDeleted": "Kateqoriya silindi",
+    "deleteCategoryTitle": "{name} silinsin?",
+    "deleteCategoryDescription": "Bu kateqoriyadakı şablonlar: {count}. Mağazada qalır və “Hamısı” altında görünür.",
+    "moveUp": "Yuxarı apar",
+    "moveDown": "Aşağı apar",
+    "searchPlaceholder": "Ad və ya şablon ID-si ilə axtar",
+    "emptyListings": "Hələ təsdiqlənmiş şablon yoxdur.",
+    "noMatches": "Axtarış və ya filtrlərə uyğun şablon yoxdur.",
+    "allCategories": "Bütün kateqoriyalar",
+    "allStatuses": "Bütün statuslar",
+    "installs": "Quraşdırmalar",
+    "owner": "Sahib",
+    "statusLabel": "Status",
+    "openInStore": "Mağazanı aç",
+    "storeUnavailable": "Mağazanız fərdi domeninizdə açılır. Açmaq üçün birini qurun.",
+    "openTemplatePage": "Şablon səhifəsini aç",
+    "remove": "Sil",
+    "status": {
+      "published": "Dərc edilib",
+      "templateUnavailable": "Şablon əlçatan deyil",
+      "shareDisabled": "Paylaşım linki söndürülüb"
+    },
+    "errors": {
+      "templateUnavailable": "Bu ID ilə heç bir şablon mağazanıza əlavə edilə bilməz.",
+      "listingExists": "Bu şablon artıq mağazanızdadır.",
+      "listingUnavailable": "Bu mağaza qeydi artıq mövcud deyil.",
+      "listingLimit": "Bir mağaza ən çox {templateLimit} şablon saxlaya bilər.",
+      "categoryUnavailable": "Bu kateqoriya artıq mövcud deyil.",
+      "categoryNameTaken": "Bu adda kateqoriya artıq var.",
+      "categoryLimit": "Bir mağazada ən çox {categoryLimit} kateqoriya ola bilər."
+    },
+    "store": {
+      "subtitle": "Bir kliklə quraşdıra biləcəyiniz hazır şablonlar.",
+      "pageTitle": "{tenantName} – Şablon mağazası",
+      "empty": "Mağazada hələ şablon yoxdur.",
+      "search": "Şablon axtar",
+      "all": "Hamısı",
+      "categories": "Mağaza kateqoriyaları",
+      "noResults": "Axtarışınıza uyğun şablon yoxdur.",
+      "clearSearch": "Axtarışı təmizlə",
+      "by": "Naşir: {publisherName}"
+    },
+    "picker": {
+      "placeholder": "Şablon seçin",
+      "search": "Ad və ya şablon ID-si ilə axtar",
+      "empty": "Əlavə ediləcək şablon yoxdur.",
+      "error": "Şablonlar yüklənmədi.",
+      "retry": "Yenidən cəhd et",
+      "meta": "ID {id} · {workspace}"
+    }
+  },
+  "accountDeletion": {
+    "title": "Delete account",
+    "description": "Your owned workspaces will be deleted with your account.",
+    "workspacesTitle": "Silinəcək iş sahələri",
+    "noWorkspaces": "Heç bir iş sahəsinə sahib deyilsiniz.",
+    "warningGracePeriod": "Silinmə 24 saatlıq möhlətdən sonra başlayır.",
+    "warningIrreversible": "Bu əməliyyat geri qaytarıla bilməz.",
+    "warningSubscriptions": "Əvvəlcə bütün abunəlikləri ləğv edin.",
+    "signedInAs": "{email} kimi daxil olmusunuz",
+    "confirmationLabel": "Təsdiq",
+    "confirmationHint": "Təsdiq etmək üçün <code>DELETE</code> yazın.",
+    "confirmationError": "Type DELETE exactly to confirm.",
+    "supportRequired": "Contact support to delete this reseller account.",
+    "submit": "Delete account",
+    "cancel": "Ləğv et",
+    "backToSignIn": "Girişə qayıt",
+    "receivedTitle": "Deletion request received",
+    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+  },
+  "account": {
+    "title": "Account settings",
+    "description": "Manage your profile and account settings.",
+    "backToWorkspaces": "Workspaces",
+    "profile": {
+      "title": "Profile",
+      "description": "Update your name and profile image."
+    },
+    "emailReadOnly": "Email can't be changed",
+    "dangerZone": {
+      "title": "Danger zone",
+      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
+      "openSettings": "Delete account"
     }
   }
 }
