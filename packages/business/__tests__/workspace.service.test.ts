@@ -618,48 +618,17 @@ describe("WorkspaceService.create — additional members", () => {
   })
 })
 
-describe("WorkspaceService.create — community workspace limit", () => {
-  test("creates the first workspace under the distributed lock", async () => {
+// CaveChat removed upstream's one-workspace-per-owner cap on community.
+describe("WorkspaceService.create — no community workspace limit", () => {
+  test("creates more workspaces for an owner who already has some", async () => {
     isCommunity.mockReturnValue(true)
-    countWorkspaces.mockResolvedValue(0)
+    countWorkspaces.mockResolvedValue(5)
 
-    const result = await workspaceService.create(createInput())
+    const first = await workspaceService.create(createInput())
+    const second = await workspaceService.create(createInput())
 
-    expect(result).toEqual({ id: "ws-1", organizationId: "org-1" })
-    expect(runExclusive).toHaveBeenCalledTimes(1)
-    expect(runExclusive.mock.calls[0][0].key).toBe("workspace-limit:user-1")
-    expect(countWorkspaces).toHaveBeenCalledTimes(1)
-  })
-
-  test("throws workspaceLimitReached for the second workspace", async () => {
-    isCommunity.mockReturnValue(true)
-    countWorkspaces.mockResolvedValue(1)
-
-    await expect(workspaceService.create(createInput())).rejects.toMatchObject({
-      code: "workspaceLimitReached",
-    })
-    expect(insert).not.toHaveBeenCalled()
-    expect(quotaEnforcementService.tryConsume).not.toHaveBeenCalled()
-  })
-
-  test("keys the lock on data.ownerId when it differs from createdBy", async () => {
-    isCommunity.mockReturnValue(true)
-    countWorkspaces.mockResolvedValue(0)
-
-    await workspaceService.create({
-      data: { name: "WS", ownerId: "owner-9" } as never,
-      createdBy: "user-1",
-    })
-
-    expect(runExclusive.mock.calls[0][0].key).toBe("workspace-limit:owner-9")
-  })
-
-  test("skips the limit entirely off community", async () => {
-    isCommunity.mockReturnValue(false)
-
-    await workspaceService.create(createInput())
-    await workspaceService.create(createInput())
-
+    expect(first).toEqual({ id: "ws-1", organizationId: "org-1" })
+    expect(second).toEqual({ id: "ws-1", organizationId: "org-1" })
     expect(runExclusive).not.toHaveBeenCalled()
     expect(countWorkspaces).not.toHaveBeenCalled()
     expect(quotaEnforcementService.tryConsume).toHaveBeenCalledTimes(2)
@@ -945,8 +914,7 @@ describe("WorkspaceService.create — a share page's template", () => {
   })
 
   test("a creation refused by the workspace limit still ends the choice", async () => {
-    isCommunity.mockReturnValue(true)
-    countWorkspaces.mockResolvedValue(1000)
+    quotaEnforcementService.tryConsume.mockResolvedValueOnce({ ok: false })
     installIntent.take.mockResolvedValue("tok")
 
     await expect(workspaceService.create(createInput())).rejects.toMatchObject({
@@ -954,7 +922,6 @@ describe("WorkspaceService.create — a share page's template", () => {
     })
 
     expect(installIntent.take).toHaveBeenCalledTimes(1)
-    isCommunity.mockReturnValue(false)
   })
 
   test("the admin console's creation leaves the owner's choice alone", async () => {

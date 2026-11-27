@@ -15,7 +15,7 @@ import { CrownIcon, PlusCircleIcon } from "lucide-react"
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 import { UpgradePlanButton } from "@/enterprise/features/billing/upgrade-plan-dialog"
-import { isCloud, isCommunity } from "@/env"
+import { isCloud } from "@/env"
 import { formatScheduleTime } from "../helpers"
 import type { WorkspaceResource } from "../schema/resource"
 import { WorkspaceStatusSwitch } from "./workspace-status-switch"
@@ -199,18 +199,12 @@ const WorkspacesList = async ({
   const createLabel = t("actions.createFeature", {
     feature: t("fields.workspace.label"),
   })
-  // Community hides the card once a workspace exists (self-hosted installs
-  // are meant to stay single-workspace), but a user with ZERO workspaces has
-  // no other path to `/channels/create` anywhere on this page — hiding it
-  // here leaves them stuck on a static "no workspaces" message forever.
-  const showCreateCard = !isCommunity() || workspaces.length === 0
   const ownerIds = new Set(ownerWorkspaceIds)
   const superAdminIds = new Set(superAdminWorkspaceIds)
   const ownerLabel = t("home.owner")
 
   const usedCount = workspaces.length
   const greetingName = user.name?.trim() || user.email
-  const hasWorkspaces = workspaces.length > 0
 
   return (
     // `4rem` is 2x the host page's `py-8` (top inset + matching bottom
@@ -251,44 +245,37 @@ const WorkspacesList = async ({
         the document once the grid bottoms out.
       */}
       <div className="mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2">
-        {hasWorkspaces || showCreateCard ? (
-          <ul className="flex list-none flex-wrap gap-5 p-0 pb-1">
-            {showCreateCard && (
-              <li className="list-none">
-                <CreateWorkspaceCard
-                  disabled={isAtLimit || blocked}
-                  disabledReason={
-                    blocked
-                      ? t(
-                          reason === "mac"
-                            ? "billing.macLimitReached.createDisabled"
-                            : "billing.trialExpired.createDisabled",
-                          { feature: t("fields.workspace.label") },
-                        )
-                      : t("billing.limitReached.workspaces")
-                  }
-                  label={createLabel}
-                />
-              </li>
-            )}
-            {workspaces.map((workspace) => (
-              <li className="list-none" key={workspace.id}>
-                <WorkspaceCard
-                  canManageStatus={superAdminIds.has(workspace.id)}
-                  ownerLabel={
-                    ownerIds.has(workspace.id) ? ownerLabel : undefined
-                  }
-                  t={t}
-                  workspace={workspace}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-muted-foreground text-sm">
-            {t("home.noWorkspaces")}
-          </p>
-        )}
+        {/* CaveChat: workspaces are unlimited on every edition, so the create
+            card is always offered (upstream hid it on community once one
+            existed). Plan limits (cloud) still disable it via isAtLimit. */}
+        <ul className="flex list-none flex-wrap gap-5 p-0 pb-1">
+          <li className="list-none">
+            <CreateWorkspaceCard
+              disabled={isAtLimit || blocked}
+              disabledReason={
+                blocked
+                  ? t(
+                      reason === "mac"
+                        ? "billing.macLimitReached.createDisabled"
+                        : "billing.trialExpired.createDisabled",
+                      { feature: t("fields.workspace.label") },
+                    )
+                  : t("billing.limitReached.workspaces")
+              }
+              label={createLabel}
+            />
+          </li>
+          {workspaces.map((workspace) => (
+            <li className="list-none" key={workspace.id}>
+              <WorkspaceCard
+                canManageStatus={superAdminIds.has(workspace.id)}
+                ownerLabel={ownerIds.has(workspace.id) ? ownerLabel : undefined}
+                t={t}
+                workspace={workspace}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   )
