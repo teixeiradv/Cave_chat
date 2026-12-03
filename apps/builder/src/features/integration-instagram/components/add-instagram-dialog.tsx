@@ -11,10 +11,14 @@ import {
 import { PlusCircleIcon } from "lucide-react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
+import type { ReactNode } from "react"
 import { AddChannelButton } from "@/features/inboxes/components/add-channel-button"
+import type { InstagramLogins } from "../lib/login-options"
 
 type AddInstagramDialogProps = {
   canCreate?: boolean
+  /** Which logins have a platform credential; only those are offered. */
+  logins: InstagramLogins
   workspaceId?: string | null
   defaultOpen?: boolean
   open?: boolean
@@ -70,52 +74,74 @@ function FacebookIcon() {
   )
 }
 
-function DialogBody({ workspaceId }: { workspaceId?: string | null }) {
+function DialogBody({
+  logins,
+  workspaceId,
+}: {
+  logins: InstagramLogins
+  workspaceId?: string | null
+}) {
   const t = useTranslations()
+  const bothLogins = logins.direct && logins.facebook
 
   return (
-    <div className="grid grid-cols-2 gap-4">
-      <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
-        <InstagramIcon />
-        <h3 className="font-semibold">{t("fields.instagram.loginTitle")}</h3>
-        <p className="flex-1 text-muted-foreground text-sm">
-          {t("fields.instagram.loginDescription")}
-        </p>
-        <Link
-          className={buttonVariants({
-            variant: "secondary",
-            className: "w-full",
-          })}
-          href={`/channels/create?channel=instagram-direct${workspaceId ? `&workspaceId=${workspaceId}` : ""}`}
-        >
-          {t("fields.instagram.loginTitle")}
-        </Link>
-      </div>
+    <div className={bothLogins ? "grid grid-cols-2 gap-4" : "grid gap-4"}>
+      {logins.direct && (
+        <LoginCard
+          channel="instagram-direct"
+          description={t("fields.instagram.loginDescription")}
+          icon={<InstagramIcon />}
+          label={t("fields.instagram.loginTitle")}
+          workspaceId={workspaceId}
+        />
+      )}
+      {logins.facebook && (
+        <LoginCard
+          channel="instagram-facebook"
+          description={t("fields.instagram.facebookLoginDescription")}
+          icon={<FacebookIcon />}
+          label={t("fields.instagram.facebookLoginTitle")}
+          workspaceId={workspaceId}
+        />
+      )}
+    </div>
+  )
+}
 
-      <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
-        <FacebookIcon />
-        <h3 className="font-semibold">
-          {t("fields.instagram.facebookLoginTitle")}
-        </h3>
-        <p className="flex-1 text-muted-foreground text-sm">
-          {t("fields.instagram.facebookLoginDescription")}
-        </p>
-        <Link
-          className={buttonVariants({
-            variant: "secondary",
-            className: "w-full",
-          })}
-          href={`/channels/create?channel=instagram-facebook${workspaceId ? `&workspaceId=${workspaceId}` : ""}`}
-        >
-          {t("fields.instagram.facebookLoginTitle")}
-        </Link>
-      </div>
+function LoginCard({
+  icon,
+  label,
+  description,
+  channel,
+  workspaceId,
+}: {
+  icon: ReactNode
+  label: string
+  description: string
+  channel: "instagram-direct" | "instagram-facebook"
+  workspaceId?: string | null
+}) {
+  return (
+    <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
+      {icon}
+      <h3 className="font-semibold">{label}</h3>
+      <p className="flex-1 text-muted-foreground text-sm">{description}</p>
+      <Link
+        className={buttonVariants({
+          variant: "secondary",
+          className: "w-full",
+        })}
+        href={`/channels/create?channel=${channel}${workspaceId ? `&workspaceId=${workspaceId}` : ""}`}
+      >
+        {label}
+      </Link>
     </div>
   )
 }
 
 export function AddInstagramDialog({
   canCreate = true,
+  logins,
   workspaceId,
   defaultOpen,
   open,
@@ -136,7 +162,7 @@ export function AddInstagramDialog({
               })}
             </DialogTitle>
           </DialogHeader>
-          <DialogBody workspaceId={workspaceId} />
+          <DialogBody logins={logins} workspaceId={workspaceId} />
         </DialogContent>
       </Dialog>
     )
@@ -166,7 +192,7 @@ export function AddInstagramDialog({
             })}
           </DialogTitle>
         </DialogHeader>
-        <DialogBody workspaceId={workspaceId} />
+        <DialogBody logins={logins} workspaceId={workspaceId} />
       </DialogContent>
     </Dialog>
   )

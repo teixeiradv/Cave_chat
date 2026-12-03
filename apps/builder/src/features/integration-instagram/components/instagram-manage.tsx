@@ -1,6 +1,5 @@
 "use client"
 
-import type { InstagramCredentialPublic } from "@chatbotx.io/database/partials"
 import { Button } from "@chatbotx.io/ui/components/ui/button"
 import {
   Table,
@@ -16,6 +15,7 @@ import { use } from "react"
 import { TokenRefreshErrorIcon } from "@/components/token-refresh-error-icon"
 import { useChannelConnectError } from "@/hooks/use-channel-connect-error"
 import { useChannelReconnectResult } from "@/hooks/use-channel-reconnect-result"
+import { hasInstagramLogin, type InstagramLogins } from "../lib/login-options"
 import type { listIntegrationInstagrams } from "../queries"
 import { AddInstagramDialog } from "./add-instagram-dialog"
 import { InstagramDisconnect } from "./instagram-disconnect"
@@ -23,14 +23,14 @@ import { InstagramReconnect } from "./instagram-reconnect"
 
 type InstagramManageProps = {
   canCreate?: boolean
-  publicConfig: InstagramCredentialPublic | null
+  logins: InstagramLogins
   workspaceId: string
   promises: Promise<[Awaited<ReturnType<typeof listIntegrationInstagrams>>]>
 }
 
 export function InstagramManage({
   canCreate = true,
-  publicConfig,
+  logins,
   workspaceId,
   promises,
 }: InstagramManageProps) {
@@ -40,7 +40,7 @@ export function InstagramManage({
   useChannelConnectError("instagram")
   useChannelReconnectResult()
 
-  if (!publicConfig?.clientId) {
+  if (!hasInstagramLogin(logins)) {
     return (
       <div className="flex flex-col gap-2">
         <p className="text-muted-foreground text-sm">
@@ -53,7 +53,11 @@ export function InstagramManage({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex justify-end gap-2">
-        <AddInstagramDialog canCreate={canCreate} workspaceId={workspaceId} />
+        <AddInstagramDialog
+          canCreate={canCreate}
+          logins={logins}
+          workspaceId={workspaceId}
+        />
       </div>
 
       <div className="overflow-hidden rounded-md border">
