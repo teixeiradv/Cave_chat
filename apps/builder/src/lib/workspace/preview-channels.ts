@@ -1,6 +1,7 @@
 import type { ChannelType } from "@chatbotx.io/database/partials"
 import { cache } from "react"
 import { getCurrentUser } from "@/lib/auth/utils"
+import { isCaveChatHiddenChannel } from "@/lib/workspace/cavechat-channels"
 
 /**
  * Channels whose provider approval is still pending (today: none — Threads was
@@ -50,12 +51,18 @@ export const canSeePreviewChannels = cache(async (): Promise<boolean> => {
  * merged with the workspace's connected channels, or hiding the channel would
  * strip an existing connection's settings row and its only disconnect path
  * (invariant 18c).
+ *
+ * CaveChat: also drops the channels the CaveChat does not offer
+ * (`CAVECHAT_HIDDEN_CHANNELS`), for everyone, preview allowlist included.
  */
 export async function filterPreviewChannels(
   channels: readonly ChannelType[],
 ): Promise<ChannelType[]> {
+  const offered = channels.filter(
+    (channel) => !isCaveChatHiddenChannel(channel),
+  )
   if (await canSeePreviewChannels()) {
-    return [...channels]
+    return offered
   }
-  return channels.filter((channel) => !PREVIEW_CHANNELS.includes(channel))
+  return offered.filter((channel) => !PREVIEW_CHANNELS.includes(channel))
 }
