@@ -5,13 +5,13 @@ import {
 } from "@chatbotx.io/flow-config"
 import { ZapIcon } from "lucide-react"
 import type { TranslationFn } from "../types"
-import { performActionMenus } from "./menu"
+import { cavechatPerformActionMenus } from "./cavechat-menu"
 
 const performActionNodeConfig = (t: TranslationFn) => ({
   defaultFn: performActionNodeDefaultFn,
   icon: ZapIcon,
   label: t("flows.actions.performAction"),
-  menus: performActionMenus,
+  menus: cavechatPerformActionMenus,
   type: nodeTypeSchema.enum.performAction,
   validator: performActionNodeSchema,
 })

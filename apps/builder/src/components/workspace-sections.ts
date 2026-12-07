@@ -6,13 +6,17 @@ import {
   type WorkspacePermissionKey,
 } from "@/lib/auth/permission-routes"
 
-// CaveChat: estrutura igual à da Gaio. O menu lateral tem só as seções
-// (Geral, Assistente, Automações, Leads, Comunidade); as páginas de cada
-// seção aparecem como abas no cabeçalho da página.
+// CaveChat: estrutura no jeito da Gaio. O menu lateral tem só as seções
+// (Geral, Automações, Leads); as páginas de cada seção aparecem como abas no
+// cabeçalho da página.
+//
+// Ficaram de fora das abas o que veio do ChatbotX e o CaveChat não usa
+// (Campanhas em Leads; Sequências, Gatilhos e Webhooks em Automações). As
+// páginas continuam existindo, só não aparecem no menu. Webhooks fica em
+// Configurações › Integrações.
 
 export type WorkspaceSectionKey =
   | "general"
-  | "assistant"
   | "leads"
   | "automations"
   | "community"
@@ -28,17 +32,20 @@ export type SectionTab = {
 
 export const SECTION_TABS: Record<"leads" | "automations", SectionTab[]> = {
   leads: [
-    { title: "Live Chat", segment: "inbox", permission: PERMISSION_NAV.contacts },
-    { title: "Contatos", segment: "contacts", permission: PERMISSION_NAV.contacts },
+    {
+      title: "Live Chat",
+      segment: "inbox",
+      permission: PERMISSION_NAV.contacts,
+    },
+    {
+      title: "Contatos",
+      segment: "contacts",
+      permission: PERMISSION_NAV.contacts,
+    },
     {
       title: "Funil de vendas",
       segment: "pipelines",
       permission: PERMISSION_NAV.pipelines,
-    },
-    {
-      title: "Campanhas",
-      segment: "broadcasts",
-      permission: PERMISSION_NAV.broadcasts,
     },
     {
       title: "Ligações",
@@ -54,19 +61,11 @@ export const SECTION_TABS: Record<"leads" | "automations", SectionTab[]> = {
       segment: "automated-responses",
       permission: "superAdmin",
     },
-    {
-      title: "Sequências",
-      segment: "sequences",
-      permission: PERMISSION_NAV.sequences,
-    },
-    { title: "Gatilhos", segment: "triggers", permission: "superAdmin" },
-    { title: "Webhooks", segment: "webhooks", permission: "superAdmin" },
   ],
 }
 
 export const SECTION_TITLES: Record<WorkspaceSectionKey, string> = {
   general: "Geral",
-  assistant: "Assistente",
   leads: "Leads",
   automations: "Automações",
   community: "Comunidade",
@@ -75,10 +74,6 @@ export const SECTION_TITLES: Record<WorkspaceSectionKey, string> = {
 
 const SEGMENT_SECTION: Record<string, WorkspaceSectionKey> = {
   dashboard: "general",
-  "ai-agents": "assistant",
-  "ai-files": "assistant",
-  "ai-functions": "assistant",
-  "ai-mcp-servers": "assistant",
   inbox: "leads",
   contacts: "leads",
   pipelines: "leads",
@@ -88,11 +83,11 @@ const SEGMENT_SECTION: Record<string, WorkspaceSectionKey> = {
   "automated-responses": "automations",
   sequences: "automations",
   triggers: "automations",
-  webhooks: "automations",
   tools: "community",
   settings: "settings",
   "custom-fields": "settings",
   tags: "settings",
+  webhooks: "settings",
 }
 
 export const SETTINGS_PAGE_TITLES: Record<string, string> = {
@@ -104,6 +99,7 @@ export const SETTINGS_PAGE_TITLES: Record<string, string> = {
   tags: "Etiquetas",
   "user-persistent-menus": "Menus persistentes",
   integrations: "Integrações",
+  webhooks: "Webhooks",
 }
 
 /** Lê /space/<id>/<segment>/<sub> do caminho atual. */
