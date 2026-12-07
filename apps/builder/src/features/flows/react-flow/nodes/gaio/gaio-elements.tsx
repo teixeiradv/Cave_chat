@@ -199,13 +199,12 @@ const GaioQuestion = ({ step }: { step: GetUserDataStepSchema }) => {
         </p>
       ) : null}
       {step.states.map((state) => {
+        // A question only has the "success" and "skip" outputs.
         let label = "Respondeu"
         if (state.stateType === stateTypes.skip) {
           label = step.autoSkip
             ? `Sem resposta em ${formatDuration(step.autoSkipTimeValue, step.autoSkipTimeUnit)}`
             : step.skipButtonLabel || "Pular"
-        } else if (state.stateType === stateTypes.error) {
-          label = "Resposta inválida"
         }
         return (
           <GaioOutputRow

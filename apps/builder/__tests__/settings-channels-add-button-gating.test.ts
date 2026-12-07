@@ -166,13 +166,27 @@ describe("channels settings Add-button gating", () => {
   })
 
   test("smtp is exempt from policy: SmtpManage receives no canCreate prop even when everything is hidden", async () => {
+    // CaveChat: smtp is a channel the CaveChat does not offer, so its page
+    // only opens for a workspace that already has an smtp inbox connected.
     mockResolveVisibleChannels.mockResolvedValue([])
+    mockDistinctConnectedChannels.mockResolvedValue(["smtp"])
 
     const result = await SettingChannelSmtpPage({
       params: Promise.resolve({ workspaceId: "1" }),
     })
 
     expect(result as { props: object }).not.toHaveProperty("props.canCreate")
+  })
+
+  test("CaveChat: the smtp page 404s when no smtp inbox is connected", async () => {
+    mockResolveVisibleChannels.mockResolvedValue(["whatsapp"])
+    mockDistinctConnectedChannels.mockResolvedValue([])
+
+    await expect(
+      SettingChannelSmtpPage({
+        params: Promise.resolve({ workspaceId: "1" }),
+      }),
+    ).rejects.toThrow("not found")
   })
 
   test("resolveChannelCreatable exempts smtp from policy even when nothing is visible", async () => {

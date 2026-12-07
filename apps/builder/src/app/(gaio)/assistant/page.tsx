@@ -2,8 +2,9 @@ import { redirectToWorkspacePage } from "@/lib/gaio-redirect"
 
 export const dynamic = "force-dynamic"
 
-// CaveChat: rota no formato da Gaio (/assistant).
+// CaveChat: o Assistente saiu do menu; o link antigo (/assistant) leva ao
+// painel Geral.
 export default async function GaioRedirectPage() {
-  await redirectToWorkspacePage("ai-agents")
+  await redirectToWorkspacePage("dashboard")
   return null
 }

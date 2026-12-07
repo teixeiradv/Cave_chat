@@ -10,7 +10,6 @@ import {
 import {
   HouseIcon,
   type LucideIcon,
-  SparklesIcon,
   UserIcon,
   WorkflowIcon,
 } from "lucide-react"
@@ -24,11 +23,11 @@ import { NavHelp } from "@/components/nav-help"
 import { NavMain } from "@/components/nav-main"
 import { NavUsage, type QuotaSummary } from "@/components/nav-usage"
 import { NavUser } from "@/components/nav-user"
-import { WorkspaceSwitcher } from "@/components/workspace-switcher"
 import {
   getVisibleSectionTabs,
   parseWorkspacePath,
 } from "@/components/workspace-sections"
+import { WorkspaceSwitcher } from "@/components/workspace-switcher"
 import type { WorkspaceResource } from "@/features/workspaces/schema/resource"
 import { authClient } from "@/lib/auth/auth-client"
 import {
@@ -37,8 +36,10 @@ import {
   type WorkspacePermissionKey,
 } from "@/lib/auth/permission-routes"
 
-// CaveChat: menu lateral igual ao da Gaio — só as 5 seções. As páginas de
-// Leads e Automações viram abas no cabeçalho (workspace-section-header.tsx).
+// CaveChat: menu lateral no jeito da Gaio — só as seções Geral, Automações e
+// Leads. As páginas de Leads e Automações viram abas no cabeçalho
+// (workspace-section-header.tsx). O "Assistente" (agentes de IA) saiu: veio
+// junto com o front da Gaio e não faz parte do CaveChat.
 type SidebarNavItem = {
   title: string
   url: string
@@ -105,14 +106,6 @@ export function AppSidebar({
       icon: HouseIcon,
       permission: PERMISSION_NAV.dashboard,
       isActive: section === "general",
-    },
-    {
-      title: "Assistente",
-      url: `/space/${workspaceId}/ai-agents`,
-      icon: SparklesIcon,
-      permission: PERMISSION_NAV.flows,
-      badge: "Beta",
-      isActive: section === "assistant",
     },
     {
       title: "Automações",

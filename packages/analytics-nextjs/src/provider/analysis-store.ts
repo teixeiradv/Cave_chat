@@ -271,8 +271,11 @@ export const createAnalysisStore = (
       errors: new Map<string, string>(),
       dashboardLoadStatus: {},
 
-      // Default option is last 7 days
-      from: subDays(startOfToday(), 7),
+      // Default option is last 7 days — today and the 6 before it, the same
+      // range the filter's "Last 7 days" preset applies. (`subDays(..., 7)`
+      // loaded 8 days while the filter said 7, and the numbers changed as soon
+      // as the user clicked refresh.)
+      from: subDays(startOfToday(), 6),
       to: endOfToday(),
       channels: [],
       inboxIds: [],

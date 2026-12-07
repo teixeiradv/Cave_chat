@@ -8,11 +8,15 @@ import { beforeEach, describe, expect, test, vi } from "vitest"
 //   1. grandfather already-connected channels back in even when hidden by
 //      admin policy, and
 //   2. never hide a "manageable but not creatable" channel (currently only
-//      smtp) — that class of channel sits outside channel-visibility policy
-//      entirely, so it must always render regardless of any hidden list.
+//      smtp) because of admin policy — that class of channel sits outside
+//      channel-visibility policy entirely.
 // A regression here previously made smtp permanently disappear for any
 // workspace with no existing smtp inbox, since resolveVisibleChannels only
 // ever narrows CREATABLE_CHANNELS (which never includes smtp).
+//
+// CaveChat: smtp is one of the channels the CaveChat does not offer
+// (CAVECHAT_HIDDEN_CHANNELS), so it renders only when an smtp inbox is
+// already connected — that row is its only disconnect path.
 // ---------------------------------------------------------------------------
 
 const {
@@ -86,8 +90,8 @@ describe("settings channels layout visibility", () => {
     ])
   })
 
-  test("smtp always renders even when it has no connected inbox and creatable-channel policy is empty", async () => {
-    mockResolveVisibleChannels.mockResolvedValue([])
+  test("CaveChat: smtp stays out when it has no connected inbox", async () => {
+    mockResolveVisibleChannels.mockResolvedValue(["whatsapp"])
     mockDistinctConnectedChannels.mockResolvedValue([])
 
     const tree = await SettingsChannelsLayout({
@@ -97,6 +101,19 @@ describe("settings channels layout visibility", () => {
     // AccordionContent is collapsed by default, so slot content never
     // appears in static markup — assert on the trigger label (rendered via
     // the mocked InboxIcon) to confirm the accordion *item* exists at all.
+    const html = renderToStaticMarkup(tree)
+    expect(html).toContain(">whatsapp<")
+    expect(html).not.toContain(">smtp<")
+  })
+
+  test("CaveChat: a connected smtp inbox keeps its row", async () => {
+    mockResolveVisibleChannels.mockResolvedValue([])
+    mockDistinctConnectedChannels.mockResolvedValue(["smtp"])
+
+    const tree = await SettingsChannelsLayout({
+      params: Promise.resolve({ workspaceId: "ws-1" }),
+    })
+
     expect(renderToStaticMarkup(tree)).toContain(">smtp<")
   })
 
