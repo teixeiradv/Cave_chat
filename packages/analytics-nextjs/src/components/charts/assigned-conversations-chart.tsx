@@ -5,7 +5,7 @@ import { eachDayOfInterval, format } from "date-fns"
 import { useLocale, useTranslations } from "next-intl"
 import { useMemo } from "react"
 import { useAnalysisStore } from "../../provider/analysis-store-context"
-import { formatDateWithYear } from "../../utils/date-format"
+import { bucketDayKey, formatDateWithYear } from "../../utils/date-format"
 
 export function AssignedConversationsChart() {
   const t = useTranslations()
@@ -20,7 +20,7 @@ export function AssignedConversationsChart() {
     const groupedByDate = new Map<string, number>()
 
     for (const stat of conversationAssigned) {
-      const dateKey = format(new Date(stat.timestamp), "yyyy-MM-dd")
+      const dateKey = bucketDayKey(stat.timestamp)
       const existing = groupedByDate.get(dateKey) || 0
       groupedByDate.set(dateKey, existing + stat.count)
     }

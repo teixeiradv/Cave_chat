@@ -5,7 +5,7 @@ import BarChart from "@chatbotx.io/ui/components/charts/bar-chart"
 import { useLocale, useTranslations } from "next-intl"
 import { useMemo } from "react"
 import { useAnalysisStore } from "../../provider/analysis-store-context"
-import { formatShortDate } from "../../utils/date-format"
+import { formatShortDate, toBucketDate } from "../../utils/date-format"
 
 export function BotMessagesByResultChart() {
   const t = useTranslations()
@@ -29,7 +29,11 @@ export function BotMessagesByResultChart() {
     const groupedByDate = new Map<string, Group>()
 
     for (const item of botMessagesByResult) {
-      const date = new Date(item.timestamp)
+      // The bucket's calendar day (it arrives as that day's UTC midnight).
+      const date = toBucketDate(item.timestamp)
+      if (!date) {
+        continue
+      }
       const timestampMs = date.getTime()
       const name = formatShortDate(date, locale)
 

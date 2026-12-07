@@ -1,9 +1,9 @@
-import { ConversationsDashboard } from "@chatbotx.io/analytics-nextjs/components/conversations-dashboard"
 import { inboxService } from "@chatbotx.io/business"
 import { getIdFromParams } from "@chatbotx.io/utils"
 import { notFound } from "next/navigation"
 import { AnalyticsChannelFilter } from "@/features/analytics/components/analytics-channel-filter"
 import { AnalyticsNav } from "@/features/analytics/components/analytics-nav"
+import { ConversationsDashboardClient } from "@/features/analytics/components/browser-timezone-dashboards"
 import { resolveAdsDashboardChannels } from "@/features/analytics/lib/ads-dashboard-channels"
 import { resolveGoogleAdsDashboardEntry } from "@/features/analytics/lib/google-ads-dashboard-entry"
 import { hasWorkspacePermission } from "@/lib/auth/permission-routes"
@@ -32,7 +32,6 @@ export default async function ConversationsAnalyticsPage({
     return notFound()
   }
 
-  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const { targetWorkspace } = userAndWorkspace
   const isSuperAdmin = hasWorkspacePermission(
     userAndWorkspace.targetWorkspaceMember.permissions,
@@ -46,12 +45,8 @@ export default async function ConversationsAnalyticsPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <ConversationsDashboard
+      <ConversationsDashboardClient
         channelFilter={<AnalyticsChannelFilter options={filterInboxes} />}
-        defaultSearchParams={{
-          workspaceId,
-          timezone,
-        }}
         nav={
           <AnalyticsNav
             adsChannels={adsChannels}
@@ -59,6 +54,7 @@ export default async function ConversationsAnalyticsPage({
           />
         }
         workspaceCreatedAt={targetWorkspace.createdAt}
+        workspaceId={workspaceId}
       />
     </div>
   )
