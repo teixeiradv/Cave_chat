@@ -12,6 +12,7 @@ import {
   type Edge,
   type FinalConnectionState,
   MarkerType,
+  MiniMap,
   type Node,
   type NodeChange,
   Panel,
@@ -47,6 +48,7 @@ import {
   splitLinkButtonRoutes,
 } from "./link-button-routes"
 import { GaioNodeViewer } from "./nodes/gaio/gaio-node"
+import { getNodeTone } from "./nodes/gaio/node-palette"
 import {
   createGaioBlock,
   GaioCanvasToolbar,
@@ -648,6 +650,16 @@ export function ReactFlowWrapper({
           />
         )}
         <Background />
+        {/* DarkChat: colored minimap so a large flow can be navigated. */}
+        <MiniMap
+          bgColor="var(--card)"
+          className="overflow-hidden rounded-xl border shadow-sm"
+          maskColor="rgb(0 0 0 / 0.55)"
+          nodeBorderRadius={8}
+          nodeColor={(node) => getNodeTone(node.type).hex}
+          pannable
+          zoomable
+        />
         <Panel className="m-4!" position="top-right">
           <GaioCanvasToolbar isReadOnly={isReadOnly} />
         </Panel>

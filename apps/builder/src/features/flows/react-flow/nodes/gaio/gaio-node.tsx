@@ -10,7 +10,7 @@ import {
   stepTypes,
 } from "@chatbotx.io/flow-config"
 import { cn } from "@chatbotx.io/ui/lib/utils"
-import { NodeToolbar, Position } from "@xyflow/react"
+import { NodeToolbar, Position, useStore } from "@xyflow/react"
 import {
   ClockIcon,
   MailIcon,
@@ -27,6 +27,7 @@ import { BaseHandle } from "@/components/base-handle"
 import { FlowNodeToolbar } from "../../toolbar/node-toolbar"
 import { allNodesConfig } from "../node-config"
 import { GaioButtonRow, GaioStepElement } from "./gaio-elements"
+import { GaioTriggerCard } from "./gaio-trigger"
 import {
   formatDuration,
   GaioNextStep,
@@ -34,7 +35,10 @@ import {
   IconBadge,
   InstagramBadge,
 } from "./gaio-ui"
-import { GaioTriggerCard } from "./gaio-trigger"
+import { getNodeTone } from "./node-palette"
+
+/** Below this zoom the card shows only its icon and name, in large type. */
+const ZOOMED_OUT_THRESHOLD = 0.45
 
 type GaioNodeProps = {
   id: string
@@ -59,36 +63,37 @@ const HeaderIcon = ({
   details: AnyDetails
 }) => {
   const t = useTranslations()
+  const tone = getNodeTone(type)
   switch (type) {
     case nodeTypeSchema.enum.sendMessage:
       return details.beforeStep?.channel === "instagram" ? (
         <InstagramBadge />
       ) : (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <MessageCircleIcon />
         </IconBadge>
       )
     case nodeTypeSchema.enum.wait:
       return (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <ClockIcon />
         </IconBadge>
       )
     case nodeTypeSchema.enum.condition:
       return (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <WorkflowIcon />
         </IconBadge>
       )
     case nodeTypeSchema.enum.splitTraffic:
       return (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <ShuffleIcon />
         </IconBadge>
       )
     case nodeTypeSchema.enum.sendMail:
       return (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <MailIcon />
         </IconBadge>
       )
@@ -97,12 +102,16 @@ const HeaderIcon = ({
       const onlyTags =
         steps.length > 0 &&
         steps.every((step) => TAG_STEP_TYPES.includes(step.stepType))
-      return <IconBadge>{onlyTags ? <TagIcon /> : <ZapIcon />}</IconBadge>
+      return (
+        <IconBadge className={tone.badge}>
+          {onlyTags ? <TagIcon /> : <ZapIcon />}
+        </IconBadge>
+      )
     }
     default: {
       const config = allNodesConfig[type]?.(t)
       return config?.icon ? (
-        <IconBadge>
+        <IconBadge className={tone.badge}>
           <config.icon />
         </IconBadge>
       ) : null
@@ -163,14 +172,16 @@ const Tab = ({
 export const GaioNodeViewer = memo((props: GaioNodeProps) => {
   const { id, type, data, selected } = props
   const details = data.details as AnyDetails | undefined
+  // Boolean selector: nodes re-render only when crossing the threshold.
+  const isZoomedOut = useStore(
+    (state) => state.transform[2] < ZOOMED_OUT_THRESHOLD,
+  )
 
   if (!details) {
     return <div>Bloco não encontrado</div>
   }
 
-  const steps: { id: string; stepType: string }[] = Array.isArray(
-    details.steps,
-  )
+  const steps: { id: string; stepType: string }[] = Array.isArray(details.steps)
     ? details.steps
     : []
   const quickReplies: ButtonStepProps[] = Array.isArray(details.quickReplies)
@@ -203,12 +214,19 @@ export const GaioNodeViewer = memo((props: GaioNodeProps) => {
 
       <div
         className={cn(
-          "w-[300px] overflow-visible rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow",
+          "relative w-[300px] overflow-visible rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow",
           selected && "border-primary ring-1 ring-primary",
           data.isStartNode && !selected && "border-primary/60",
         )}
       >
         <div className="relative flex h-12 items-center gap-2 rounded-t-xl border-b px-4">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-x-0 top-0 h-1 rounded-t-xl",
+              getNodeTone(type).accent,
+            )}
+          />
           <BaseHandle
             id={id}
             isConnectableStart={false}
@@ -253,6 +271,23 @@ export const GaioNodeViewer = memo((props: GaioNodeProps) => {
         </div>
 
         {showNextStep ? <GaioNextStep nodeId={id} /> : null}
+
+        {isZoomedOut ? (
+          // DarkChat: far away the card content is unreadable, so cover it
+          // with the step's icon and name in large type. The card keeps its
+          // size, so handles and edges stay where they are.
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-xl bg-card/95 p-6 text-center"
+          >
+            <div className="scale-[2.5]">
+              <HeaderIcon details={details} type={type} />
+            </div>
+            <p className="line-clamp-3 font-bold text-4xl leading-tight">
+              {data.name}
+            </p>
+          </div>
+        ) : null}
       </div>
     </>
   )

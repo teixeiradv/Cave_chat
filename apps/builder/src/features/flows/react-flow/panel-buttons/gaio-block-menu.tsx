@@ -20,6 +20,7 @@ import {
   CodeIcon,
   FocusIcon,
   GlobeIcon,
+  LayoutGridIcon,
   MessageCircleIcon,
   PencilIcon,
   PlayCircleIcon,
@@ -34,10 +35,12 @@ import {
 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { type ReactNode, useMemo, useState } from "react"
+import { computeAutoLayout } from "../auto-layout"
 import { InstagramBadge } from "../nodes/gaio/gaio-ui"
 import { allNodesConfig } from "../nodes/node-config"
 import type { TranslationFn } from "../nodes/types"
 import { allSteps } from "../steps"
+import { useFlowHistory } from "../stores/use-flow-history"
 
 type BlockItem = {
   key: string
@@ -290,8 +293,33 @@ const ToolButton = ({
 export function GaioCanvasToolbar({ isReadOnly }: { isReadOnly: boolean }) {
   const t = useTranslations()
   const reactFlow = useReactFlow()
+  const { takeSnapshot } = useFlowHistory()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
+
+  // DarkChat "Organizar": re-lay the whole flow left-to-right (undoable).
+  const organize = () => {
+    const nodes = reactFlow.getNodes()
+    const positions = computeAutoLayout({
+      nodes: nodes.map((node) => ({
+        id: node.id,
+        width: node.measured?.width ?? 300,
+        height: node.measured?.height ?? 160,
+        x: node.position.x,
+        y: node.position.y,
+      })),
+      edges: reactFlow.getEdges(),
+      startNodeId: nodes.find((node) => node.data?.isStartNode)?.id,
+    })
+    takeSnapshot()
+    reactFlow.setNodes(
+      nodes.map((node) => ({
+        ...node,
+        position: positions.get(node.id) ?? node.position,
+      })),
+    )
+    requestAnimationFrame(() => reactFlow.fitView({ duration: 300 }))
+  }
 
   const { main, advanced } = useMemo(() => {
     const normalized = query.trim().toLowerCase()
@@ -386,6 +414,11 @@ export function GaioCanvasToolbar({ isReadOnly }: { isReadOnly: boolean }) {
       >
         <FocusIcon />
       </ToolButton>
+      {isReadOnly ? null : (
+        <ToolButton label="Organizar o fluxo" onClick={organize}>
+          <LayoutGridIcon />
+        </ToolButton>
+      )}
     </div>
   )
 }
