@@ -15,10 +15,18 @@ export type InstagramLogins = {
 export const resolveInstagramLogins = (credentials: {
   instagram: { publicConfig?: { clientId?: string } } | null | undefined
   instagramFacebook: { publicConfig?: { clientId?: string } } | null | undefined
-}): InstagramLogins => ({
-  direct: Boolean(credentials.instagram?.publicConfig?.clientId),
-  facebook: Boolean(credentials.instagramFacebook?.publicConfig?.clientId),
-})
+}): InstagramLogins => {
+  const direct = Boolean(credentials.instagram?.publicConfig?.clientId)
+  return {
+    direct,
+    // DarkChat: the Meta app (shared with DarkCreator) only has the Instagram
+    // Login permissions (`instagram_business_*`), so Facebook Login fails with
+    // "Invalid Scopes". Whenever Instagram Login is configured it is the only
+    // login offered; Facebook Login stays as a fallback when it is not.
+    facebook:
+      !direct && Boolean(credentials.instagramFacebook?.publicConfig?.clientId),
+  }
+}
 
 export const hasInstagramLogin = (logins: InstagramLogins): boolean =>
   logins.direct || logins.facebook
