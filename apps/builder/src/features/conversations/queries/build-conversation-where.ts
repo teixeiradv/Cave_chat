@@ -122,6 +122,10 @@ export function buildConversationWhere(
 
   const where: Record<string, unknown> = {
     workspaceId,
+    // DarkChat: the Live Chat lists DM conversations only. Post comments are
+    // still stored (each post is its own Conversation with `sourceId` =
+    // post id) for the comment automations, but never shown in the inbox.
+    sourceId: { isNull: true },
   }
 
   if (!isArchiveView) {

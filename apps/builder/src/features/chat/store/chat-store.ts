@@ -1402,7 +1402,12 @@ export const createChatStore = (initialState: ChatStoreInitialState = {}) => {
         })
       },
 
-      handleNewMessages: (incomingMessages) => {
+      handleNewMessages: (receivedMessages) => {
+        // DarkChat: post comments never show in the Live Chat (see
+        // buildConversationWhere) — drop them from the live feed too.
+        const incomingMessages = receivedMessages.filter(
+          (message) => message.type !== "comment",
+        )
         if (incomingMessages.length === 0) {
           return
         }
