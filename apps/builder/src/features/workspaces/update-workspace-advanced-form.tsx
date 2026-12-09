@@ -1,7 +1,6 @@
 "use client"
 
 import { defaultReplyFrequencies } from "@chatbotx.io/database/partials"
-import { ColorPickerField } from "@chatbotx.io/ui/components/form/color-picker-field"
 import { ComboboxField } from "@chatbotx.io/ui/components/form/combobox-field"
 import { SelectField } from "@chatbotx.io/ui/components/form/select-field"
 import { SwitchField } from "@chatbotx.io/ui/components/form/switch-field"
@@ -175,25 +174,17 @@ export function UpdateWorkspaceAdvancedForm({
               />
             </SettingRow>
 
-            <SettingRow
-              description={t("fields.brandColor.description")}
-              label={t("fields.brandColor.label")}
-            >
-              <ColorPickerField name="brandColor" required={true} />
-            </SettingRow>
-
+            {/*
+              CaveChat: sem "Cor da marca" (landing page, e-mails e webchat
+              do ChatbotX) e sem "Limited Data Use (US privacy)" (só vale nos
+              EUA). Os valores atuais seguem nos defaultValues, então salvar o
+              formulário não muda nenhum dos dois.
+            */}
             <SettingRow
               description={t("fields.developmentMode.description")}
               label={t("fields.developmentMode.label")}
             >
               <SwitchField className="mt-1.5" name="developmentMode" />
-            </SettingRow>
-
-            <SettingRow
-              description={t("metaConversions.limitedDataUse.description")}
-              label={t("metaConversions.limitedDataUse.label")}
-            >
-              <SwitchField className="mt-1.5" name="capiLimitedDataUse" />
             </SettingRow>
 
             <div className="mt-4 flex flex-start">

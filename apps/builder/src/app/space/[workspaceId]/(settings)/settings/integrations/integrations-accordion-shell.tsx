@@ -4,7 +4,7 @@ import { useParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 import { RouteAccordionShell } from "@/components/route-accordion-shell"
-import { INTEGRATION_SETTINGS_REGISTRY } from "@/features/integrations/settings-registry"
+import { CAVECHAT_INTEGRATION_SETTINGS } from "@/features/integrations/cavechat-integrations"
 
 type IntegrationsAccordionShellProps = {
   readonly children?: ReactNode
@@ -20,7 +20,7 @@ export function IntegrationsAccordionShell({
   return (
     <RouteAccordionShell
       basePath={`/space/${params.workspaceId}/settings/integrations`}
-      items={INTEGRATION_SETTINGS_REGISTRY.map((integration) => ({
+      items={CAVECHAT_INTEGRATION_SETTINGS.map((integration) => ({
         value: integration.slug,
         label: (
           <div className="flex items-center gap-2">

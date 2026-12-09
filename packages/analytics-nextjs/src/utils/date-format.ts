@@ -25,6 +25,46 @@ function toValidDate(value: DateInput): Date | null {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
+/**
+ * The calendar day an analytics bucket stands for, as a local `Date`.
+ *
+ * The analytics API sends a day/month bucket as that calendar day's UTC
+ * midnight (the SQL buckets with `AT TIME ZONE tz AT TIME ZONE 'UTC'`, and the
+ * zero-filled days from `iterateTzDays` match them). Read with local getters,
+ * that instant falls on the previous day anywhere west of Greenwich — every
+ * Brazilian user saw each bar one day early — so a UTC-midnight value is read
+ * with UTC getters instead. `YYYY-MM-DD` keys are calendar days already; any
+ * other instant is kept as it is.
+ */
+export function toBucketDate(value: DateInput): Date | null {
+  const date = toValidDate(value)
+  if (!date || (typeof value === "string" && DATE_ONLY_KEY.test(value))) {
+    return date
+  }
+
+  const isUtcMidnight =
+    date.getUTCHours() === 0 &&
+    date.getUTCMinutes() === 0 &&
+    date.getUTCSeconds() === 0 &&
+    date.getUTCMilliseconds() === 0
+  if (!isUtcMidnight) {
+    return date
+  }
+
+  return new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+}
+
+/** `yyyy-MM-dd` of the calendar day an analytics bucket stands for. */
+export function bucketDayKey(value: DateInput): string {
+  const date = toBucketDate(value)
+  if (!date) {
+    return ""
+  }
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
 export function formatShortDate(value: DateInput, locale: string): string {
   const date = toValidDate(value)
   if (!date) {
@@ -64,7 +104,7 @@ export function formatTimeRangeDate(
   toValue: DateInput,
   locale: string,
 ): string {
-  const date = toValidDate(value)
+  const date = toBucketDate(value)
   if (!date) {
     return ""
   }
@@ -90,7 +130,7 @@ export function formatTimeRangeDateWithYear(
   toValue: DateInput,
   locale: string,
 ): string {
-  const date = toValidDate(value)
+  const date = toBucketDate(value)
   if (!date) {
     return ""
   }

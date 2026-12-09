@@ -9,6 +9,10 @@ import { notFound, redirect } from "next/navigation"
 import InboxSelectCard from "@/features/inboxes/components/inbox-select-card"
 import { CreateApiForm } from "@/features/integration-api/components/create-api-form"
 import { InstagramLoginSelect } from "@/features/integration-instagram/components/instagram-login-select"
+import {
+  hasInstagramLogin,
+  resolveInstagramLogins,
+} from "@/features/integration-instagram/lib/login-options"
 import { TelegramConnect } from "@/features/integration-telegram/components/telegram-connect"
 import { generateThreadsRedirectUri } from "@/features/integration-threads/libs/oauth"
 import { generateTiktokRedirectUri } from "@/features/integration-tiktok/libs/tiktok"
@@ -155,8 +159,30 @@ export default async function CreateChannelPage(props: CreateChannelPageProps) {
     redirect(withWorkspaceQuery("/channels/create/messenger", workspaceId))
   }
 
-  if (selectedChannel === "instagram" && instagram && isVisible("instagram")) {
-    return <InstagramLoginSelect workspaceId={workspaceId} />
+  const instagramLogins = resolveInstagramLogins({
+    instagram,
+    instagramFacebook,
+  })
+
+  if (
+    selectedChannel === "instagram" &&
+    hasInstagramLogin(instagramLogins) &&
+    isVisible("instagram")
+  ) {
+    // With a single login configured there is nothing to pick: go straight
+    // to it rather than offer a login that has no credential behind it.
+    if (!instagramLogins.direct) {
+      redirect(withWorkspaceQuery("/channels/instagram-facebook", workspaceId))
+    }
+    if (!instagramLogins.facebook) {
+      redirect(withWorkspaceQuery("/channels/instagram", workspaceId))
+    }
+    return (
+      <InstagramLoginSelect
+        logins={instagramLogins}
+        workspaceId={workspaceId}
+      />
+    )
   }
 
   if (
@@ -193,13 +219,13 @@ export default async function CreateChannelPage(props: CreateChannelPageProps) {
     redirect(redirectUri)
   }
 
-  // `instagramFacebook` is deliberately absent: it is a login flavor of the
-  // `instagram` channel, never a channel of its own.
+  // `instagramFacebook` is not a channel of its own: it is a login flavor of
+  // the `instagram` channel, which is configured when either login is.
   const configuredChannels: ChannelType[] = (
     [
       ["whatsapp", whatsapp],
       ["messenger", messenger],
-      ["instagram", instagram],
+      ["instagram", hasInstagramLogin(instagramLogins)],
       ["threads", threads],
       ["zalo", zalo],
       ["tiktok", tiktok],

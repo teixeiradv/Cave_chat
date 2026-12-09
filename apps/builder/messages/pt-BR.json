@@ -360,7 +360,7 @@
     "averageDurationOfConversation": "Duração média de uma conversa (minutos)",
     "averageDurationOfConversationHelp": "É o tempo médio em que uma conversa foi atendida por uma pessoa antes de ser transferida para o bot.",
     "success": "Sucesso",
-    "fallback": "Fallback",
+    "fallback": "Não entendidas",
     "admins": "Agentes humanos",
     "messages": "Mensagens",
     "conversations": "Conversas",

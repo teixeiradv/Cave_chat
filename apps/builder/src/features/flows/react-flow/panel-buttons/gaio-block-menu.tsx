@@ -18,9 +18,8 @@ import { type ReactFlowInstance, useReactFlow } from "@xyflow/react"
 import {
   ClockIcon,
   CodeIcon,
-  GlobeIcon,
   FocusIcon,
-  MailIcon,
+  GlobeIcon,
   MessageCircleIcon,
   PencilIcon,
   PlayCircleIcon,
@@ -143,14 +142,9 @@ const BLOCKS: BlockItem[] = [
     name: "Acompanhamento",
     advanced: true,
   },
-  {
-    key: "mail",
-    label: "Enviar e-mail",
-    icon: <MailIcon />,
-    nodeType: nodeTypeSchema.enum.sendMail,
-    name: "E-mail",
-    advanced: true,
-  },
+  // CaveChat: sem "Enviar e-mail" — o canal de e-mail (SMTP) e os tópicos de
+  // e-mail não fazem parte do CaveChat. Fluxos antigos com o bloco continuam
+  // abrindo normalmente.
 ]
 
 /** The channel the flow already sends on, so a new Mensagem block matches it. */
@@ -214,10 +208,15 @@ export function createGaioBlock(
       name: `${item.name} #${countByPrefix(nodes, item.name) + 1}`,
     },
     nodeProps: {
-      position: position ?? freeSpotNear(nodes, reactFlow.screenToFlowPosition({
-        x: window.innerWidth / 2 - 150,
-        y: window.innerHeight / 2 - 120,
-      })),
+      position:
+        position ??
+        freeSpotNear(
+          nodes,
+          reactFlow.screenToFlowPosition({
+            x: window.innerWidth / 2 - 150,
+            y: window.innerHeight / 2 - 120,
+          }),
+        ),
     },
   }) as FlowNode
   const details = node.data.details as Record<string, unknown> & {

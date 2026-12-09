@@ -10,6 +10,7 @@ import {
 } from "@chatbotx.io/database/partials"
 import { cache } from "react"
 import { resolveOwnerForWorkspace } from "@/lib/platform-credential-owner"
+import { isCaveChatHiddenChannel } from "@/lib/workspace/cavechat-channels"
 import { filterPreviewChannels } from "@/lib/workspace/preview-channels"
 
 export type ChannelPolicy = {
@@ -59,9 +60,15 @@ export const resolveChannelPolicy = cache(
     // workspace that already connected one during the preview keeps its
     // settings row — and therefore its disconnect path — exactly like any
     // other grandfathered channel (AGENTS.md invariant 18c).
+    //
+    // CaveChat: the non-creatable carve-out (smtp) skips the channels the
+    // CaveChat does not offer; a connected one still keeps its row.
     const visibleChannels = MANAGEABLE_CHANNELS.filter(
       (channel) =>
-        !CREATABLE_CHANNELS.includes(channel) ||
+        !(
+          CREATABLE_CHANNELS.includes(channel) ||
+          isCaveChatHiddenChannel(channel)
+        ) ||
         creatable.includes(channel) ||
         connected.includes(channel),
     )

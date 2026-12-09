@@ -3,8 +3,6 @@ import {
   eachDayOfInterval,
   eachMonthOfInterval,
   endOfMonth,
-  format,
-  parseISO,
   startOfMonth,
   subDays,
 } from "date-fns"
@@ -107,6 +105,16 @@ export function getTzMonthKey(
   return formatInTimeZone(toDate(date), timezone, "yyyy-MM")
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/**
+ * Calendar days of `timezone` between `from` and `to`. Each `date` is the
+ * day's UTC midnight — the same instant the SQL buckets come back as
+ * (`time_bucket(..., col AT TIME ZONE tz AT TIME ZONE 'UTC')`), so a filled day
+ * and a queried day carry the same timestamp whatever timezone the server
+ * process runs in. (It used to be the server's *local* midnight: on a UTC
+ * server that read as the previous day in any browser west of Greenwich.)
+ */
 export function* iterateTzDays(
   from: Date,
   to: Date,
@@ -118,14 +126,17 @@ export function* iterateTzDays(
     return
   }
 
-  for (const date of eachDayOfInterval({
-    start: parseISO(startKey),
-    end: parseISO(endKey),
-  })) {
-    yield { key: format(date, "yyyy-MM-dd"), date }
+  // UTC has no DST, so stepping 24h always lands on the next midnight.
+  for (
+    let date = new Date(`${startKey}T00:00:00.000Z`);
+    getUtcDayKey(date) <= endKey;
+    date = new Date(date.getTime() + DAY_MS)
+  ) {
+    yield { key: getUtcDayKey(date), date }
   }
 }
 
+/** Calendar months of `timezone`, each as its first day at UTC midnight. */
 export function* iterateTzMonths(
   from: Date,
   to: Date,
@@ -136,11 +147,17 @@ export function* iterateTzMonths(
   if (startKey > endKey) {
     return
   }
-  for (const date of eachMonthOfInterval({
-    start: parseISO(`${startKey}-01`),
-    end: parseISO(`${endKey}-01`),
-  })) {
-    yield { key: format(date, "yyyy-MM"), date }
+
+  const startYear = Number(startKey.slice(0, 4))
+  const startMonthIndex = Number(startKey.slice(5, 7)) - 1
+  for (let offset = 0; ; offset += 1) {
+    // `Date.UTC` rolls month 12 over into January of the next year.
+    const date = new Date(Date.UTC(startYear, startMonthIndex + offset, 1))
+    const key = getUtcMonthKey(date)
+    if (key > endKey) {
+      return
+    }
+    yield { key, date }
   }
 }
 
