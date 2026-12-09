@@ -11946,8 +11946,8 @@
   },
   "flowRunStats": {
     "activations": "Activations",
-    "activationsHint": "How many times the automation was triggered (counted since 2026-12-09).",
+    "activationsHint": "Comments that triggered the automation this month. The same person commenting again counts again.",
     "contacts": "Contacts",
-    "contactsHint": "How many different contacts triggered the automation (counted since 2026-10-23)."
+    "contactsHint": "Different people who commented and triggered the automation this month."
   }
 }

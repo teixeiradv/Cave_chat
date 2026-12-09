@@ -11946,8 +11946,8 @@
   },
   "flowRunStats": {
     "activations": "Ativações",
-    "activationsHint": "Quantas vezes a automação foi ativada (contado a partir de 09/12/2026).",
+    "activationsHint": "Comentários que ativaram a automação neste mês. Se a mesma pessoa comentar de novo, conta de novo.",
     "contacts": "Contatos",
-    "contactsHint": "Quantos contatos diferentes ativaram a automação (contado a partir de 23/10/2026)."
+    "contactsHint": "Pessoas diferentes que comentaram e ativaram a automação neste mês."
   }
 }

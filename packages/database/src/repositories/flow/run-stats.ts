@@ -1,68 +1,54 @@
-import { and, count, type DatabaseClient, db, eq, inArray } from "../../client"
-import { UNSCOPED_PARENT_REFERENCE_ID } from "../../partials/contact-activity"
-import { contactActivityModel, flowRunModel } from "../../schema"
+import {
+  and,
+  type DatabaseClient,
+  db,
+  eq,
+  gte,
+  inArray,
+  sql,
+} from "../../client"
+import {
+  commentAutomationEventModel,
+  commentAutomationModel,
+} from "../../schema"
 
 /**
- * DarkChat: per-flow usage for the flows list.
- * - activations: one `FlowRun` row per real start of the flow (written by the
- *   worker when a run enters the start node), so repeat runs count.
- * - contacts: distinct contacts that ever ran the flow, from the
- *   `ContactActivity` "flowExecuted" rows (one per contact per flow).
+ * DarkChat: per-flow usage for the flows list, from the comment automations
+ * that start each flow (`privateReply = {type:"flow", value:<flowId>}`).
+ * - activations: comments that triggered the automation (one per comment, so
+ *   the same person commenting twice counts twice);
+ * - contacts: distinct contacts behind those comments.
+ * Both counted from `since` (the flows list passes the start of the month).
  */
 export const flowRunStatsRepository = {
-  async recordRun(
-    input: {
-      workspaceId: string
-      flowId: string
-      flowVersionId: string
-      conversationId: string | null
-    },
+  async countByFlowIds(
+    input: { workspaceId: string; flowIds: string[]; since: Date },
     tx: DatabaseClient = db,
-  ): Promise<void> {
-    await tx.insert(flowRunModel).values(input)
-  },
-
-  async countActivationsByFlowIds(
-    input: { workspaceId: string; flowIds: string[] },
-    tx: DatabaseClient = db,
-  ): Promise<{ flowId: string; total: number }[]> {
+  ): Promise<{ flowId: string; activations: number; contacts: number }[]> {
     if (input.flowIds.length === 0) {
       return []
     }
+    const flowId = sql<string>`${commentAutomationModel.privateReply}->>'value'`
     return await tx
-      .select({ flowId: flowRunModel.flowId, total: count() })
-      .from(flowRunModel)
+      .select({
+        flowId,
+        activations: sql<number>`count(distinct (${commentAutomationEventModel.automationId}, ${commentAutomationEventModel.commentId}))::int`,
+        contacts: sql<number>`count(distinct ${commentAutomationEventModel.contactId})::int`,
+      })
+      .from(commentAutomationEventModel)
+      .innerJoin(
+        commentAutomationModel,
+        eq(commentAutomationModel.id, commentAutomationEventModel.automationId),
+      )
       .where(
         and(
-          inArray(flowRunModel.flowId, input.flowIds),
-          eq(flowRunModel.workspaceId, input.workspaceId),
+          eq(commentAutomationEventModel.workspaceId, input.workspaceId),
+          eq(commentAutomationModel.workspaceId, input.workspaceId),
+          gte(commentAutomationEventModel.occurredAt, input.since),
+          sql`${commentAutomationModel.privateReply}->>'type' = 'flow'`,
+          inArray(flowId, input.flowIds),
         ),
       )
-      .groupBy(flowRunModel.flowId)
-  },
-
-  async countContactsByFlowIds(
-    input: { workspaceId: string; flowIds: string[] },
-    tx: DatabaseClient = db,
-  ): Promise<{ flowId: string; total: number }[]> {
-    if (input.flowIds.length === 0) {
-      return []
-    }
-    return await tx
-      .select({ flowId: contactActivityModel.referenceId, total: count() })
-      .from(contactActivityModel)
-      .where(
-        and(
-          eq(contactActivityModel.workspaceId, input.workspaceId),
-          eq(contactActivityModel.activityType, "flowExecuted"),
-          eq(contactActivityModel.referenceType, "flow"),
-          eq(
-            contactActivityModel.parentReferenceId,
-            UNSCOPED_PARENT_REFERENCE_ID,
-          ),
-          inArray(contactActivityModel.referenceId, input.flowIds),
-        ),
-      )
-      .groupBy(contactActivityModel.referenceId)
+      .groupBy(flowId)
   },
 }

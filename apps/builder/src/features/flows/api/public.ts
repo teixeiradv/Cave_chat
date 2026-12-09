@@ -144,14 +144,12 @@ export const flowsPublicRouter = {
               .number()
               .int()
               .describe(
-                "How many times the flow was started, counted since 2026-12-09.",
+                "This month's comments (Brasília time) that triggered a comment automation starting this flow. The same person commenting twice counts twice.",
               ),
             contacts: z
               .number()
               .int()
-              .describe(
-                "How many different contacts ran the flow, counted since 2026-10-23.",
-              ),
+              .describe("Distinct contacts behind this month's activations."),
           }),
       ),
     )

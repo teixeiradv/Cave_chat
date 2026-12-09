@@ -30,6 +30,17 @@ export type FlowTriggersByFlowId = Record<string, FlowTriggerSummary[]>
 export type FlowRunStats = { activations: number; contacts: number }
 export type FlowRunStatsByFlowId = Record<string, FlowRunStats>
 
+/**
+ * DarkChat: 00:00 of the 1st of the current month in Brasília time (UTC-3, no
+ * DST since 2019), as a UTC instant.
+ */
+export function startOfMonthInBrazil(now: Date): Date {
+  const brasilia = new Date(now.getTime() - 3 * 60 * 60 * 1000)
+  return new Date(
+    Date.UTC(brasilia.getUTCFullYear(), brasilia.getUTCMonth(), 1, 3),
+  )
+}
+
 const keywordsOf = (raw: unknown): { any: boolean; keywords: string[] } => {
   const value = raw as { type?: string; value?: string[] } | null
   const keywords = (value?.value ?? []).filter(Boolean)
@@ -99,40 +110,28 @@ export const flowListSummaryService = {
   },
 
   /**
-   * DarkChat: activations (every start of the flow, counted since this was
-   * deployed) and distinct contacts (since contact activity tracking began)
-   * per flow. Flows never run get no entry.
+   * DarkChat: this month's activations (comments that triggered a comment
+   * automation starting the flow — repeats count) and distinct contacts
+   * behind them, per flow. Flows with none get no entry.
    */
   async listRunStatsByFlowIds(input: {
     workspaceId: string
     flowIds: string[]
+    now?: Date
   }): Promise<FlowRunStatsByFlowId> {
-    const [activations, contacts] = await Promise.all([
-      flowRunStatsRepository.countActivationsByFlowIds(input),
-      flowRunStatsRepository.countContactsByFlowIds(input),
-    ])
+    const rows = await flowRunStatsRepository.countByFlowIds({
+      workspaceId: input.workspaceId,
+      flowIds: input.flowIds,
+      since: startOfMonthInBrazil(input.now ?? new Date()),
+    })
     const result: FlowRunStatsByFlowId = {}
-    for (const row of activations) {
-      const key = String(row.flowId)
-      result[key] ??= { activations: 0, contacts: 0 }
-      result[key].activations = Number(row.total)
-    }
-    for (const row of contacts) {
-      const key = String(row.flowId)
-      result[key] ??= { activations: 0, contacts: 0 }
-      result[key].contacts = Number(row.total)
+    for (const row of rows) {
+      result[String(row.flowId)] = {
+        activations: Number(row.activations),
+        contacts: Number(row.contacts),
+      }
     }
     return result
-  },
-
-  /** DarkChat: records one start of a flow (one activation). */
-  async recordRun(input: {
-    workspaceId: string
-    flowId: string
-    flowVersionId: string
-    conversationId: string | null
-  }): Promise<void> {
-    await flowRunStatsRepository.recordRun(input)
   },
 
   /** Total and active flows in a folder (and name search). */
