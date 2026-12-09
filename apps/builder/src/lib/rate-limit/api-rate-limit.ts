@@ -27,6 +27,7 @@ export type ApiRateLimitScope =
   | "inbound-webhook-rate-limit"
   | "guest-realtime-mint-workspace-rate-limit"
   | "invitation-start-rate-limit"
+  | "signup-link-rate-limit"
   | "ai-file-search-rate-limit"
   | "ai-file-reindex-rate-limit"
   | "mcp-client-registration"

@@ -75,6 +75,7 @@ import {
   SIGNUP_DISABLED_CODE,
   type SignUpGateContext,
 } from "./signup-gate"
+import { isSignupLinkBypassActive } from "./signup-link-context"
 import { getTenantId, resolveTenantOwnerId } from "./tenant-context"
 
 const NATIVE_ONLY_PROVIDERS: Record<string, true> = { apple: true }
@@ -796,6 +797,10 @@ export function createAuth(config: AuthConfig) {
         if (isPlaceholderEmail(user.email)) {
           return
         }
+        // Magic sign-up link: the account is marked verified by the caller.
+        if (isSignupLinkBypassActive()) {
+          return
+        }
         if (!request) {
           throw new APIError(400, {
             message: "Unknown request",
@@ -1045,3 +1050,7 @@ export {
   INVITATION_COOKIE_MAX_AGE_SECONDS,
   INVITATION_COOKIE_NAME,
 } from "./signup-gate"
+export {
+  isSignupLinkBypassActive,
+  withSignupLinkBypass,
+} from "./signup-link-context"
