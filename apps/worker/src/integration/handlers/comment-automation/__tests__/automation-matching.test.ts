@@ -3,6 +3,7 @@ import {
   isPostClaimedBySpecificAutomation,
   isWithinContingencyWarmup,
   matchKeywords,
+  selectCommentOwner,
 } from "../automation-matching"
 
 describe("matchKeywords ignores accents and case", () => {
@@ -95,5 +96,57 @@ describe("contingency waits 20 min after the post is published", () => {
   })
   test("an unknown publish time never blocks", () => {
     expect(isWithinContingencyWarmup(null, at(1))).toBe(false)
+  })
+})
+
+describe("one automation answers each comment (post owner)", () => {
+  const make = (
+    id: string,
+    createdAt: string,
+    post: { type: "all" | "postIds" | "live"; value: string[] },
+    fallback = false,
+  ) => ({ id, createdAt, post, options: { fallback } })
+
+  const anyOld = make("any-old", "2026-11-01T00:00:00Z", {
+    type: "all",
+    value: [],
+  })
+  const contingency = make(
+    "cont",
+    "2026-10-01T00:00:00Z",
+    { type: "all", value: [] },
+    true,
+  )
+  const specificLate = make("spec-late", "2026-12-09T10:00:00Z", {
+    type: "postIds",
+    value: ["p1"],
+  })
+  const specificEarly = make("spec-early", "2026-12-08T10:00:00Z", {
+    type: "postIds",
+    value: ["p1", "p2"],
+  })
+
+  test("a specific automation beats any-post and contingency ones", () => {
+    expect(
+      selectCommentOwner([anyOld, contingency, specificLate], "p1", false)?.id,
+    ).toBe("spec-late")
+  })
+  test("between specific automations, the first created wins", () => {
+    expect(
+      selectCommentOwner([specificLate, specificEarly], "p1", false)?.id,
+    ).toBe("spec-early")
+  })
+  test("without a specific one, the first any-post automation wins", () => {
+    expect(selectCommentOwner([contingency, anyOld], "p9", false)?.id).toBe(
+      "any-old",
+    )
+  })
+  test("the contingency answers only when nothing else covers the post", () => {
+    expect(
+      selectCommentOwner([contingency, specificEarly], "p9", false)?.id,
+    ).toBe("cont")
+  })
+  test("no automation covering the post means no owner", () => {
+    expect(selectCommentOwner([specificEarly], "p9", false)).toBeNull()
   })
 })

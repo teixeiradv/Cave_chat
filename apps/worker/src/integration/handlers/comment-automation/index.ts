@@ -37,6 +37,7 @@ import {
   matchMentionCount,
   matchPost,
   needsMentionCount,
+  selectCommentOwner,
   willSendReply,
   withLiveCapabilityLimits,
 } from "./automation-matching"
@@ -324,6 +325,24 @@ export async function processCommentAutomation(
     })
   }
 
+  // DarkChat: one automation answers each comment — the post's owner (see
+  // selectCommentOwner). Picked from every active, in-schedule automation of
+  // the account (not the replay-filtered list), so a replay keeps the owner.
+  // Instagram only: other channels keep the upstream behavior.
+  const commentOwner =
+    channelType === "instagram" || channelType === "instagramFacebook"
+      ? selectCommentOwner(
+          context.automations.filter((automation) =>
+            commentAutomationService.isWithinSchedule(
+              automation,
+              workspace.timezone,
+            ),
+          ),
+          postId,
+          isLive,
+        )
+      : null
+
   for (const automation of automations) {
     // Set once this run holds the automation's "once per user per post" row,
     // so a run that ends up sending nothing can hand it back.
@@ -353,6 +372,17 @@ export async function processCommentAutomation(
           postId,
           workspaceId,
           reason: "post does not match",
+        })
+        collectMiss(automation.id, "postNotMatched")
+        continue
+      }
+      if (commentOwner && commentOwner.id !== automation.id) {
+        logAutomationSkipped({
+          automationId: automation.id,
+          commentId,
+          postId,
+          workspaceId,
+          reason: `another automation owns this post (${commentOwner.id})`,
         })
         collectMiss(automation.id, "postNotMatched")
         continue

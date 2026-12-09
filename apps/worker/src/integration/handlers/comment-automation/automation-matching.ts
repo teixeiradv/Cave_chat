@@ -87,6 +87,65 @@ export function isPostClaimedBySpecificAutomation(
   )
 }
 
+/** Whether an automation acts as the DarkChat contingency on this post. */
+export function isContingencyAutomation(automation: {
+  post: CommentPost
+  options: object
+}): boolean {
+  return (
+    (automation.options as { fallback?: boolean }).fallback === true &&
+    automation.post.type !== "postIds" &&
+    automation.post.type !== "live"
+  )
+}
+
+const byFirstCreated = (
+  a: { id: string; createdAt: Date | string },
+  b: { id: string; createdAt: Date | string },
+) => {
+  const diff = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  if (diff !== 0) {
+    return diff
+  }
+  return a.id < b.id ? -1 : 1
+}
+
+/**
+ * DarkChat: ONE automation answers each comment (one public reply, one DM).
+ * The owner of the post is, in order:
+ * 1. the first-created active automation that targets this post by id;
+ * 2. else the first-created "any post" automation that is not a contingency;
+ * 3. else the first-created contingency.
+ * Keywords do not take part: a post belongs to one automation. `automations`
+ * must be the account's active automations that are within their schedule.
+ * Returns null when no automation covers the post.
+ */
+export function selectCommentOwner<
+  T extends {
+    id: string
+    createdAt: Date | string
+    post: CommentPost
+    options: object
+  },
+>(automations: readonly T[], postId: string, isLive: boolean): T | null {
+  const covering = automations.filter((automation) =>
+    matchPost(automation.post, postId, isLive),
+  )
+  const specific = covering
+    .filter((automation) => automation.post.type === "postIds")
+    .sort(byFirstCreated)
+  if (specific[0]) {
+    return specific[0]
+  }
+  const general = covering
+    .filter((automation) => !isContingencyAutomation(automation))
+    .sort(byFirstCreated)
+  if (general[0]) {
+    return general[0]
+  }
+  return covering.sort(byFirstCreated)[0] ?? null
+}
+
 /**
  * DarkChat contingency: how long after a post is published the contingency
  * waits before answering on it, so a specific automation can be created for
