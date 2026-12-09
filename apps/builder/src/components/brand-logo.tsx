@@ -55,7 +55,7 @@ export const BrandLogo = ({
         role="img"
       >
         <span className="text-foreground">Dark</span>
-        <span className="text-[#fa0101]">Chat</span>
+        <span className="font-normal text-foreground/70">Chat</span>
       </span>
     </span>
   )
