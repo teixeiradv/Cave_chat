@@ -1,10 +1,11 @@
 import { getIdFromParams } from "@chatbotx.io/utils"
 import { notFound } from "next/navigation"
-import { getTranslations } from "next-intl/server"
 import type { ReactNode } from "react"
-import { AppTab } from "@/components/app-tab"
+import { SettingsShell } from "@/app/space/[workspaceId]/(settings)/settings/settings-shell"
 import { FolderStoreProvider } from "@/features/folders/provider/folder-store-context"
 
+// DarkChat: Campos personalizados faz parte das Configurações — mostra o mesmo menu da
+// esquerda (SettingsShell) em vez da fileira de abas antiga do ChatbotX.
 export default async function FolderableLayout({
   children,
   params,
@@ -17,35 +18,9 @@ export default async function FolderableLayout({
     return notFound()
   }
 
-  const t = await getTranslations()
-
   return (
     <FolderStoreProvider folderType="customField" workspaceId={workspaceId}>
-      <AppTab
-        tabs={[
-          {
-            label: t("flows.title"),
-            href: `/space/${workspaceId}/flows`,
-            isActive: false,
-          },
-          {
-            label: t("tags.title"),
-            href: `/space/${workspaceId}/tags`,
-            isActive: false,
-          },
-          {
-            label: t("customFields.title"),
-            href: `/space/${workspaceId}/custom-fields`,
-            isActive: true,
-          },
-          {
-            label: t("errorLogs.title"),
-            href: `/space/${workspaceId}/error-logs`,
-            isActive: false,
-          },
-        ]}
-      />
-      {children}
+      <SettingsShell workspaceId={workspaceId}>{children}</SettingsShell>
     </FolderStoreProvider>
   )
 }

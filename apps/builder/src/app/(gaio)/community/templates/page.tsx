@@ -2,8 +2,9 @@ import { redirectToWorkspacePage } from "@/lib/gaio-redirect"
 
 export const dynamic = "force-dynamic"
 
-// CaveChat: a Comunidade saiu do menu; o link antigo leva ao painel Geral.
+// DarkChat: rota no formato da Gaio (/community/templates) leva aos
+// Templates do espaço de trabalho.
 export default async function GaioRedirectPage() {
-  await redirectToWorkspacePage("dashboard")
+  await redirectToWorkspacePage("templates")
   return null
 }

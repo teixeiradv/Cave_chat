@@ -4,21 +4,32 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@chatbotx.io/ui/components/ui/avatar"
-import { Card, CardContent } from "@chatbotx.io/ui/components/ui/card"
+import { Badge } from "@chatbotx.io/ui/components/ui/badge"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@chatbotx.io/ui/components/ui/tooltip"
 import { cn } from "@chatbotx.io/ui/lib/utils"
-import { CrownIcon, PlusCircleIcon } from "lucide-react"
+import { channelTypes } from "@chatbotx.io/utils/channel"
+import { ArrowRightIcon, CrownIcon, PlusIcon, UnplugIcon } from "lucide-react"
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
 import { UpgradePlanButton } from "@/enterprise/features/billing/upgrade-plan-dialog"
 import { isCloud } from "@/env"
-import { formatScheduleTime } from "../helpers"
+import { INBOX_ICON_CONFIG } from "@/features/inboxes/components/inbox-icon"
+import { getTenantSettings } from "@/features/tenant/utils"
+import { formatScheduleTime, getWorkspaceLogoUrl } from "../helpers"
 import type { WorkspaceResource } from "../schema/resource"
 import { WorkspaceStatusSwitch } from "./workspace-status-switch"
+
+/** One connected channel of a workspace, as summarized for its card. */
+export type WorkspaceChannelSummary = {
+  workspaceId: string
+  channel: string
+  name: string
+  username: string | null
+}
 
 type WorkspacesListProps = {
   user: {
@@ -33,49 +44,56 @@ type WorkspacesListProps = {
   reason?: "status" | "mac" | null
   ownerWorkspaceIds?: string[]
   superAdminWorkspaceIds?: string[]
+  /** Connected channels of every listed workspace (smtp excluded). */
+  channels?: WorkspaceChannelSummary[]
 }
 
 const CARD_STYLES =
-  "group h-[220px] w-[180px] overflow-hidden rounded-xl border-border/60 py-0 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-within:ring-2 focus-within:ring-ring"
-const LINK_STYLES =
-  "flex h-[220px] w-full flex-col items-center justify-center gap-5 outline-none"
+  "group relative flex h-full min-h-[184px] flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-xs transition-all duration-200"
+
+/**
+ * Where "Criar espaço de trabalho" leads. DarkChat has no blank-workspace
+ * form: a new workspace is created by connecting its first channel, and
+ * `/channels/create` without a `workspaceId` is exactly that flow.
+ */
+export const CREATE_WORKSPACE_HREF = "/channels/create"
 
 type CreateWorkspaceCardProps = {
-  label: string
   disabled?: boolean
   disabledReason?: string
 }
 
 const CreateWorkspaceCard = ({
-  label,
   disabled,
   disabledReason,
 }: CreateWorkspaceCardProps) => {
+  const body = (
+    <>
+      <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <PlusIcon aria-hidden className="size-6" />
+      </span>
+      <span className="font-semibold text-sm">Criar espaço de trabalho</span>
+      <span className="max-w-[16rem] text-muted-foreground text-xs">
+        Conecte uma conta do Instagram (ou outro canal) para começar um novo
+        espaço.
+      </span>
+    </>
+  )
+
   if (disabled) {
     return (
       <Tooltip>
         <TooltipTrigger
           render={
-            <Card
+            <div
               aria-disabled
-              className={cn(CARD_STYLES, "opacity-60 hover:translate-y-0")}
+              className={cn(
+                CARD_STYLES,
+                "cursor-not-allowed items-center justify-center gap-2 border-dashed p-5 text-center opacity-60",
+              )}
             >
-              <CardContent className="px-0">
-                <div
-                  className={cn(
-                    LINK_STYLES,
-                    "cursor-not-allowed bg-muted text-muted-foreground",
-                  )}
-                >
-                  <div className="flex size-16 items-center justify-center">
-                    <PlusCircleIcon aria-hidden className="size-8" />
-                  </div>
-                  <div className="truncate text-center font-medium text-sm">
-                    {label}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              {body}
+            </div>
           }
         />
         {disabledReason ? (
@@ -86,43 +104,96 @@ const CreateWorkspaceCard = ({
   }
 
   return (
-    <Card className={cn(CARD_STYLES, "border-dashed")}>
-      <CardContent className="px-0">
-        <Link
-          aria-label={label}
-          className={cn(
-            LINK_STYLES,
-            "bg-primary/5 text-primary transition-colors group-hover:bg-primary/10",
-          )}
-          href="/channels/create"
-        >
-          <div className="flex size-16 items-center justify-center">
-            <PlusCircleIcon aria-hidden className="size-8" />
-          </div>
-          <div className="truncate text-center font-medium text-sm">
-            {label}
-          </div>
-        </Link>
-      </CardContent>
-    </Card>
+    <Link
+      className={cn(
+        CARD_STYLES,
+        "items-center justify-center gap-2 border-dashed bg-primary/[0.03] p-5 text-center outline-none hover:border-primary/50 hover:bg-primary/[0.06] focus-visible:ring-2 focus-visible:ring-ring",
+      )}
+      href={CREATE_WORKSPACE_HREF}
+    >
+      {body}
+    </Link>
+  )
+}
+
+type Role = "owner" | "admin" | "member"
+
+const ROLE_LABEL: Record<Role, string> = {
+  owner: "Proprietário",
+  admin: "Administrador",
+  member: "Membro",
+}
+
+function ChannelLine({ channels }: { channels: WorkspaceChannelSummary[] }) {
+  if (channels.length === 0) {
+    return (
+      <span className="flex items-center gap-1.5 text-muted-foreground text-xs">
+        <UnplugIcon aria-hidden className="size-3.5" />
+        Nenhum canal conectado
+      </span>
+    )
+  }
+
+  // Instagram first: it is what DarkChat is used for.
+  const sorted = [...channels].sort(
+    (a, b) =>
+      Number(b.channel === "instagram") - Number(a.channel === "instagram"),
+  )
+  const shown = sorted.slice(0, 2)
+  const rest = sorted.length - shown.length
+
+  return (
+    <ul className="flex min-w-0 flex-col gap-1">
+      {shown.map((channel) => {
+        const parsed = channelTypes.safeParse(channel.channel)
+        const config = parsed.success ? INBOX_ICON_CONFIG[parsed.data] : null
+        const label = channel.username ? `@${channel.username}` : channel.name
+        return (
+          <li
+            className="flex min-w-0 items-center gap-1.5 text-xs"
+            key={`${channel.channel}-${channel.name}-${channel.username}`}
+          >
+            {config ? (
+              <config.Icon
+                aria-hidden
+                className={cn("size-3.5 shrink-0", config.iconClassName)}
+                {...(config.fill !== undefined && { fill: config.fill })}
+              />
+            ) : null}
+            <span className="truncate" title={label}>
+              {label}
+            </span>
+          </li>
+        )
+      })}
+      {rest > 0 ? (
+        <li className="text-muted-foreground text-xs">
+          + {rest} {rest === 1 ? "canal" : "canais"}
+        </li>
+      ) : null}
+    </ul>
   )
 }
 
 type WorkspaceCardProps = {
   workspace: WorkspaceResource
-  ownerLabel?: string
+  role: Role
+  logoUrl: string | undefined
+  channels: WorkspaceChannelSummary[]
   canManageStatus: boolean
   t: Awaited<ReturnType<typeof getTranslations>>
 }
 
 const WorkspaceCard = ({
   workspace,
-  ownerLabel,
+  role,
+  logoUrl,
+  channels,
   canManageStatus,
   t,
 }: WorkspaceCardProps) => {
-  const firstLetter = workspace.name?.[0]?.toUpperCase() ?? ""
   const name = workspace.name ?? ""
+  const firstLetter = name[0]?.toUpperCase() ?? ""
   const href = `/space/${workspace.id}`
   const isScheduledForDeletion = isWorkspaceScheduledForDeletion(workspace)
   const activeHours =
@@ -134,55 +205,80 @@ const WorkspaceCard = ({
       : null
 
   return (
-    <Card className={cn(CARD_STYLES, "relative")}>
-      <CardContent className="px-0">
-        {ownerLabel ? (
-          <span className="absolute end-3 top-3 z-10 rounded-full bg-secondary px-2 py-0.5 font-medium text-[10px] text-secondary-foreground uppercase tracking-wide">
-            {ownerLabel}
-          </span>
-        ) : null}
-        <WorkspaceStatusSwitch
-          canManageStatus={canManageStatus}
-          workspace={{
-            id: workspace.id,
-            isActive: workspace.isActive,
-            startTime: workspace.startTime,
-            endTime: workspace.endTime,
-            scheduledDeletionAt: workspace.scheduledDeletionAt,
-          }}
-        />
-        <Link
-          aria-label={name}
-          className={LINK_STYLES}
-          href={href}
-          title={name}
-        >
-          <Avatar className="size-16 transition-transform duration-200 group-hover:scale-105">
-            <AvatarImage alt="" src={workspace.logo ?? ""} />
-            <AvatarFallback className="rounded text-2xl">
+    <div
+      className={cn(
+        CARD_STYLES,
+        "focus-within:ring-2 focus-within:ring-ring hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md",
+      )}
+    >
+      <Link
+        aria-label={`Abrir ${name}`}
+        className="flex flex-1 flex-col gap-3 p-4 outline-none"
+        href={href}
+        title={name}
+      >
+        <div className="flex items-start gap-3">
+          <Avatar className="size-11 shrink-0 rounded-lg border">
+            <AvatarImage alt="" src={logoUrl ?? ""} />
+            <AvatarFallback className="rounded-lg font-semibold text-base">
               {firstLetter}
             </AvatarFallback>
           </Avatar>
-          <div className="flex flex-col gap-0.5 px-3">
-            <div className="line-clamp-2 text-center font-medium text-sm">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="line-clamp-2 font-semibold text-sm leading-snug">
               {name}
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Badge
+                className="h-5 px-1.5 font-medium text-[10px]"
+                variant={role === "owner" ? "secondary" : "outline"}
+              >
+                {ROLE_LABEL[role]}
+              </Badge>
+              {isScheduledForDeletion ? (
+                <Badge
+                  className="h-5 px-1.5 font-medium text-[10px]"
+                  variant="destructive"
+                >
+                  {workspace.purgeStartedAt
+                    ? t("workspace.deletion.purging")
+                    : t("workspace.deletion.badge")}
+                </Badge>
+              ) : null}
             </div>
-            {activeHours ? (
-              <div className="line-clamp-1 text-center text-muted-foreground text-xs">
-                {activeHours}
-              </div>
-            ) : null}
-            {isScheduledForDeletion ? (
-              <div className="line-clamp-1 text-center text-destructive text-xs">
-                {workspace.purgeStartedAt
-                  ? t("workspace.deletion.purging")
-                  : t("workspace.deletion.badge")}
-              </div>
-            ) : null}
           </div>
+        </div>
+        <ChannelLine channels={channels} />
+      </Link>
+
+      <div className="flex items-center justify-between gap-3 border-t px-4 py-2.5">
+        <div className="flex min-w-0 flex-col">
+          <WorkspaceStatusSwitch
+            canManageStatus={canManageStatus}
+            workspace={{
+              id: workspace.id,
+              isActive: workspace.isActive,
+              startTime: workspace.startTime,
+              endTime: workspace.endTime,
+              scheduledDeletionAt: workspace.scheduledDeletionAt,
+            }}
+          />
+          {activeHours ? (
+            <span className="truncate ps-8 text-[11px] text-muted-foreground">
+              {activeHours}
+            </span>
+          ) : null}
+        </div>
+        <Link
+          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-medium text-primary text-xs outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring"
+          href={href}
+          tabIndex={-1}
+        >
+          Abrir
+          <ArrowRightIcon aria-hidden className="size-3.5" />
         </Link>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 
@@ -194,89 +290,87 @@ const WorkspacesList = async ({
   reason,
   ownerWorkspaceIds = [],
   superAdminWorkspaceIds = [],
+  channels = [],
 }: WorkspacesListProps) => {
-  const t = await getTranslations()
-  const createLabel = t("actions.createFeature", {
-    feature: t("fields.workspace.label"),
-  })
+  const [t, { storageUrl }] = await Promise.all([
+    getTranslations(),
+    getTenantSettings(),
+  ])
   const ownerIds = new Set(ownerWorkspaceIds)
   const superAdminIds = new Set(superAdminWorkspaceIds)
-  const ownerLabel = t("home.owner")
+  const channelsByWorkspace = new Map<string, WorkspaceChannelSummary[]>()
+  for (const channel of channels) {
+    const list = channelsByWorkspace.get(channel.workspaceId) ?? []
+    list.push(channel)
+    channelsByWorkspace.set(channel.workspaceId, list)
+  }
+  const roleOf = (workspaceId: string): Role => {
+    if (ownerIds.has(workspaceId)) {
+      return "owner"
+    }
+    return superAdminIds.has(workspaceId) ? "admin" : "member"
+  }
 
-  const usedCount = workspaces.length
   const greetingName = user.name?.trim() || user.email
+  const count = workspaces.length
 
   return (
-    // `4rem` is 2x the host page's `py-8` (top inset + matching bottom
-    // inset), so it must move with that padding — same coupling rule as
-    // the rail's fixed height in `account-rail.tsx`. This column uses
-    // `max-h`, not `h`: a user with only a couple of workspaces should get
-    // a naturally short column, not a tall mostly-empty one; `max-h` still
-    // clips and scrolls once content actually overflows.
-    <main className="flex min-w-0 flex-1 flex-col md:max-h-[calc(100vh-4rem)]">
-      <header className="flex shrink-0 flex-col gap-1">
-        <h1 className="font-semibold text-2xl tracking-tight">
-          {t("home.welcomeBack", { name: greetingName })}
-        </h1>
-        <p className="text-muted-foreground text-sm">{t("home.subtitle")}</p>
-      </header>
-
-      <div className="mt-8 flex shrink-0 items-baseline gap-3">
-        <h2 className="font-semibold text-base">
-          {t("billing.usage.workspaces")}
-        </h2>
-        <span className="font-medium text-muted-foreground text-sm tabular-nums">
-          {usedCount}
-        </span>
+    <main className="flex min-w-0 flex-1 flex-col">
+      <header className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-semibold text-2xl tracking-tight">
+            Seus espaços de trabalho
+          </h1>
+          <p className="text-muted-foreground text-sm">
+            Olá, {greetingName}. Escolha um espaço para abrir ou crie um novo.
+            {count > 0 ? (
+              <span className="tabular-nums">
+                {" "}
+                · {count} {count === 1 ? "espaço" : "espaços"}
+              </span>
+            ) : null}
+          </p>
+        </div>
         {isAtLimit && isCloud() && (
-          <UpgradePlanButton className="ms-auto" size="sm" variant="outline">
+          <UpgradePlanButton size="sm" variant="outline">
             <CrownIcon aria-hidden className="size-3.5" />
             {t("actions.upgradePlan")}
           </UpgradePlanButton>
         )}
-      </div>
+      </header>
 
-      {/*
-        The scrollport for the card grid, kept independent from the header
-        blocks above. `min-h-0` is required for this `flex-1` child to
-        actually shrink and scroll instead of pushing past the `<main>`'s
-        `max-h` — same requirement as the rail's own scrolling body in
-        `account-rail.tsx`. `overscroll-contain` stops scroll-chaining into
-        the document once the grid bottoms out.
-      */}
-      <div className="mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain pt-2">
-        {/* CaveChat: workspaces are unlimited on every edition, so the create
-            card is always offered (upstream hid it on community once one
-            existed). Plan limits (cloud) still disable it via isAtLimit. */}
-        <ul className="flex list-none flex-wrap gap-5 p-0 pb-1">
-          <li className="list-none">
-            <CreateWorkspaceCard
-              disabled={isAtLimit || blocked}
-              disabledReason={
-                blocked
-                  ? t(
-                      reason === "mac"
-                        ? "billing.macLimitReached.createDisabled"
-                        : "billing.trialExpired.createDisabled",
-                      { feature: t("fields.workspace.label") },
-                    )
-                  : t("billing.limitReached.workspaces")
-              }
-              label={createLabel}
+      {/* CaveChat: workspaces are unlimited on every edition, so the create
+          card is always offered (upstream hid it on community once one
+          existed). Plan limits (cloud) still disable it via isAtLimit. */}
+      <ul className="mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 xl:grid-cols-3">
+        {workspaces.map((workspace) => (
+          <li className="list-none" key={workspace.id}>
+            <WorkspaceCard
+              canManageStatus={superAdminIds.has(workspace.id)}
+              channels={channelsByWorkspace.get(workspace.id) ?? []}
+              logoUrl={getWorkspaceLogoUrl(workspace, storageUrl)}
+              role={roleOf(workspace.id)}
+              t={t}
+              workspace={workspace}
             />
           </li>
-          {workspaces.map((workspace) => (
-            <li className="list-none" key={workspace.id}>
-              <WorkspaceCard
-                canManageStatus={superAdminIds.has(workspace.id)}
-                ownerLabel={ownerIds.has(workspace.id) ? ownerLabel : undefined}
-                t={t}
-                workspace={workspace}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
+        ))}
+        <li className="list-none">
+          <CreateWorkspaceCard
+            disabled={isAtLimit || blocked}
+            disabledReason={
+              blocked
+                ? t(
+                    reason === "mac"
+                      ? "billing.macLimitReached.createDisabled"
+                      : "billing.trialExpired.createDisabled",
+                    { feature: t("fields.workspace.label") },
+                  )
+                : t("billing.limitReached.workspaces")
+            }
+          />
+        </li>
+      </ul>
     </main>
   )
 }

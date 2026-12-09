@@ -154,6 +154,39 @@ class InboxService extends BaseService {
     })
   }
 
+  /**
+   * Lean summary of the connected channels of several workspaces, for the
+   * workspace picker cards: channel, inbox name and (Instagram only) the
+   * account's @username. One query for every workspace, smtp excluded.
+   */
+  async summarizeConnectedByWorkspaces(workspaceIds: string[]): Promise<
+    Array<{
+      workspaceId: string
+      channel: string
+      name: string
+      username: string | null
+    }>
+  > {
+    if (workspaceIds.length === 0) {
+      return []
+    }
+    const rows = await db.query.inboxModel.findMany({
+      where: {
+        workspaceId: { in: workspaceIds },
+        status: inboxStatuses.enum.connected,
+        channel: { ne: "smtp" },
+      },
+      columns: { workspaceId: true, channel: true, name: true },
+      with: { integrationInstagram: { columns: { username: true } } },
+    })
+    return rows.map((row) => ({
+      workspaceId: row.workspaceId,
+      channel: row.channel,
+      name: row.name,
+      username: row.integrationInstagram?.username ?? null,
+    }))
+  }
+
   async listWithIntegrationsByWorkspace(
     workspaceId: string,
     tx: DatabaseClient = db,

@@ -1,9 +1,9 @@
-import { redirectToWorkspacePage } from "@/lib/gaio-redirect"
+import { redirect } from "next/navigation"
 
 export const dynamic = "force-dynamic"
 
-// CaveChat: rota no formato da Gaio (/settings/me).
-export default async function GaioRedirectPage() {
-  await redirectToWorkspacePage("settings/general")
-  return null
+// DarkChat: rota no formato da Gaio (/settings/me) — é o perfil da pessoa,
+// que no DarkChat fica em /account.
+export default function GaioRedirectPage() {
+  redirect("/account")
 }

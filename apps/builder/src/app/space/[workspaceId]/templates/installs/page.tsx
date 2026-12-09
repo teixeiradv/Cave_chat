@@ -1,6 +1,9 @@
 import { templateService } from "@chatbotx.io/business"
 import { templateInstallationStatuses } from "@chatbotx.io/database/partials"
+import { Button } from "@chatbotx.io/ui/components/ui/button"
 import { getIdFromParams } from "@chatbotx.io/utils"
+import { StoreIcon } from "lucide-react"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import { AppBreadcrumb } from "@/components/app-breadcrumb"
@@ -51,7 +54,7 @@ export default async function TemplateInstallsPage({
     <div className="flex flex-col gap-4">
       <AppBreadcrumb
         items={[
-          { label: t("tools.title"), href: `/space/${workspaceId}/tools` },
+          { label: "Início", href: `/space/${workspaceId}/dashboard` },
           {
             label: t("templates.title"),
             href: `/space/${workspaceId}/templates`,
@@ -64,6 +67,24 @@ export default async function TemplateInstallsPage({
         permissions={permissions}
         workspaceId={workspaceId}
       />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <h1 className="font-semibold text-xl tracking-tight">
+            {t("templates.tabs.installed")}
+          </h1>
+          <p className="max-w-2xl text-muted-foreground text-sm">
+            Templates instalados neste espaço e o andamento de cada instalação.
+          </p>
+        </div>
+        <Button
+          nativeButton={false}
+          render={<Link href="/store" />}
+          variant="outline"
+        >
+          <StoreIcon aria-hidden />
+          Explorar loja de templates
+        </Button>
+      </div>
       <TemplateInstallsTable
         hasActiveInstalls={inFlight.items.length > 0}
         installations={items}

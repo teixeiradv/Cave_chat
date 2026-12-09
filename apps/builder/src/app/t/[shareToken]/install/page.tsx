@@ -8,17 +8,22 @@ import { PublicTemplateHeading } from "@/features/templates/components/public-te
 import {
   findPublicTemplate,
   getShareViewer,
+  resolveShareToken,
   resolveTemplateImageUrl,
 } from "../share-page-data"
 
 type PublicTemplateInstallPageProps = {
   params: Promise<{ shareToken: string }>
+  searchParams: Promise<{ key?: string | string[] }>
 }
 
 export async function generateMetadata(
   props: PublicTemplateInstallPageProps,
 ): Promise<Metadata> {
-  const { shareToken } = await props.params
+  const shareToken = resolveShareToken(
+    (await props.params).shareToken,
+    (await props.searchParams).key,
+  )
   const [t, template] = await Promise.all([
     getTranslations("templatesPublicPage"),
     findPublicTemplate(shareToken),
@@ -30,7 +35,10 @@ export async function generateMetadata(
 export default async function PublicTemplateInstallPage(
   props: PublicTemplateInstallPageProps,
 ) {
-  const { shareToken } = await props.params
+  const shareToken = resolveShareToken(
+    (await props.params).shareToken,
+    (await props.searchParams).key,
+  )
   const [t, template, viewer] = await Promise.all([
     getTranslations("templatesPublicPage"),
     findPublicTemplate(shareToken),

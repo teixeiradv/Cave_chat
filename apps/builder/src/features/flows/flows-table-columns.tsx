@@ -1,12 +1,15 @@
 "use client"
 
 import { DataTableColumnHeader } from "@chatbotx.io/ui/components/data-table/data-table-column-header"
+import { Badge } from "@chatbotx.io/ui/components/ui/badge"
 import { Button } from "@chatbotx.io/ui/components/ui/button"
 import { Checkbox } from "@chatbotx.io/ui/components/ui/checkbox"
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@chatbotx.io/ui/components/ui/dropdown-menu"
 import { Switch } from "@chatbotx.io/ui/components/ui/switch"
@@ -16,20 +19,31 @@ import {
   TooltipTrigger,
 } from "@chatbotx.io/ui/components/ui/tooltip"
 import { formatDate } from "@chatbotx.io/ui/lib/format"
+import { cn } from "@chatbotx.io/ui/lib/utils"
 import type { DataTableRowAction } from "@chatbotx.io/ui/types/data-table"
 import type { ColumnDef, Row } from "@tanstack/react-table"
 import {
+  AtSignIcon,
   CopyPlus,
   DownloadIcon,
   EllipsisVerticalIcon,
   FolderUpIcon,
+  type LucideIcon,
+  MegaphoneIcon,
+  MessageSquareTextIcon,
+  RadioIcon,
+  ReplyIcon,
+  SendIcon,
   TextIcon,
   Trash,
+  ZapOffIcon,
 } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import type { useTranslations } from "next-intl"
 import { useAction } from "next-safe-action/hooks"
-import type { Dispatch, SetStateAction } from "react"
+import { type Dispatch, type SetStateAction, useEffect, useState } from "react"
+import { toast } from "sonner"
 import { LockBadge } from "@/features/templates/components/lock-badge"
 import {
   useIsLocked,
@@ -37,6 +51,10 @@ import {
 } from "@/features/templates/components/lock-context"
 import { updateFlowAction } from "./actions/update-flow-action"
 import { downloadFlowExport } from "./lib/download-flow-export"
+import type {
+  FlowTriggerSummary,
+  FlowTriggersByFlowId,
+} from "./queries/flow-list-types"
 import type { FlowResource } from "./schema/resource"
 
 type GetColumnsProps = {
@@ -46,6 +64,8 @@ type GetColumnsProps = {
   >
   invalidateFlows: () => void
   locale: string
+  /** `null` when the trigger lookup failed: show no chip rather than a wrong one. */
+  triggersByFlowId: FlowTriggersByFlowId | null
 }
 
 export function getFlowColumns({
@@ -53,6 +73,7 @@ export function getFlowColumns({
   setRowAction,
   locale,
   invalidateFlows,
+  triggersByFlowId,
 }: GetColumnsProps): ColumnDef<FlowResource>[] {
   return [
     {
@@ -87,32 +108,41 @@ export function getFlowColumns({
         <DataTableColumnHeader column={column} title={t("fields.name.label")} />
       ),
       cell: ({ row }) => (
-        <div className="flex max-w-75 items-center">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Link
-                  className="min-w-0 max-w-75 truncate"
-                  href={`/space/${row.original.workspaceId}/flows/${row.original.id}`}
-                >
-                  {row.original.name}
-                </Link>
-              }
-            />
-            <TooltipContent>
-              <p>{row.original.name}</p>
-            </TooltipContent>
-          </Tooltip>
-          <LockBadge resourceId={row.original.id} />
+        <div className="flex min-w-0 max-w-90 flex-col gap-1.5 py-0.5">
+          <div className="flex min-w-0 items-center">
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Link
+                    className="min-w-0 truncate font-medium hover:underline"
+                    href={`/space/${row.original.workspaceId}/flows/${row.original.id}`}
+                  >
+                    {row.original.name}
+                  </Link>
+                }
+              />
+              <TooltipContent>
+                <p>{row.original.name}</p>
+              </TooltipContent>
+            </Tooltip>
+            <LockBadge resourceId={row.original.id} />
+          </div>
+          <FlowTriggerChips
+            triggers={
+              triggersByFlowId
+                ? (triggersByFlowId[row.original.id] ?? [])
+                : null
+            }
+          />
         </div>
       ),
       meta: {
         label: t("fields.name.label"),
-        placeholder: t("fields.name.placeholder"),
+        placeholder: "Buscar automação…",
         variant: "text",
       },
       enableColumnFilter: true,
-      size: 300,
+      size: 360,
       enableSorting: true,
       enableHiding: false,
     },
@@ -124,79 +154,18 @@ export function getFlowColumns({
           title={t("fields.status.label")}
         />
       ),
-      cell: ({ row }) => {
-        const { execute, isPending } = useAction(
-          updateFlowAction.bind(
-            null,
-            row.original.workspaceId,
-            row.original.id,
-          ),
-          {
-            onSuccess: () => {
-              row.original.active = !row.original.active
-              invalidateFlows()
-            },
-          },
-        )
-        return (
-          <Switch
-            checked={row.original.active}
-            disabled={isPending}
-            onCheckedChange={(value) => {
-              execute({ active: value })
-            }}
-          />
-        )
-      },
+      cell: ({ row }) => (
+        <FlowStatusCell flow={row.original} invalidateFlows={invalidateFlows} />
+      ),
       meta: {
         label: t("fields.status.label"),
       },
-      size: 50,
+      size: 140,
       enableSorting: false,
       enableHiding: false,
     },
     {
-      accessorKey: "inbox",
-      header: ({ column }) => (
-        <DataTableColumnHeader
-          column={column}
-          title={t("fields.inbox.label")}
-        />
-      ),
-      cell: ({ row }) => {
-        const { execute, isPending } = useAction(
-          updateFlowAction.bind(
-            null,
-            row.original.workspaceId,
-            row.original.id,
-          ),
-          {
-            onSuccess: () => {
-              row.original.enableInInbox = !row.original.enableInInbox
-              invalidateFlows()
-            },
-          },
-        )
-
-        return (
-          <Switch
-            checked={row.original.enableInInbox}
-            disabled={isPending}
-            onCheckedChange={(value) => {
-              execute({ enableInInbox: value })
-            }}
-          />
-        )
-      },
-      meta: {
-        label: t("fields.inbox.label"),
-      },
-      size: 50,
-      enableSorting: false,
-      enableHiding: false,
-    },
-    {
-      accessorKey: "createdAt",
+      accessorKey: "updatedAt",
       header: ({ column }) => (
         <DataTableColumnHeader
           column={column}
@@ -204,9 +173,23 @@ export function getFlowColumns({
         />
       ),
       cell: ({ row }) => (
-        <div>{formatDate(row.original.updatedAt, { locale })}</div>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <span
+                className="whitespace-nowrap text-muted-foreground text-sm"
+                suppressHydrationWarning
+              >
+                {formatRelativeTime(row.original.updatedAt)}
+              </span>
+            }
+          />
+          <TooltipContent>
+            <p>{formatDate(row.original.updatedAt, { locale })}</p>
+          </TooltipContent>
+        </Tooltip>
       ),
-      size: 50,
+      size: 120,
       enableSorting: true,
       meta: {
         label: t("fields.modified.label"),
@@ -215,9 +198,14 @@ export function getFlowColumns({
     },
     {
       id: "actions",
-      header: t("actions.actions"),
+      header: () => <span className="sr-only">{t("actions.actions")}</span>,
       cell: ({ row }) => (
-        <FlowRowActions row={row} setRowAction={setRowAction} t={t} />
+        <FlowRowActions
+          invalidateFlows={invalidateFlows}
+          row={row}
+          setRowAction={setRowAction}
+          t={t}
+        />
       ),
       size: 50,
       enableSorting: false,
@@ -226,29 +214,293 @@ export function getFlowColumns({
   ]
 }
 
+const relativeTimeFormat = new Intl.RelativeTimeFormat("pt-BR", {
+  numeric: "auto",
+  style: "short",
+})
+
+const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["year", 60 * 60 * 24 * 365],
+  ["month", 60 * 60 * 24 * 30],
+  ["week", 60 * 60 * 24 * 7],
+  ["day", 60 * 60 * 24],
+  ["hour", 60 * 60],
+  ["minute", 60],
+]
+
+/** "há 2 h", "ontem", "há 3 sem." — pt-BR, like the rest of DarkChat. */
+export function formatRelativeTime(value: Date | string | null | undefined) {
+  if (!value) {
+    return "—"
+  }
+  const date = value instanceof Date ? value : new Date(value)
+  const seconds = Math.round((date.getTime() - Date.now()) / 1000)
+  for (const [unit, size] of RELATIVE_UNITS) {
+    if (Math.abs(seconds) >= size) {
+      return relativeTimeFormat.format(Math.round(seconds / size), unit)
+    }
+  }
+  return "agora mesmo"
+}
+
+function FlowStatusCell({
+  flow,
+  invalidateFlows,
+}: {
+  flow: FlowResource
+  invalidateFlows: () => void
+}) {
+  const router = useRouter()
+  const [active, setActive] = useState(flow.active)
+  useEffect(() => setActive(flow.active), [flow.active])
+
+  const { execute, isPending } = useAction(
+    updateFlowAction.bind(null, flow.workspaceId, flow.id),
+    {
+      onSuccess: ({ input }) => {
+        const next = Boolean(input.active)
+        flow.active = next
+        setActive(next)
+        toast.success(next ? "Automação ativada" : "Automação pausada")
+        invalidateFlows()
+        // Refreshes the counts and the Ativas/Pausadas filter.
+        router.refresh()
+      },
+      onError: ({ error }) => {
+        toast.error(error.serverError ?? "Não foi possível mudar o status.")
+      },
+    },
+  )
+
+  return (
+    <div className="flex items-center gap-2">
+      <Switch
+        aria-label={active ? "Pausar automação" : "Ativar automação"}
+        checked={active}
+        disabled={isPending}
+        onCheckedChange={(value) => execute({ active: value })}
+      />
+      <FlowStatusBadge active={active} />
+    </div>
+  )
+}
+
+export function FlowStatusBadge({ active }: { active: boolean }) {
+  return active ? (
+    <Badge className="border-transparent bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+      <span className="size-1.5 rounded-full bg-current" />
+      Ativa
+    </Badge>
+  ) : (
+    <Badge className="text-muted-foreground" variant="outline">
+      <span className="size-1.5 rounded-full bg-current opacity-60" />
+      Pausada
+    </Badge>
+  )
+}
+
+const CHANNEL_LABEL: Record<string, string> = {
+  messenger: "Facebook",
+  threads: "Threads",
+  tiktok: "TikTok",
+}
+
+const TRIGGER_META: Record<
+  FlowTriggerSummary["kind"],
+  { icon: LucideIcon; label: string; anyLabel: string | null }
+> = {
+  comment: {
+    icon: MessageSquareTextIcon,
+    label: "Comentário",
+    anyLabel: "qualquer comentário",
+  },
+  liveComment: {
+    icon: RadioIcon,
+    label: "Comentário em Live",
+    anyLabel: null,
+  },
+  storyReply: {
+    icon: ReplyIcon,
+    label: "Resposta a story",
+    anyLabel: null,
+  },
+  storyMention: {
+    icon: AtSignIcon,
+    label: "Menção nos stories",
+    anyLabel: null,
+  },
+  keyword: {
+    icon: SendIcon,
+    label: "DM com palavra-chave",
+    anyLabel: null,
+  },
+  outboundKeyword: {
+    icon: MegaphoneIcon,
+    label: "Palavra-chave da página",
+    anyLabel: null,
+  },
+}
+
+function describeTrigger(trigger: FlowTriggerSummary) {
+  const meta = TRIGGER_META[trigger.kind]
+  const channel = trigger.channel ? CHANNEL_LABEL[trigger.channel] : undefined
+  const base = channel ? `${meta.label} (${channel})` : meta.label
+  const [first, ...rest] = trigger.keywords
+  let detail: string | null = null
+  if (first) {
+    detail = rest.length > 0 ? `"${first}" +${rest.length}` : `"${first}"`
+  } else if (trigger.anyKeyword) {
+    detail = meta.anyLabel
+  }
+  return {
+    icon: meta.icon,
+    short: detail ? `${base}: ${detail}` : base,
+    full: [
+      base,
+      trigger.keywords.length > 0
+        ? `Palavras-chave: ${trigger.keywords.join(", ")}`
+        : null,
+      trigger.isActive ? null : "Gatilho pausado",
+    ]
+      .filter(Boolean)
+      .join(" · "),
+  }
+}
+
+const MAX_VISIBLE_TRIGGERS = 2
+
+export function FlowTriggerChips({
+  triggers,
+}: {
+  triggers: FlowTriggerSummary[] | null
+}) {
+  if (triggers === null) {
+    return null
+  }
+  if (triggers.length === 0) {
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <span className="inline-flex w-fit items-center gap-1 rounded-md border border-dashed px-1.5 py-0.5 text-muted-foreground text-xs">
+              <ZapOffIcon className="size-3" />
+              Sem gatilho
+            </span>
+          }
+        />
+        <TooltipContent className="max-w-64">
+          <p>
+            Nenhum comentário, story ou palavra-chave inicia esta automação. Ela
+            ainda pode ser chamada por outro fluxo, link ou sequência.
+          </p>
+        </TooltipContent>
+      </Tooltip>
+    )
+  }
+
+  const visible = triggers.slice(0, MAX_VISIBLE_TRIGGERS)
+  const hidden = triggers.slice(MAX_VISIBLE_TRIGGERS)
+
+  return (
+    <div className="flex min-w-0 flex-wrap items-center gap-1">
+      {visible.map((trigger) => {
+        const { icon: Icon, short, full } = describeTrigger(trigger)
+        return (
+          <Tooltip key={`${trigger.kind}-${trigger.id}`}>
+            <TooltipTrigger
+              render={
+                <span
+                  className={cn(
+                    "inline-flex min-w-0 max-w-64 items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-primary text-xs",
+                    !trigger.isActive && "bg-muted text-muted-foreground",
+                  )}
+                >
+                  <Icon className="size-3 shrink-0" />
+                  <span className="truncate">{short}</span>
+                </span>
+              }
+            />
+            <TooltipContent className="max-w-72">
+              <p>{full}</p>
+            </TooltipContent>
+          </Tooltip>
+        )
+      })}
+      {hidden.length > 0 && (
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <span className="rounded-md bg-muted px-1.5 py-0.5 text-muted-foreground text-xs">
+                +{hidden.length}
+              </span>
+            }
+          />
+          <TooltipContent className="max-w-72">
+            {hidden.map((trigger) => (
+              <p key={`${trigger.kind}-${trigger.id}`}>
+                {describeTrigger(trigger).full}
+              </p>
+            ))}
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </div>
+  )
+}
+
 /**
  * A copy installed from a View-only template can not be renamed, duplicated or
  * exported (the server refuses all three), so those entries are disabled.
  * Delete is disabled when the template does not allow deleting the copy; move
  * always stays available.
+ *
+ * "Mostrar no Live Chat" (`enableInInbox`) lives here rather than in its own
+ * column: it is a rarely changed setting, and as a column it read like a
+ * second on/off status next to the real one.
  */
-function FlowRowActions({
+export function FlowRowActions({
   row,
   setRowAction,
+  invalidateFlows,
   t,
 }: {
   row: Row<FlowResource>
   setRowAction: GetColumnsProps["setRowAction"]
+  invalidateFlows: () => void
   t: GetColumnsProps["t"]
 }) {
   const locked = useIsLocked(row.original.id)
   const undeletable = useIsUndeletable(row.original.id)
+  const [inInbox, setInInbox] = useState(row.original.enableInInbox)
+  useEffect(
+    () => setInInbox(row.original.enableInInbox),
+    [row.original.enableInInbox],
+  )
+
+  const { execute: updateInbox, isPending: inboxPending } = useAction(
+    updateFlowAction.bind(null, row.original.workspaceId, row.original.id),
+    {
+      onSuccess: ({ input }) => {
+        const next = Boolean(input.enableInInbox)
+        row.original.enableInInbox = next
+        setInInbox(next)
+        toast.success(
+          next ? "Agora aparece no Live Chat" : "Não aparece mais no Live Chat",
+        )
+        invalidateFlows()
+      },
+      onError: ({ error }) => {
+        toast.error(error.serverError ?? "Não foi possível salvar.")
+      },
+    },
+  )
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
           <Button
-            aria-label="Open menu"
+            aria-label="Abrir menu da automação"
             className="flex size-8 p-0 data-[state=open]:bg-muted"
             variant="ghost"
           >
@@ -256,7 +508,7 @@ function FlowRowActions({
           </Button>
         }
       />
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuItem
           disabled={locked}
           onClick={() => setRowAction({ row, variant: "rename" })}
@@ -286,6 +538,22 @@ function FlowRowActions({
           <DownloadIcon />
           {t("actions.export")}
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem
+          checked={inInbox}
+          disabled={inboxPending}
+          onCheckedChange={(value) =>
+            updateInbox({ enableInInbox: Boolean(value) })
+          }
+        >
+          <div className="flex flex-col">
+            <span>Mostrar no Live Chat</span>
+            <span className="text-muted-foreground text-xs">
+              Atendentes podem iniciar este fluxo numa conversa
+            </span>
+          </div>
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           disabled={undeletable}
           onClick={() => setRowAction({ row, variant: "delete" })}

@@ -79,6 +79,22 @@ export const flowRepository = {
     })
   },
 
+  /** Whether the workspace has at least one published, active flow (LIMIT 1). */
+  async hasPublishedActive(
+    input: { workspaceId: string },
+    tx: DatabaseClient = db,
+  ): Promise<boolean> {
+    const row = await tx.query.flowModel.findFirst({
+      where: {
+        workspaceId: input.workspaceId,
+        active: true,
+        currentVersionId: { isNotNull: true },
+      },
+      columns: { id: true },
+    })
+    return Boolean(row)
+  },
+
   /**
    * Paginated flow list with each row's draft + latest version attached.
    * The `with` literal stays inline so Drizzle's relational-query type

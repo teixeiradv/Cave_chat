@@ -34,9 +34,8 @@ import { useState } from "react"
 import { UpgradePlanDialog } from "@/enterprise/features/billing/upgrade-plan-dialog"
 import { isCloud } from "@/env"
 import { SignOut } from "@/features/auth/sign-out"
-import { RefreshAllChannelTokensButton } from "@/features/workspaces/components/refresh-all-channel-tokens-button"
 import { useUserAvatarUrl } from "@/lib/auth/avatar"
-import { LangSelector } from "./lang-selector"
+import { ReloadPermissionsMenuItem } from "./reload-permissions-menu-item"
 import { ThemeSwitcher } from "./theme-switcher"
 
 export function NavUser({
@@ -54,7 +53,7 @@ export function NavUser({
   canAccessManage?: boolean
   isSuperAdmin?: boolean
   planName?: string | null
-  /** CaveChat: link "Configurações da conta" no menu, como na Gaio */
+  /** DarkChat: link "Configurações do espaço de trabalho" (só superAdmin) */
   settingsUrl?: string
 }) {
   const { isMobile } = useSidebar()
@@ -123,35 +122,50 @@ export function NavUser({
               />
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            {/* DarkChat: um item para o perfil da pessoa e outro para as
+                configurações do espaço de trabalho (antes eram dois itens
+                parecidos, um deles em inglês). */}
             <DropdownMenuGroup>
               <DropdownMenuItem
                 render={
                   <Link href="/account">
-                    <UserCog className="me-2 h-4 w-4" />
-                    {t("account.title")}
+                    <UserCog className="h-4 w-4" />
+                    Meu perfil
                   </Link>
                 }
               />
+              {settingsUrl && (
+                <DropdownMenuItem
+                  render={
+                    <Link href={settingsUrl}>
+                      <SettingsIcon className="h-4 w-4" />
+                      Configurações do espaço de trabalho
+                    </Link>
+                  }
+                />
+              )}
+              {isSuperAdmin && (
+                <DropdownMenuItem
+                  render={
+                    <Link href="/admin">
+                      <ShieldCheck className="h-4 w-4" />
+                      {t("actions.admin")}
+                    </Link>
+                  }
+                />
+              )}
+              {isCloud() && canAccessManage && (
+                <DropdownMenuItem
+                  render={
+                    <Link href="/manage">
+                      <Settings2 className="h-4 w-4" />
+                      {t("actions.manage")}
+                    </Link>
+                  }
+                />
+              )}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            {settingsUrl && (
-              <>
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
-                    Minha conta
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem
-                    render={
-                      <Link href={settingsUrl}>
-                        <SettingsIcon className="h-4 w-4" />
-                        Configurações da conta
-                      </Link>
-                    }
-                  />
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-              </>
-            )}
             {/* Plan + upgrade is cloud-only; self-hosted editions get everything free. */}
             {isCloud() && (
               <>
@@ -184,13 +198,7 @@ export function NavUser({
                 <DropdownMenuSeparator />
               </>
             )}
-            <DropdownMenuGroup>
-              <DropdownMenuItem closeOnClick={false}>
-                {t("fields.language.label")}
-                <LangSelector />
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
+            {/* DarkChat: seletor de idioma escondido — o time usa só pt-BR. */}
             <DropdownMenuGroup>
               <DropdownMenuItem
                 className="justify-between"
@@ -200,34 +208,8 @@ export function NavUser({
                 <ThemeSwitcher />
               </DropdownMenuItem>
             </DropdownMenuGroup>
-            {(isSuperAdmin || canAccessManage) && (
-              <>
-                <DropdownMenuGroup>
-                  {isSuperAdmin && (
-                    <DropdownMenuItem
-                      render={
-                        <Link href="/admin">
-                          <ShieldCheck className="h-4 w-4" />
-                          {t("actions.admin")}
-                        </Link>
-                      }
-                    />
-                  )}
-                  {isCloud() && canAccessManage && (
-                    <DropdownMenuItem
-                      render={
-                        <Link href="/manage">
-                          <Settings2 className="h-4 w-4" />
-                          {t("actions.manage")}
-                        </Link>
-                      }
-                    />
-                  )}
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-              </>
-            )}
-            <DropdownMenuItem render={<RefreshAllChannelTokensButton />} />
+            <DropdownMenuItem render={<ReloadPermissionsMenuItem />} />
+            <DropdownMenuSeparator />
             <DropdownMenuItem render={<SignOut />} />
           </DropdownMenuContent>
         </DropdownMenu>

@@ -6,20 +6,23 @@ import {
   type WorkspacePermissionKey,
 } from "@/lib/auth/permission-routes"
 
-// CaveChat: estrutura no jeito da Gaio. O menu lateral tem só as seções
-// (Geral, Automações, Leads); as páginas de cada seção aparecem como abas no
-// cabeçalho da página.
+// DarkChat: estrutura no jeito da Gaio. O menu lateral tem só as seções
+// (Início, Automações, Leads, Templates e Configurações); as páginas de cada
+// seção aparecem como abas no cabeçalho da página.
 //
-// Ficaram de fora das abas o que veio do ChatbotX e o CaveChat não usa
-// (Campanhas em Leads; Sequências, Gatilhos e Webhooks em Automações). As
-// páginas continuam existindo, só não aparecem no menu. Webhooks fica em
-// Configurações › Integrações.
+// Ficaram de fora das abas o que veio do ChatbotX e o DarkChat não usa
+// (Campanhas em Leads; Sequências e Webhooks em Automações). Gatilhos também
+// ficou de fora: a página /triggers é de gatilhos por evento (etiqueta
+// aplicada, contato novo, ligação…), não de comentário/palavra-chave — esses
+// ficam no próprio editor de fluxo. As páginas continuam existindo, só não
+// aparecem no menu. Webhooks fica em Configurações.
 
 export type WorkspaceSectionKey =
   | "general"
   | "leads"
   | "automations"
   | "community"
+  | "templates"
   | "settings"
 
 export type SectionTab = {
@@ -65,10 +68,11 @@ export const SECTION_TABS: Record<"leads" | "automations", SectionTab[]> = {
 }
 
 export const SECTION_TITLES: Record<WorkspaceSectionKey, string> = {
-  general: "Geral",
+  general: "Início",
   leads: "Leads",
   automations: "Automações",
   community: "Comunidade",
+  templates: "Templates",
   settings: "Configurações",
 }
 
@@ -83,6 +87,8 @@ const SEGMENT_SECTION: Record<string, WorkspaceSectionKey> = {
   "automated-responses": "automations",
   sequences: "automations",
   triggers: "automations",
+  "error-logs": "automations",
+  templates: "templates",
   tools: "community",
   settings: "settings",
   "custom-fields": "settings",

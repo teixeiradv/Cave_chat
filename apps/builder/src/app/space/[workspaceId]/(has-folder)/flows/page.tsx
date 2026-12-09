@@ -5,6 +5,10 @@ import type { SearchParams } from "nuqs/server"
 import { Suspense } from "react"
 import { FlowsTable } from "@/features/flows/flows-table"
 import { listFlowsRSC } from "@/features/flows/queries"
+import {
+  countFlowsByStatus,
+  listFlowTriggersByFlowIds,
+} from "@/features/flows/queries/flow-list-extras"
 import { listFlowsSearchParams } from "@/features/flows/schema/query"
 import { WithFolderBar } from "@/features/folders/with-folder-bar"
 import { requireWorkspacePermission } from "@/lib/auth/require-workspace-permission"
@@ -23,12 +27,22 @@ export default async function FlowsPage(props: {
   const search = await listFlowsSearchParams.parse(searchParams)
   const folderId = search.folderId ?? rootFolderId
 
+  const flowsPromise = listFlowsRSC({
+    ...search,
+    folderId,
+    workspaceId,
+  })
+  // Triggers need the page's flow ids, so they chain off the list (one
+  // batched query per source table); the counts run alongside.
   const promises = Promise.all([
-    listFlowsRSC({
-      ...search,
-      folderId,
-      workspaceId,
-    }),
+    flowsPromise,
+    flowsPromise.then(({ data }) =>
+      listFlowTriggersByFlowIds(
+        workspaceId,
+        data.map((flow) => flow.id),
+      ),
+    ),
+    countFlowsByStatus({ workspaceId, folderId, name: search.name }),
   ])
 
   return (

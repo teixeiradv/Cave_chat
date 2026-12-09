@@ -7,6 +7,7 @@ import { cn } from "@chatbotx.io/ui/lib/utils"
 import {
   CreditCardIcon,
   CrownIcon,
+  LayoutTemplateIcon,
   Settings2Icon,
   ShieldCheckIcon,
   TicketIcon,
@@ -79,11 +80,11 @@ export const AccountRail = async ({
   return (
     // `md:top-8` must match the host page's row padding (page.tsx's
     // `py-8`, i.e. 2rem), and the calc subtrahend must be 2x that value
-    // (top inset + matching bottom inset). `md:h-` (not `md:max-h-`) is
-    // deliberate: the rail is always full column height, sticky, and
-    // scrolls internally once content overflows — do not swap this back
-    // to `max-h`.
-    <aside className="flex w-full shrink-0 flex-col rounded-xl border bg-card md:sticky md:top-8 md:h-[calc(100vh-4rem)] md:w-72">
+    // (top inset + matching bottom inset). DarkChat: `md:max-h-` (not
+    // `md:h-`) so the rail is only as tall as its content — on community
+    // edition a full-height rail was mostly empty space. It still scrolls
+    // internally once content overflows.
+    <aside className="flex w-full shrink-0 flex-col rounded-xl border bg-card md:sticky md:top-8 md:max-h-[calc(100vh-4rem)] md:w-64">
       <Link
         aria-label="DarkChat"
         className="flex h-14 shrink-0 items-center border-b px-6"
@@ -162,16 +163,17 @@ export const AccountRail = async ({
           component; a second one would split the free space and reopen the
           dead-gap bug this replaces.
         */}
+        {/* DarkChat: the template-store link always renders, so the menu
+            always has an item and always gets its divider. */}
         <div
-          className={cn(
-            "mt-auto flex flex-col gap-1",
-            // Community edition with no super admin renders none of the
-            // items below — skip the divider so it doesn't float with
-            // nothing underneath it.
-            (isSuperAdmin || cloud) && "border-t pt-4",
-          )}
+          className="mt-auto flex flex-col gap-1 border-t pt-4"
           id="account-rail-menu"
         >
+          {/* DarkChat: the public template gallery, reachable from home. */}
+          <Link className={railMenuItemClassName} href="/store">
+            <LayoutTemplateIcon aria-hidden className="size-4" />
+            Loja de templates
+          </Link>
           {isSuperAdmin && (
             <Link className={railMenuItemClassName} href="/admin">
               <ShieldCheckIcon aria-hidden className="size-4" />
@@ -205,7 +207,9 @@ export const AccountRail = async ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 border-t p-6 pt-4">
+      {/* DarkChat: maintenance action kept, but no longer styled as the
+          rail's main call to action. */}
+      <div className="flex flex-col gap-1 border-t px-6 py-3 text-muted-foreground">
         <RefreshAllChannelTokensButton />
         <SignOut />
       </div>

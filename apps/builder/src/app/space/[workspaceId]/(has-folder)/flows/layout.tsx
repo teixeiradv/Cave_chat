@@ -1,18 +1,18 @@
 "use client"
 import { notFound } from "next/navigation"
-import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
-import { AppTab } from "@/components/app-tab"
 import { FolderStoreProvider } from "@/features/folders/provider/folder-store-context"
 import { useWorkspaceId } from "@/hooks/routing"
 
+// DarkChat: the section header already carries the "Fluxos | Respostas
+// automáticas" tabs; the second tab row (Tags, Campos, Logs) that used to sit
+// here duplicated it. Tags and custom fields live in Settings; error logs are
+// linked from the flows toolbar's overflow menu.
 export default function FolderableLayout({
   children,
 }: {
   children: ReactNode
 }) {
-  const t = useTranslations()
-
   const workspaceId = useWorkspaceId()
   if (!workspaceId) {
     return notFound()
@@ -20,30 +20,6 @@ export default function FolderableLayout({
 
   return (
     <FolderStoreProvider folderType="flow" workspaceId={workspaceId}>
-      <AppTab
-        tabs={[
-          {
-            label: t("flows.title"),
-            href: `/space/${workspaceId}/flows`,
-            isActive: true,
-          },
-          {
-            label: t("tags.title"),
-            href: `/space/${workspaceId}/tags`,
-            isActive: false,
-          },
-          {
-            label: t("customFields.title"),
-            href: `/space/${workspaceId}/custom-fields`,
-            isActive: false,
-          },
-          {
-            label: t("errorLogs.title"),
-            href: `/space/${workspaceId}/error-logs`,
-            isActive: false,
-          },
-        ]}
-      />
       {children}
     </FolderStoreProvider>
   )

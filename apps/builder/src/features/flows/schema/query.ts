@@ -16,7 +16,7 @@ export const listFlowsSearchParams = createSearchParamsCache({
   page: parseAsInteger.withDefault(1),
   perPage: parseAsInteger.withDefault(10),
   sort: getSortingStateParser<FlowResource>().withDefault([
-    { id: "createdAt", desc: true },
+    { id: "updatedAt", desc: true },
   ]),
   name: parseAsString,
   folderId: parseAsBigInt,

@@ -22,7 +22,12 @@ import {
   useSidebar,
 } from "@chatbotx.io/ui/components/ui/sidebar"
 import { cn } from "@chatbotx.io/ui/lib/utils"
-import { ChevronDown, PlusCircle } from "lucide-react"
+import {
+  CheckIcon,
+  ChevronDown,
+  LayoutGridIcon,
+  PlusCircle,
+} from "lucide-react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -108,12 +113,23 @@ export function WorkspaceSwitcher({
                         {workspace.name.slice(0, 2) || "  "}
                       </AvatarFallback>
                     </Avatar>
-                    {workspace.name}
+                    <span className="min-w-0 flex-1 truncate">
+                      {workspace.name}
+                    </span>
+                    {activeWorkspace?.id === workspace.id ? (
+                      <CheckIcon
+                        aria-label="Espaço atual"
+                        className="size-4 shrink-0 text-primary"
+                      />
+                    ) : null}
                   </Link>
                 }
               />
             ))}
             <DropdownMenuSeparator />
+            {/* DarkChat: same destination as the home page's "Criar espaço de
+                trabalho" card — a new workspace is created by connecting its
+                first channel (`/channels/create` without a workspaceId). */}
             <DropdownMenuItem
               className="gap-2 p-2"
               render={
@@ -122,9 +138,24 @@ export function WorkspaceSwitcher({
                   href="/channels/create"
                 >
                   <PlusCircle className="ms-2 size-4" />
-                  {t("actions.addFeature", {
-                    feature: t("fields.workspace.label"),
-                  })}
+                  <span className="grid leading-tight">
+                    <span>Criar espaço de trabalho</span>
+                    <span className="font-normal text-xs">
+                      Conectando um novo canal
+                    </span>
+                  </span>
+                </Link>
+              }
+            />
+            <DropdownMenuItem
+              className="gap-2 p-2"
+              render={
+                <Link
+                  className="gap-4 font-medium text-muted-foreground"
+                  href="/"
+                >
+                  <LayoutGridIcon className="ms-2 size-4" />
+                  Ver todos os espaços
                 </Link>
               }
             />

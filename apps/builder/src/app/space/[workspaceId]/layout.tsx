@@ -140,7 +140,9 @@ export default async function WorkspaceLayout({
   }
 
   const cookieStore = await cookies()
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true"
+  // DarkChat: o menu lateral começa aberto (ícone + nome) até a pessoa
+  // recolher; aí o cookie guarda "false".
+  const defaultOpen = cookieStore.get("sidebar_state")?.value !== "false"
 
   const scheduledForDeletion = isWorkspaceScheduledForDeletion(targetWorkspace)
 

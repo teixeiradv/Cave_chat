@@ -1,6 +1,7 @@
 import { resolveTenantByDomain } from "@chatbotx.io/auth/tenant"
 import {
   hasOwnCredentialAccess,
+  inboxService,
   isSuperAdmin,
   quotaEnforcementService,
   tenantService,
@@ -8,7 +9,6 @@ import {
 } from "@chatbotx.io/business"
 import { ROOT_TENANT_ID } from "@chatbotx.io/database/schema"
 import { notFound, redirect } from "next/navigation"
-import { getTranslations } from "next-intl/server"
 import { ExpiredBanner } from "@/components/expired-banner"
 import { WorkspaceDeletionPendingToast } from "@/components/workspace-deletion-pending-toast"
 import { isCloud } from "@/env"
@@ -25,6 +25,11 @@ import {
   resolveTrialEndsAt,
 } from "@/lib/quota-metrics"
 import { ensureFirstWorkspace } from "@/lib/workspace/create-first-workspace"
+
+/** Default name of a user's first workspace: "Espaço de Ana". */
+function defaultWorkspaceName(name: string): string {
+  return `Espaço de ${name.trim()}`
+}
 
 export default async function MainPage() {
   const userAndWorkspaces = await getCurrentUserAndAllLinkedWorkspaces()
@@ -43,9 +48,10 @@ export default async function MainPage() {
   // users keep the list. A plan-limit failure yields null: fall through to the
   // list rather than redirecting in a loop.
   if (allWorkspaceMembers.length === 0) {
-    const t = await getTranslations("workspaces")
+    // DarkChat: Portuguese name regardless of the request locale (the
+    // translated "{name}'s workspace" produced "Criadores's workspace").
     const workspace = await ensureFirstWorkspace(user.id, {
-      name: t("defaultName", { name: user.name || user.email }),
+      name: defaultWorkspaceName(user.name || user.email),
     })
     if (workspace) {
       redirect(`/space/${workspace.id}/dashboard`)
@@ -56,15 +62,25 @@ export default async function MainPage() {
   // community/enterprise installs use every feature freely — no quota gating.
   const cloud = isCloud()
   const domain = await getDomainFromHeader()
-  const [usageSummary, atLimit, quota, ownedTenant, tenantId, superAdmin] =
-    await Promise.all([
-      cloud ? quotaEnforcementService.getUsageSummary(user.id) : null,
-      cloud ? quotaEnforcementService.getAtLimitMap(user.id) : null,
-      cloud ? userQuotaService.getForUser(user.id) : null,
-      cloud ? tenantService.findByOwner(user.id) : null,
-      resolveTenantByDomain(domain),
-      isSuperAdmin(user),
-    ])
+  const [
+    usageSummary,
+    atLimit,
+    quota,
+    ownedTenant,
+    tenantId,
+    superAdmin,
+    channels,
+  ] = await Promise.all([
+    cloud ? quotaEnforcementService.getUsageSummary(user.id) : null,
+    cloud ? quotaEnforcementService.getAtLimitMap(user.id) : null,
+    cloud ? userQuotaService.getForUser(user.id) : null,
+    cloud ? tenantService.findByOwner(user.id) : null,
+    resolveTenantByDomain(domain),
+    isSuperAdmin(user),
+    inboxService.summarizeConnectedByWorkspaces(
+      allWorkspaces.map((workspace) => workspace.id),
+    ),
+  ])
   const canAccessManage = cloud && hasOwnCredentialAccess(ownedTenant, quota)
   // "Served with platform identity" — not the same claim as user.tenantId,
   // which the session never carries (see SessionUser in lib/auth/utils.ts).
@@ -109,6 +125,7 @@ export default async function MainPage() {
         <div className="min-w-0 flex-1 space-y-8">
           <WorkspacesList
             blocked={cloud && blocked}
+            channels={channels}
             isAtLimit={atLimit?.workspaces ?? false}
             ownerWorkspaceIds={ownerWorkspaceIds}
             reason={blockReason}

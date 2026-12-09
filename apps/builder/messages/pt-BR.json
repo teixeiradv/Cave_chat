@@ -150,12 +150,12 @@
     "clone": "Clonar",
     "remove": "Remover",
     "restore": "Restaurar",
-    "loadMore": "Load more",
-    "saveAsDraft": "Save as draft",
-    "schedule": "Schedule",
-    "moveToDraft": "Move to draft",
-    "stop": "Stop",
-    "resume": "Resume",
+    "loadMore": "Carregar mais",
+    "saveAsDraft": "Salvar como rascunho",
+    "schedule": "Agendar",
+    "moveToDraft": "Mover para rascunhos",
+    "stop": "Parar",
+    "resume": "Retomar",
     "viewRuns": "Ver execuções",
     "editSchedule": "Editar agendamento"
   },
@@ -186,138 +186,138 @@
   },
   "aiFiles": {
     "detail": {
-      "title": "Knowledge details",
-      "details": "Details",
-      "noChunkingInfo": "No processing information is available yet."
+      "title": "Detalhes do conhecimento",
+      "details": "Detalhes",
+      "noChunkingInfo": "Ainda não há informações de processamento."
     },
     "chunking": {
-      "title": "Chunking",
-      "strategyLabel": "Strategy",
-      "version": "Chunker version",
-      "chunkSize": "Chunk size",
-      "overlapSize": "Overlap size",
-      "chunkCount": "Chunks",
-      "processedAt": "Processed at",
-      "outdated": "Reindex recommended",
+      "title": "Divisão em trechos",
+      "strategyLabel": "Estratégia",
+      "version": "Versão do divisor",
+      "chunkSize": "Tamanho do trecho",
+      "overlapSize": "Tamanho da sobreposição",
+      "chunkCount": "Trechos",
+      "processedAt": "Processado em",
+      "outdated": "Reindexação recomendada",
       "strategy": {
-        "prose": "Prose",
-        "tabular": "Tabular",
+        "prose": "Texto corrido",
+        "tabular": "Tabela",
         "markdown": "Markdown"
       },
-      "configDefault": "Chunking parameters: defaults ({chunkSize} characters, overlap {overlapSize}).",
-      "configCustom": "Chunking parameters: {chunkSize} characters, overlap {overlapSize}."
+      "configDefault": "Parâmetros de divisão: padrão ({chunkSize} caracteres, sobreposição de {overlapSize}).",
+      "configCustom": "Parâmetros de divisão: {chunkSize} caracteres, sobreposição de {overlapSize}."
     },
     "processingRun": {
-      "title": "Processing run",
-      "noRun": "No processing run has been tracked for this file yet.",
-      "queuedAt": "Queued at",
-      "startedAt": "Started at",
-      "heartbeatAt": "Last heartbeat",
-      "finishedAt": "Finished at",
-      "stale": "Processing appears stalled",
-      "failedBadge": "Processing failed",
-      "successNote": "Chunking and embedding enqueueing completed. The file is searchable when embedding status is also complete.",
+      "title": "Execução do processamento",
+      "noRun": "Nenhuma execução de processamento foi registrada para este arquivo ainda.",
+      "queuedAt": "Na fila desde",
+      "startedAt": "Iniciado em",
+      "heartbeatAt": "Último sinal",
+      "finishedAt": "Concluído em",
+      "stale": "O processamento parece travado",
+      "failedBadge": "Falha no processamento",
+      "successNote": "Divisão em trechos e envio para embedding concluídos. O arquivo fica pesquisável quando o status do embedding também estiver concluído.",
       "status": {
-        "queued": "Queued",
-        "processing": "Processing",
-        "success": "Prepared",
-        "error": "Failed"
+        "queued": "Na fila",
+        "processing": "Processando",
+        "success": "Pronto",
+        "error": "Falhou"
       },
       "error": {
-        "fileTooLarge": "The file is too large to process.",
-        "tooManyChunks": "The file produced too many chunks.",
-        "fileUnreadable": "The file could not be read. For CSV files, save as CSV UTF-8 and try again.",
-        "noExtractableContent": "No content could be extracted. Check the spreadsheet header row, or the file may be a scan or empty.",
-        "noEmbeddingProvider": "No embedding provider is configured.",
-        "enqueueFailed": "The file was saved but processing could not be queued. Reindex it to try again.",
-        "unknown": "Processing failed unexpectedly."
+        "fileTooLarge": "O arquivo é grande demais para ser processado.",
+        "tooManyChunks": "O arquivo gerou trechos demais.",
+        "fileUnreadable": "Não foi possível ler o arquivo. Para arquivos CSV, salve como CSV UTF-8 e tente de novo.",
+        "noExtractableContent": "Nenhum conteúdo pôde ser extraído. Confira a linha de cabeçalho da planilha; o arquivo também pode ser uma digitalização ou estar vazio.",
+        "noEmbeddingProvider": "Nenhum provedor de embedding está configurado.",
+        "enqueueFailed": "O arquivo foi salvo, mas não foi possível colocá-lo na fila de processamento. Reindexe para tentar de novo.",
+        "unknown": "O processamento falhou inesperadamente."
       }
     },
     "reindex": {
-      "action": "Reindex",
-      "confirmTitle": "Reindex this file?",
-      "confirmDescription": "The file will be processed with the current chunker.",
-      "downtimeWarning": "Search may be temporarily unavailable while this file is reindexed.",
-      "queued": "Reindex queued",
-      "alreadyRunning": "Processing is already running for this file.",
-      "rateLimited": "Too many requests. Try again shortly.",
-      "parameters": "Chunking parameters",
-      "strategyLabel": "How to split",
+      "action": "Reindexar",
+      "confirmTitle": "Reindexar este arquivo?",
+      "confirmDescription": "O arquivo será processado com o divisor atual.",
+      "downtimeWarning": "A busca pode ficar indisponível temporariamente enquanto este arquivo é reindexado.",
+      "queued": "Reindexação na fila",
+      "alreadyRunning": "Este arquivo já está sendo processado.",
+      "rateLimited": "Muitas solicitações. Tente de novo daqui a pouco.",
+      "parameters": "Parâmetros de divisão",
+      "strategyLabel": "Como dividir",
       "strategy": {
-        "auto": "Automatic (by file type)",
-        "prose": "Plain text"
+        "auto": "Automático (pelo tipo de arquivo)",
+        "prose": "Texto simples"
       },
-      "chunkSize": "Chunk size (characters)",
-      "overlapSize": "Overlap (characters)",
-      "overlapDisabledTabular": "Spreadsheets keep each row whole, so overlap is not used.",
-      "tabularHeaderRow": "Header row (spreadsheets)",
+      "chunkSize": "Tamanho do trecho (caracteres)",
+      "overlapSize": "Sobreposição (caracteres)",
+      "overlapDisabledTabular": "Planilhas mantêm cada linha inteira, então a sobreposição não é usada.",
+      "tabularHeaderRow": "Linha de cabeçalho (planilhas)",
       "presets": {
-        "small": "Small",
-        "medium": "Medium",
-        "large": "Large",
-        "custom": "Custom chunk size"
+        "small": "Pequeno",
+        "medium": "Médio",
+        "large": "Grande",
+        "custom": "Tamanho personalizado"
       },
-      "resetDefaults": "Restore defaults",
-      "estimate": "Estimate: about {estimate} chunks (currently {current})",
-      "reembedWarning": "Changing parameters re-embeds the whole file (about {count} chunks) with your workspace key, and the file cannot be searched until it finishes.",
-      "largeChunkWarning": "Larger chunks make every agent answer read more text and cost more tokens.",
-      "noChangeNote": "Parameters are unchanged: chunks that are already embedded are kept and not embedded again.",
-      "conflict": "This file is being processed, so the new parameters were not applied. Try again when processing finishes."
+      "resetDefaults": "Restaurar padrões",
+      "estimate": "Estimativa: cerca de {estimate} trechos (hoje {current})",
+      "reembedWarning": "Mudar os parâmetros refaz o embedding do arquivo inteiro (cerca de {count} trechos) com a chave do seu espaço de trabalho, e o arquivo não pode ser pesquisado até terminar.",
+      "largeChunkWarning": "Trechos maiores fazem cada resposta do agente ler mais texto e gastar mais tokens.",
+      "noChangeNote": "Os parâmetros não mudaram: trechos que já têm embedding são mantidos e não são processados de novo.",
+      "conflict": "Este arquivo está sendo processado, então os novos parâmetros não foram aplicados. Tente de novo quando o processamento terminar."
     },
     "chunks": {
-      "indexOutdated": "Some chunks have no position yet. Reindex the file to number them."
+      "indexOutdated": "Alguns trechos ainda não têm posição. Reindexe o arquivo para numerá-los."
     },
     "description": "Dê aos seus agentes acesso a PDFs, documentos e muito mais",
     "title": "Conhecimento",
     "noEmbeddingProvider": "Nenhum provedor de embeddings configurado. Os embeddings de arquivos de IA exigem integração com OpenAI ou Gemini. DeepSeek e Claude não oferecem suporte a modelos de embedding.",
     "testQuery": {
-      "title": "Test query",
-      "description": "Pick files, ask a question and see which chunk answers it. Only the retrieval step is simulated; no AI answer is generated.",
-      "open": "Test query",
-      "backToKnowledge": "Back to Knowledge",
-      "run": "Run test",
-      "files": "Files",
-      "filterFiles": "Filter files by name",
-      "selectAllReady": "Select all ready files",
-      "selectedCount": "{count}/{max} selected",
-      "fileNotReady": "This file has no chunks ready for search yet.",
-      "question": "Question",
-      "expected": "Expected answer (optional)",
-      "expectedHelp": "Type the answer exactly as it appears in the document, accents included. It is matched against every chunk of the selected files.",
-      "limit": "Result limit",
-      "simulationNote": "This simulates retrieval only; an agent may phrase a question differently. Each run uses one embedding from your workspace key.",
-      "rateLimited": "Too many test requests. Try again shortly.",
-      "byFile": "By file",
-      "matches": "{count} matching chunks",
-      "bestRank": "best rank {rank}",
-      "needsReindex": "Needs reindex",
-      "openDetail": "Open details",
+      "title": "Testar consulta",
+      "description": "Escolha arquivos, faça uma pergunta e veja qual trecho responde. Só a etapa de busca é simulada; nenhuma resposta da IA é gerada.",
+      "open": "Testar consulta",
+      "backToKnowledge": "Voltar para Conhecimento",
+      "run": "Rodar teste",
+      "files": "Arquivos",
+      "filterFiles": "Filtrar arquivos pelo nome",
+      "selectAllReady": "Selecionar todos os arquivos prontos",
+      "selectedCount": "{count}/{max} selecionados",
+      "fileNotReady": "Este arquivo ainda não tem trechos prontos para busca.",
+      "question": "Pergunta",
+      "expected": "Resposta esperada (opcional)",
+      "expectedHelp": "Digite a resposta exatamente como aparece no documento, com acentos. Ela é comparada com todos os trechos dos arquivos selecionados.",
+      "limit": "Limite de resultados",
+      "simulationNote": "Isso simula só a busca; um agente pode formular a pergunta de outro jeito. Cada execução usa um embedding da chave do seu espaço de trabalho.",
+      "rateLimited": "Muitas solicitações de teste. Tente de novo daqui a pouco.",
+      "byFile": "Por arquivo",
+      "matches": "{count} trechos correspondentes",
+      "bestRank": "melhor posição {rank}",
+      "needsReindex": "Precisa reindexar",
+      "openDetail": "Abrir detalhes",
       "rank": "#{rank}",
-      "chunkNumber": "chunk #{index}",
-      "chunkUnnumbered": "chunk not numbered",
-      "aiWillSee": "AI will see",
-      "belowThreshold": "Below threshold",
-      "containsExpected": "Contains the answer",
-      "thresholdLine": "Threshold {threshold}",
-      "appliedConfig": "Applied configuration",
-      "agentDefaultThreshold": "Agent default threshold",
-      "timings": "Search time",
-      "scoreNotComparable": "Similarity scores are not directly comparable across embedding models.",
-      "answerLocation": "Answer is in {file} · {chunk} · rank {rank}",
-      "splitHint": "The answer may be split between two chunks. Try a larger chunk size or overlap, or check the file was read correctly.",
-      "previousRun": "Previous run ({time}): answer rank {from} → now {to}",
-      "previousRunTop": "Previous run ({time}): {changed} of {total} top chunks changed",
+      "chunkNumber": "trecho nº {index}",
+      "chunkUnnumbered": "trecho sem número",
+      "aiWillSee": "A IA vai ver",
+      "belowThreshold": "Abaixo do limite",
+      "containsExpected": "Contém a resposta",
+      "thresholdLine": "Limite {threshold}",
+      "appliedConfig": "Configuração aplicada",
+      "agentDefaultThreshold": "Limite padrão do agente",
+      "timings": "Tempo de busca",
+      "scoreNotComparable": "As pontuações de similaridade não são diretamente comparáveis entre modelos de embedding diferentes.",
+      "answerLocation": "A resposta está em {file} · {chunk} · posição {rank}",
+      "splitHint": "A resposta pode estar dividida entre dois trechos. Tente um trecho maior ou mais sobreposição, ou confira se o arquivo foi lido corretamente.",
+      "previousRun": "Execução anterior ({time}): posição da resposta {from} → agora {to}",
+      "previousRunTop": "Execução anterior ({time}): {changed} de {total} trechos do topo mudaram",
       "verdict": {
-        "inTopResults": "The AI will see the expected answer.",
-        "foundButLowRank": "The answer is in the documents but ranks too low for the AI to see it. Try a closer question, or reindex with smaller chunks.",
-        "notInAnyChunk": "No chunk of the selected files contains the answer. The document may be read or split wrongly: view the chunks or reindex with other settings."
+        "inTopResults": "A IA vai ver a resposta esperada.",
+        "foundButLowRank": "A resposta está nos documentos, mas aparece numa posição baixa demais para a IA ver. Tente uma pergunta mais parecida ou reindexe com trechos menores.",
+        "notInAnyChunk": "Nenhum trecho dos arquivos selecionados contém a resposta. O documento pode ter sido lido ou dividido errado: veja os trechos ou reindexe com outras configurações."
       },
       "diagnosis": {
-        "ok": "Matching chunks found.",
-        "noReadyChunks": "No chunks are ready for search yet. Open the file to check its processing status.",
-        "allBelowThreshold": "Chunks were found but all are below the threshold. Try a lower trial threshold.",
-        "noMatches": "No matching chunks were found.",
-        "agentHasNoFiles": "This agent has no knowledge files."
+        "ok": "Trechos correspondentes encontrados.",
+        "noReadyChunks": "Ainda não há trechos prontos para busca. Abra o arquivo para ver o status do processamento.",
+        "allBelowThreshold": "Foram encontrados trechos, mas todos estão abaixo do limite. Tente um limite de teste menor.",
+        "noMatches": "Nenhum trecho correspondente foi encontrado.",
+        "agentHasNoFiles": "Este agente não tem arquivos de conhecimento."
       }
     }
   },
@@ -520,8 +520,8 @@
       "sent": "Enviada",
       "sending": "Enviando",
       "cancelled": "Cancelada",
-      "draft": "Draft",
-      "failed": "Failed",
+      "draft": "Rascunho",
+      "failed": "Falhou",
       "recurring": "Recorrente",
       "paused": "Pausada",
       "ended": "Encerrada"
@@ -615,65 +615,65 @@
       "runOf": "Execução de <link>{name}</link>"
     },
     "filters": {
-      "all": "All"
+      "all": "Todos"
     },
     "views": {
-      "table": "Table",
-      "calendar": "Calendar"
+      "table": "Tabela",
+      "calendar": "Calendário"
     },
     "panel": {
-      "collapse": "Collapse panel",
-      "expand": "Expand panel"
+      "collapse": "Recolher painel",
+      "expand": "Expandir painel"
     },
     "empty": {
-      "title": "No broadcasts yet",
-      "description": "Create your first broadcast to reach your contacts.",
-      "filteredTitle": "No broadcasts match",
-      "filteredDescription": "Try another status or clear the search."
+      "title": "Nenhuma transmissão ainda",
+      "description": "Crie sua primeira transmissão para alcançar seus contatos.",
+      "filteredTitle": "Nenhuma transmissão encontrada",
+      "filteredDescription": "Tente outro status ou limpe a busca."
     },
     "scheduleDialog": {
-      "title": "Schedule broadcast",
-      "description": "Choose when \"{name}\" should be sent."
+      "title": "Agendar transmissão",
+      "description": "Escolha quando \"{name}\" deve ser enviada."
     },
     "deleteDialog": {
-      "title": "{count, plural, one {Delete broadcast} other {Delete broadcasts}}",
-      "description": "{count, plural, one {\"{name}\" will be removed. Its data is deleted in the background.} other {# broadcasts will be removed. Their data is deleted in the background.}}",
-      "partial": "{deleted} of {requested} deleted — the rest changed status"
+      "title": "{count, plural, one {Excluir transmissão} other {Excluir transmissões}}",
+      "description": "{count, plural, one {\"{name}\" será removida. Os dados dela são excluídos em segundo plano.} other {# transmissões serão removidas. Os dados delas são excluídos em segundo plano.}}",
+      "partial": "{deleted} de {requested} excluídas — as demais mudaram de status"
     },
     "calendar": {
-      "today": "Today",
-      "apply": "Apply",
-      "more": "+{count} more",
+      "today": "Hoje",
+      "apply": "Aplicar",
+      "more": "+{count} mais",
       "ranges": {
-        "month": "Month",
-        "week": "Week",
-        "day": "Day",
-        "custom": "Custom"
+        "month": "Mês",
+        "week": "Semana",
+        "day": "Dia",
+        "custom": "Personalizado"
       },
-      "previous": "Previous",
-      "next": "Next",
-      "emptyDay": "No broadcasts on this day",
-      "emptyRange": "No broadcasts in this range",
-      "jumpToDate": "Jump to date"
+      "previous": "Anterior",
+      "next": "Próximo",
+      "emptyDay": "Nenhuma transmissão neste dia",
+      "emptyRange": "Nenhuma transmissão neste período",
+      "jumpToDate": "Ir para a data"
     },
     "fields": {
       "id": "ID"
     },
     "moveToDraftDialog": {
-      "title": "Move to draft",
-      "description": "\"{name}\" will be unscheduled and moved back to drafts.",
+      "title": "Mover para rascunhos",
+      "description": "\"{name}\" terá o agendamento cancelado e voltará para os rascunhos.",
       "templateTitle": "Editar agendamento",
       "templateDescription": "\"{name}\" é pausada e volta para rascunhos para você alterar o agendamento."
     },
     "stopDialog": {
-      "title": "Stop broadcast",
-      "description": "Remaining messages for \"{name}\" stop within about a minute. A few already handed to the channel may still deliver. You can resume later — only unsent recipients will receive.",
+      "title": "Parar transmissão",
+      "description": "As mensagens restantes de \"{name}\" param em cerca de um minuto. Algumas já entregues ao canal ainda podem chegar. Você pode retomar depois — só quem ainda não recebeu vai receber.",
       "templateTitle": "Pausar transmissão recorrente",
       "templateDescription": "\"{name}\" para de criar novas execuções. Uma execução que já está enviando continua. Você pode retomar depois; as execuções durante a pausa são ignoradas."
     },
     "resumeDialog": {
-      "title": "Resume broadcast",
-      "description": "\"{name}\" will continue sending to recipients who have not received it yet.",
+      "title": "Retomar transmissão",
+      "description": "\"{name}\" voltará a ser enviada para quem ainda não recebeu.",
       "templateDescription": "\"{name}\" volta a se repetir a partir do próximo horário agendado. As execuções durante a pausa foram ignoradas."
     },
     "planLimitDialog": {
@@ -1067,7 +1067,7 @@
       "es": "Espanhol",
       "fil": "Filipino",
       "fr": "Francês",
-      "hi": "Hindi",
+      "hi": "Híndi",
       "id": "Indonésio",
       "it": "Italiano",
       "ja": "Japonês",
@@ -1186,7 +1186,7 @@
       "label": "Campos personalizados"
     },
     "pipelines": {
-      "label": "Pipelines"
+      "label": "Funis"
     },
     "sequences": {
       "label": "Sequências"
@@ -1413,15 +1413,15 @@
       "label": "Campo personalizado",
       "savePayloadTo": "Salvar resposta no campo personalizado",
       "set_value": "Definir valor",
-      "clear": "Clear value",
-      "formula": "Use custom formula",
-      "set_now": "Set to now",
-      "date_expression": "Free-form date (with math)",
-      "add_minutes": "Add minutes",
-      "add_hours": "Add hours",
-      "add_days": "Add days",
-      "formulaHint": "Math where value is the current number, e.g. round(value * 1.1). Functions: abs, ceil, floor, round, min, max, pow, sqrt, log, sin, cos.",
-      "dateExpressionHint": "e.g. now + 2 days - 3 hours. Units: min, h, d, w, mo, y.",
+      "clear": "Limpar valor",
+      "formula": "Usar fórmula personalizada",
+      "set_now": "Definir como agora",
+      "date_expression": "Data livre (com cálculo)",
+      "add_minutes": "Somar minutos",
+      "add_hours": "Somar horas",
+      "add_days": "Somar dias",
+      "formulaHint": "Cálculo em que value é o número atual, ex.: round(value * 1.1). Funções: abs, ceil, floor, round, min, max, pow, sqrt, log, sin, cos.",
+      "dateExpressionHint": "ex.: now + 2 days - 3 hours. Unidades: min, h, d, w, mo, y.",
       "append": "Adicionar ao final",
       "prepend": "Adicionar ao início",
       "increase": "Aumentar em",
@@ -1438,12 +1438,12 @@
       "label": "Resposta padrão"
     },
     "defaultReplyFrequency": {
-      "description": "Controls how often the Default Reply flow may fire for the same contact on a channel.",
-      "label": "Default Reply activation frequency",
+      "description": "Controla com que frequência o fluxo de Resposta padrão pode disparar para o mesmo contato em um canal.",
+      "label": "Frequência de ativação da Resposta padrão",
       "options": {
-        "allTime": "All time",
-        "oncePerHour": "Once per 1h",
-        "oncePerDay": "Once per 24h"
+        "allTime": "Sempre",
+        "oncePerHour": "Uma vez a cada 1h",
+        "oncePerDay": "Uma vez a cada 24h"
       }
     },
     "smartResponseDelaySeconds": {
@@ -1920,13 +1920,13 @@
       "label": "Status",
       "pending": "Pendente",
       "processing": "Processando",
-      "installing": "Installing",
+      "installing": "Instalando",
       "completed": "Concluído",
       "partial": "Parcial",
       "failed": "Falhou",
       "success": "Sucesso",
       "error": "Erro",
-      "uninstalled": "Uninstalled"
+      "uninstalled": "Desinstalado"
     },
     "subtitle": {
       "placeholder": "Digite o subtítulo"
@@ -2358,7 +2358,7 @@
     },
     "fromName": {
       "label": "Nome do remetente",
-      "placeholder": "ChatbotX"
+      "placeholder": "DarkChat"
     },
     "messageTemplate": {
       "label": "Modelo de mensagem"
@@ -2463,10 +2463,10 @@
         "step2": "Autorize sua conta e copie o <strong>token de acesso</strong>, o <strong>Open ID</strong> e o <strong>segredo do cliente</strong>.",
         "step3": "Cole as credenciais abaixo para conectar."
       },
-      "commentToMessage": "Comment-to-Message",
-      "commentToMessageDescription": "Lets this account answer high-intent comments with a direct message. Required for TikTok comment automations that use a private reply.",
-      "commentToMessageEligibility": "Only available to Business Accounts registered in Vietnam, Indonesia or Thailand, owned by someone over 18, that are registered businesses or have run Messaging Ads, with messaging permissions set to \"Requests\".",
-      "commentToMessageUnknown": "Not checked with TikTok yet — refresh to read the current setting.",
+      "commentToMessage": "Comentário para Mensagem",
+      "commentToMessageDescription": "Permite que esta conta responda comentários de alta intenção com uma mensagem direta. Obrigatório para automações de comentários do TikTok que usam resposta privada.",
+      "commentToMessageEligibility": "Disponível só para Contas Comerciais registradas no Vietnã, na Indonésia ou na Tailândia, de titulares maiores de 18 anos, que sejam empresas registradas ou já tenham rodado anúncios de mensagens, com as permissões de mensagem definidas como \"Solicitações\".",
+      "commentToMessageUnknown": "Ainda não verificado com o TikTok — atualize para ler a configuração atual.",
       "features": "Recursos",
       "featureMessaging": "Mensagens",
       "featureMessagingDescription": "Receba e envie mensagens diretas. O TikTok não oferece mensagens para contas registradas no EEE, na Suíça ou no Reino Unido — desative para essas contas.",
@@ -2666,10 +2666,10 @@
       "pipelines": "Funis",
       "places": "Locais",
       "templates": "Modelos",
-      "polls": "Polls"
+      "polls": "Enquetes"
     },
     "adReferral": {
-      "label": "Ads",
+      "label": "Anúncios",
       "ctwa": "CTWA",
       "ctm": "CTM",
       "ctid": "CTID",
@@ -2679,7 +2679,7 @@
       "googleAdsZalo": "GA Zalo"
     },
     "adSource": {
-      "label": "Ad source"
+      "label": "Origem do anúncio"
     },
     "manualAppSecret": {
       "label": "Segredo do aplicativo Meta (opcional)",
@@ -2969,7 +2969,7 @@
       "importJsonOnly": "Somente arquivos JSON",
       "whatsappCallButton": "Ligar no WhatsApp",
       "whatsappLocation": "Localização",
-      "metaConversions": "Meta Conversions API",
+      "metaConversions": "API de Conversões da Meta",
       "threadControl": "Controle da conversa",
       "sendGoogleAdsConversion": "Enviar conversão do Google Ads",
       "changeGamificationScore": "Alterar pontos de gamificação",
@@ -3282,7 +3282,7 @@
         "French": "Francês",
         "German": "Alemão",
         "Hebrew": "Hebraico",
-        "Hindi": "Hindi",
+        "Hindi": "Híndi",
         "Indonesian": "Indonésio",
         "Italian": "Italiano",
         "Japanese": "Japonês",
@@ -3345,8 +3345,8 @@
     "title": "Geral"
   },
   "facebookMarketingMessages": {
-    "deleteWarning": "Isso exclui a campanha de mensagens da Meta e remove a campanha do ChatbotX. Se a Meta recusar a exclusão, a campanha é mantida.",
-    "title": "Facebook Marketing Messages",
+    "deleteWarning": "Isso exclui a campanha de mensagens da Meta e remove a campanha do DarkChat. Se a Meta recusar a exclusão, a campanha é mantida.",
+    "title": "Mensagens de marketing do Facebook",
     "description": "Aumente o engajamento e as vendas com mensagens promocionais personalizadas no Messenger.",
     "create": "Criar novo",
     "grantTitle": "Conceder acesso ao Facebook",
@@ -3386,7 +3386,7 @@
       "tosNotAccepted": "Para usar este recurso, aceite os termos de objeto personalizado em {url}",
       "notFound": "Mensagem de marketing não encontrada.",
       "audienceNotTargetable": "O público personalizado selecionado não está pronto ou não pertence a esta Página e conta de anúncios.",
-      "connectFirst": "Conecte primeiro o Marketing Messages no app do ChatbotX.",
+      "connectFirst": "Conecte primeiro o Marketing Messages no app do DarkChat.",
       "mmInvalidState": "Esta ação não está disponível no estado atual da campanha.",
       "mmCampaignEnded": "A campanha de mensagens da Meta foi encerrada, então não pode ser enviada nem retomada.",
       "mmPageNotConnected": "A Página desta campanha não está conectada a este workspace.",
@@ -3406,7 +3406,7 @@
       "uploadMore": "Enviar mais linhas",
       "empty": "Nenhum público personalizado ainda.",
       "deleteTitle": "Excluir público personalizado",
-      "deleteWarning": "Isso exclui o público personalizado \"{name}\" na Meta e no ChatbotX. Não é possível desfazer.",
+      "deleteWarning": "Isso exclui o público personalizado \"{name}\" na Meta e no DarkChat. Não é possível desfazer.",
       "deleted": "Público personalizado excluído.",
       "pageDisconnected": "Página desconectada",
       "status": {
@@ -4315,7 +4315,7 @@
       "permissionRequired": "Você precisa ser superadministrador para alterar o acesso de suporte da plataforma.",
       "enabledToast": "Acesso de suporte da plataforma ativado.",
       "disabledToast": "Acesso de suporte da plataforma desativado.",
-      "consentDisabled": "Platform support access is available to platform administrators without this setting.",
+      "consentDisabled": "O acesso de suporte da plataforma está disponível para os administradores da plataforma sem esta configuração.",
       "toggleError": "Algo deu errado. Por favor, tente novamente."
     }
   },
@@ -4583,7 +4583,7 @@
     "title": "Sincronizar contatos existentes e histórico de conversas?",
     "descriptionWhatsapp": "Quando ativado, os contatos e até 6 meses de histórico de conversas serão importados deste número do WhatsApp.",
     "descriptionMessenger": "Quando ativado, os contatos existentes do Messenger e até 3 meses de histórico de conversas serão importados desta Página.",
-    "descriptionInstagram": "When enabled, existing Instagram contacts and up to 3 months of conversation history will be imported from this Instagram account.",
+    "descriptionInstagram": "Quando ativado, os contatos existentes do Instagram e até 3 meses de histórico de conversas serão importados desta conta do Instagram.",
     "enable": "Ativar sincronização",
     "decline": "Não sincronizar",
     "billingNote": "Páginas grandes podem levar várias horas para serem concluídas.",
@@ -4732,81 +4732,81 @@
     "title": "Muse"
   },
   "decision": {
-    "addConnection": "Add AI Router connection",
-    "advanced": "Advanced",
-    "context": "Context",
-    "discardTypeChangeDescription": "Changing the AI Router type will discard its criteria and threshold.",
-    "discardTypeChangeTitle": "Change AI Router type?",
-    "output": "Output",
+    "addConnection": "Adicionar conexão do Roteador de IA",
+    "advanced": "Avançado",
+    "context": "Contexto",
+    "discardTypeChangeDescription": "Mudar o tipo do Roteador de IA vai descartar os critérios e o limite dele.",
+    "discardTypeChangeTitle": "Mudar o tipo do Roteador de IA?",
+    "output": "Saída",
     "outputNoul": "probabilityTrue (0–1)",
-    "statement": "Statement",
-    "thresholdChoice": "Require minimum confidence",
-    "thresholdNoul": "Require minimum TRUE probability",
-    "thresholdScore": "Require score threshold",
-    "thresholds": "Confidence & thresholds",
-    "addProfile": "Add AI Router profile",
-    "globalRouter": "Global Router",
+    "statement": "Afirmação",
+    "thresholdChoice": "Exigir confiança mínima",
+    "thresholdNoul": "Exigir probabilidade mínima de VERDADEIRO",
+    "thresholdScore": "Exigir pontuação mínima",
+    "thresholds": "Confiança e limites",
+    "addProfile": "Adicionar perfil do Roteador de IA",
+    "globalRouter": "Roteador global",
     "globalRouterRoutesDiscarded": "As rotas e os mapeamentos de metadados do Global Router também serão removidos.",
-    "globalRouterDescription": "This profile becomes the workspace Global Router and replaces any previously selected Global Router.",
-    "globalRouterChooseDestination": "Choose destination",
-    "globalRouterDefaultDestination": "Default destination",
-    "globalRouterDestinationRequired": "Choose where unmatched messages should go.",
-    "globalRouterRouteDestinationRequired": "Choose a destination for this result.",
-    "globalRouterRoutes": "Route recognized results",
-    "globalRouterUsesFallback": "Uses default destination",
+    "globalRouterDescription": "Este perfil vira o Roteador global do espaço de trabalho e substitui qualquer Roteador global escolhido antes.",
+    "globalRouterChooseDestination": "Escolher destino",
+    "globalRouterDefaultDestination": "Destino padrão",
+    "globalRouterDestinationRequired": "Escolha para onde vão as mensagens sem correspondência.",
+    "globalRouterRouteDestinationRequired": "Escolha um destino para este resultado.",
+    "globalRouterRoutes": "Encaminhar resultados reconhecidos",
+    "globalRouterUsesFallback": "Usa o destino padrão",
     "globalRouterDestinationTypes": {
-      "flow": "Flow",
-      "aiAgent": "AI Agent",
-      "assignConversation": "Assign Conversation to an Admin"
+      "flow": "Fluxo",
+      "aiAgent": "Agente de IA",
+      "assignConversation": "Atribuir conversa a um administrador"
     },
-    "globalRouterFallbackDescription": "A default destination is required. It applies only when the Global Router is usable but evaluation has no valid result or route; unavailable connections or models use the workspace Default AI/Flow.",
-    "globalRouterFalseMaximum": "FALSE maximum probability",
-    "globalRouterMetadataMappings": "Optional result metadata mappings",
-    "globalRouterNoulDescription": "Values between the FALSE maximum and TRUE minimum use the fallback. The profile threshold does not affect Global Router Noul routing.",
-    "globalRouterRuntimeUnsupported": "This model has not been certified for AI Router runtime. You can save the configuration, but the Global Router remains inactive until certification.",
-    "globalRouterTrueMinimum": "TRUE minimum probability",
-    "flowStepDescription": "Select an active profile and map its typed results to contact custom fields.",
-    "profile": "AI Router profile",
-    "question": "Question",
-    "result": "Result",
+    "globalRouterFallbackDescription": "Um destino padrão é obrigatório. Ele só vale quando o Roteador global está utilizável, mas a avaliação não traz resultado ou rota válidos; conexões ou modelos indisponíveis usam a IA/Fluxo padrão do espaço de trabalho.",
+    "globalRouterFalseMaximum": "Probabilidade máxima de FALSO",
+    "globalRouterMetadataMappings": "Mapeamentos opcionais dos metadados do resultado",
+    "globalRouterNoulDescription": "Valores entre o máximo de FALSO e o mínimo de VERDADEIRO usam o destino padrão. O limite do perfil não afeta o roteamento Noul do Roteador global.",
+    "globalRouterRuntimeUnsupported": "Este modelo ainda não foi certificado para rodar no Roteador de IA. Você pode salvar a configuração, mas o Roteador global fica inativo até a certificação.",
+    "globalRouterTrueMinimum": "Probabilidade mínima de VERDADEIRO",
+    "flowStepDescription": "Selecione um perfil ativo e mapeie os resultados tipados para campos personalizados do contato.",
+    "profile": "Perfil do Roteador de IA",
+    "question": "Pergunta",
+    "result": "Resultado",
     "resultValues": {
-      "choice": "Choice",
-      "confidence": "Confidence",
+      "choice": "Escolha",
+      "confidence": "Confiança",
       "noul": "Noul",
-      "probability": "Probability",
-      "score": "Score"
+      "probability": "Probabilidade",
+      "score": "Pontuação"
     },
-    "connection": "AI Router connection",
-    "connectionUnavailable": "AI Router connection unavailable",
-    "charactersRemaining": "{count} characters remaining",
-    "modelUnavailable": "Selected model is no longer available. Choose another model.",
+    "connection": "Conexão do Roteador de IA",
+    "connectionUnavailable": "Conexão do Roteador de IA indisponível",
+    "charactersRemaining": "{count} caracteres restantes",
+    "modelUnavailable": "O modelo selecionado não está mais disponível. Escolha outro modelo.",
     "editProfile": "Editar perfil do AI Router",
-    "evaluateDecision": "AI Router",
-    "model": "Model",
-    "profileDescription": "A profile combines an AI Router connection, model and typed question contract.",
-    "profiles": "AI Router profiles",
+    "evaluateDecision": "Roteador de IA",
+    "model": "Modelo",
+    "profileDescription": "Um perfil combina uma conexão do Roteador de IA, um modelo e um contrato de pergunta tipado.",
+    "profiles": "Perfis do Roteador de IA",
     "status": {
-      "active": "Active",
-      "inactive": "Inactive",
+      "active": "Ativo",
+      "inactive": "Inativo",
       "label": "Status"
     },
-    "connectionDescription": "Configure a provider credential and the AI Router models it may use.",
-    "connections": "AI Router connections",
-    "connectionsDescription": "Connections are available to AI Router profiles in this workspace.",
-    "credentialKeepExisting": "Leave blank to keep the existing credential.",
-    "credentialRequired": "A provider credential is required.",
-    "defaultModel": "Default model",
-    "editConnection": "Edit AI Router connection",
-    "empty": "No AI Router connections yet.",
-    "endpoint": "Compatible endpoint",
-    "endpointDescription": "Use the provider's System One-compatible API endpoint.",
-    "modelCatalog": "Available models",
-    "modelCatalogDescription": "Enter one model ID per line, or separate model IDs with commas.",
-    "provider": "Provider",
-    "testFailed": "AI Router connection test failed.",
-    "testPassed": "AI Router connection test passed.",
-    "toolDescription": "Create reusable profiles for the AI Router flow step.",
-    "title": "AI Router",
+    "connectionDescription": "Configure a credencial de um provedor e os modelos do Roteador de IA que ele pode usar.",
+    "connections": "Conexões do Roteador de IA",
+    "connectionsDescription": "As conexões ficam disponíveis para os perfis do Roteador de IA neste espaço de trabalho.",
+    "credentialKeepExisting": "Deixe em branco para manter a credencial atual.",
+    "credentialRequired": "A credencial do provedor é obrigatória.",
+    "defaultModel": "Modelo padrão",
+    "editConnection": "Editar conexão do Roteador de IA",
+    "empty": "Nenhuma conexão do Roteador de IA ainda.",
+    "endpoint": "Endpoint compatível",
+    "endpointDescription": "Use o endpoint da API do provedor compatível com o System One.",
+    "modelCatalog": "Modelos disponíveis",
+    "modelCatalogDescription": "Digite um ID de modelo por linha ou separe os IDs com vírgulas.",
+    "provider": "Provedor",
+    "testFailed": "O teste da conexão do Roteador de IA falhou.",
+    "testPassed": "O teste da conexão do Roteador de IA passou.",
+    "toolDescription": "Crie perfis reutilizáveis para a etapa de Roteador de IA no fluxo.",
+    "title": "Roteador de IA",
     "contactContext": "Contexto do contato",
     "contextProviderWarning": "Os valores de campos de contato selecionados são enviados ao provedor de AI Router."
   },
@@ -4940,7 +4940,7 @@
     "invalidApiKey": "Chave de API inválida",
     "maxMustBeGreaterThanMin": "{maxField} deve ser maior ou igual a {minField}",
     "trigger": {
-      "actionReferenceNotFound": "An action refers to a record that no longer exists. Re-select it in the action and save again."
+      "actionReferenceNotFound": "Uma ação se refere a um registro que não existe mais. Selecione-o de novo na ação e salve outra vez."
     },
     "inboundWebhook": {
       "inboxRequired": "Escolha uma caixa de entrada.",
@@ -5180,7 +5180,7 @@
       "usefulLinks": "Links úteis",
       "conversionsApi": "Otimização de anúncios",
       "settings": "Configurações",
-      "calls": "Calls"
+      "calls": "Chamadas"
     },
     "accountHealths": {
       "title": "Gerencie sua conta do WhatsApp",
@@ -5314,38 +5314,38 @@
     },
     "manualAppSecretMissingNotice": "As assinaturas de webhook não são verificadas até que você adicione seu Segredo do Aplicativo Meta.",
     "calls": {
-      "title": "WhatsApp Calls",
-      "description": "Let customers call your business on WhatsApp and control how calling works for this number.",
-      "enableLabel": "Enable calling",
+      "title": "Chamadas do WhatsApp",
+      "description": "Deixe os clientes ligarem para sua empresa pelo WhatsApp e controle como as chamadas funcionam neste número.",
+      "enableLabel": "Ativar chamadas",
       "enableHelper": "Allow WhatsApp calls to and from this business number.",
       "iconVisibilityLabel": "Show call icon",
       "iconVisibilityHelper": "Show the call button in the chat and on your business profile.",
       "callbackPermissionLabel": "Callback permission requests",
       "callbackPermissionHelper": "Automatically ask customers for permission to call them back after a missed or completed call.",
       "propagationNote": "Changes are applied by Meta immediately, but the WhatsApp app of your customers can take up to 7 days to reflect them.",
-      "loadFailed": "Failed to load calling settings from Meta. Check the connection of this number and try again.",
+      "loadFailed": "Não foi possível carregar as configurações de chamada da Meta. Confira a conexão deste número e tente de novo.",
       "errors": {
-        "notFound": "WhatsApp integration not found",
-        "notWhatsappConversation": "This conversation is not on WhatsApp",
-        "callNotFound": "Call not found",
-        "callNotReady": "The call is not ready to answer yet — try again",
-        "inAppCallingUnavailable": "In-app calling is not configured on this server",
-        "noCallPermission": "The contact has not granted call permission",
+        "notFound": "Integração do WhatsApp não encontrada",
+        "notWhatsappConversation": "Esta conversa não é do WhatsApp",
+        "callNotFound": "Chamada não encontrada",
+        "callNotReady": "A chamada ainda não está pronta para ser atendida — tente de novo",
+        "inAppCallingUnavailable": "As chamadas no app não estão configuradas neste servidor",
+        "noCallPermission": "O contato não deu permissão para chamadas",
         "permissionRequestLimitReached": "O WhatsApp permite apenas 2 solicitações de permissão de chamada por contato a cada 7 dias. Este contato atingiu o limite — tente novamente mais tarde.",
-        "audioConnectFailed": "Could not connect call audio",
+        "audioConnectFailed": "Não foi possível conectar o áudio da chamada",
         "updateFailed": "A Meta rejeitou a alteração das configurações de chamada",
-        "savedOnMetaOnly": "Meta saved the change but this workspace did not. Save again to finish.",
+        "savedOnMetaOnly": "A Meta salvou a alteração, mas este espaço de trabalho não. Salve de novo para concluir.",
         "bicUnavailable": "Chamadas iniciadas pela empresa não estão disponíveis para este país",
         "callAlreadyInProgress": "Já há uma chamada em andamento com este contato",
         "hangupFailed": "Não foi possível encerrar a chamada",
-        "voipCannotAnswer": "This call is no longer available to answer",
-        "voipCallEnded": "The call ended before it could be answered",
-        "voipAnswerFailed": "Could not answer the WhatsApp call",
+        "voipCannotAnswer": "Esta chamada não está mais disponível para atender",
+        "voipCallEnded": "A chamada terminou antes de ser atendida",
+        "voipAnswerFailed": "Não foi possível atender a chamada do WhatsApp",
         "voipRejectFailed": "Não foi possível recusar a chamada do WhatsApp",
         "voipHangupFailed": "Não foi possível encerrar a chamada do WhatsApp",
         "voipNotReservedAgent": "Você não é o agente designado para esta chamada",
         "voipCallAccessDenied": "Você não tem permissão para lidar com esta chamada",
-        "voipTurnCredentialsRateLimited": "Too many call setup requests. Please wait a moment and try again.",
+        "voipTurnCredentialsRateLimited": "Muitas solicitações de configuração de chamada. Aguarde um momento e tente de novo.",
         "callNoLongerRinging": "Essa chamada não está mais tocando",
         "transcriptionRequiresRecording": "Ative a gravação de chamadas antes de ativar a transcrição.",
         "supportSessionCallingBlocked": "As chamadas não estão disponíveis durante uma sessão de suporte da plataforma.",
@@ -5353,22 +5353,22 @@
         "callArtifactAccessDenied": "Você não tem permissão para ver esta chamada.",
         "callHistoryAccessDenied": "Você não tem acesso ao histórico de chamadas neste espaço de trabalho."
       },
-      "permissionRequestTitle": "Request call permission",
-      "permissionRequestDescription": "Ask this customer to allow calls from your business on WhatsApp. Meta limits requests to 1 per 24 hours and 2 per 7 days per customer.",
-      "permissionRequestBodyLabel": "Message",
-      "permissionRequestDefaultBody": "We would like to call you on WhatsApp to help you faster. Do you allow us to call you?",
-      "permissionRequestSent": "Call permission request sent",
-      "inAppCallingLabel": "In-app calling (beta)",
-      "inAppCallingHelper": "Route this number's WhatsApp calls to the inbox so agents can answer them in the browser.",
-      "recordingLabel": "Record calls",
+      "permissionRequestTitle": "Pedir permissão para ligar",
+      "permissionRequestDescription": "Peça para este cliente permitir ligações da sua empresa pelo WhatsApp. A Meta limita os pedidos a 1 a cada 24 horas e 2 a cada 7 dias por cliente.",
+      "permissionRequestBodyLabel": "Mensagem",
+      "permissionRequestDefaultBody": "Queremos te ligar pelo WhatsApp para te ajudar mais rápido. Você permite que a gente ligue?",
+      "permissionRequestSent": "Pedido de permissão para ligar enviado",
+      "inAppCallingLabel": "Chamadas no app (beta)",
+      "inAppCallingHelper": "Encaminhe as chamadas do WhatsApp deste número para a caixa de entrada, para os atendentes atenderem pelo navegador.",
+      "recordingLabel": "Gravar chamadas",
       "recordingHelper": "Grave as chamadas atendidas ou feitas pela caixa de entrada e adicione a gravação à conversa.",
       "recordingInProgress": "Gravação solicitada",
-      "incomingCall": "Incoming WhatsApp call…",
-      "unknownCaller": "Unknown caller",
-      "incomingCallBanner": "Incoming WhatsApp call",
-      "answer": "Answer",
-      "reject": "Reject",
-      "ringingBadge": "Ringing",
+      "incomingCall": "Chamada do WhatsApp recebida…",
+      "unknownCaller": "Número desconhecido",
+      "incomingCallBanner": "Chamada do WhatsApp recebida",
+      "answer": "Atender",
+      "reject": "Recusar",
+      "ringingBadge": "Chamando",
       "ringingCountdown": "{seconds}s",
       "updateFailedTitle": "A Meta rejeitou a alteração",
       "callContact": "Ligar pelo WhatsApp",
@@ -5382,32 +5382,32 @@
         "title": "Elegibilidade para chamadas",
         "appSubscriptionMissing": "Configure primeiro o webhook do WhatsApp para este aplicativo no Meta App Dashboard e depois tente novamente.",
         "appSubscriptionFailed": "Não foi possível verificar a assinatura do webhook 'calls' do aplicativo. Tente novamente em breve.",
-        "callsNotSubscribed": "Este aplicativo não está inscrito no campo de webhook 'calls', portanto os eventos de chamada não conseguem chegar ao ChatbotX (erro da Meta 138018: os pré-requisitos técnicos não foram atendidos — verifique se pelo menos um aplicativo inscrito na WABA também tem o campo de webhook de chamadas).",
+        "callsNotSubscribed": "Este aplicativo não está inscrito no campo de webhook 'calls', portanto os eventos de chamada não conseguem chegar ao DarkChat (erro da Meta 138018: os pré-requisitos técnicos não foram atendidos — verifique se pelo menos um aplicativo inscrito na WABA também tem o campo de webhook de chamadas).",
         "fixButton": "Corrigir",
         "fixSuccess": "O aplicativo agora está inscrito nos webhooks de chamadas do WhatsApp.",
         "manualIntegrationNotice": "Este número foi conectado manualmente e não tem credenciais de aplicativo aqui. Inscreva o campo de webhook 'calls' do seu aplicativo no Meta App Dashboard.",
         "coexistenceWarning": "Este número usa a coexistência com o aplicativo WhatsApp Business, que a Meta não suporta para chamadas. Mova-o para usar apenas a Cloud API."
       },
-      "voipConnecting": "Connecting…",
+      "voipConnecting": "Conectando…",
       "recordingActivity": {
         "showTranscript": "Mostrar transcrição",
         "hideTranscript": "Ocultar transcrição"
       },
       "outbound": {
-        "needsPermission": "You need permission to call this contact. Request permission first.",
-        "permissionCheckFailed": "We could not check your call permission for this contact right now. Please try again in a moment.",
+        "needsPermission": "Você precisa de permissão para ligar para este contato. Peça a permissão primeiro.",
+        "permissionCheckFailed": "Não conseguimos verificar sua permissão de chamada para este contato agora. Tente de novo daqui a pouco.",
         "businessCallingUnavailable": "O WhatsApp não habilitou chamadas iniciadas pela empresa para este número. Isso depende da disponibilidade no seu país e da elegibilidade da conta na Meta, portanto não pode ser ativado aqui.",
-        "callAlreadyInProgress": "A call to this contact is already in progress.",
-        "dailyLimitReached": "You have reached the connected-call limit with this contact for now.",
-        "ineligibleNumber": "This number is not eligible for business-initiated calling.",
-        "recipientUncallable": "This contact cannot be called on WhatsApp right now.",
-        "temporarilyDisabled": "Calling is temporarily disabled for this number due to call quality.",
-        "rateLimited": "Too many call attempts. Please wait a moment and try again.",
-        "paymentIssue": "There is a billing issue with your WhatsApp Business account.",
-        "callingNotEnabled": "Calling is not enabled for this WhatsApp number.",
-        "callFailed": "The call could not be placed. Please try again.",
-        "calling": "Calling…",
-        "ringback": "Ringing…",
+        "callAlreadyInProgress": "Já existe uma chamada em andamento com este contato.",
+        "dailyLimitReached": "Você atingiu o limite de chamadas conectadas com este contato por enquanto.",
+        "ineligibleNumber": "Este número não pode fazer chamadas iniciadas pela empresa.",
+        "recipientUncallable": "Não é possível ligar para este contato no WhatsApp agora.",
+        "temporarilyDisabled": "As chamadas estão temporariamente desativadas para este número por causa da qualidade das chamadas.",
+        "rateLimited": "Muitas tentativas de chamada. Aguarde um momento e tente de novo.",
+        "paymentIssue": "Há um problema de cobrança na sua conta do WhatsApp Business.",
+        "callingNotEnabled": "As chamadas não estão ativadas para este número do WhatsApp.",
+        "callFailed": "Não foi possível fazer a chamada. Tente de novo.",
+        "calling": "Ligando…",
+        "ringback": "Chamando…",
         "micPermissionDenied": "O acesso ao microfone foi negado. Permita o acesso nas configurações do navegador e tente novamente.",
         "micNotFound": "Nenhum microfone encontrado. Conecte um microfone e tente novamente.",
         "callAccessDenied": "Você não tem permissão para ligar para este contato."
@@ -5533,8 +5533,8 @@
           "noOpenHours": "Adicione horários a pelo menos um dia."
         }
       },
-      "inboundLabel": "Accept incoming calls",
-      "inboundHelper": "Let customers call in. Turn off to keep dialling out without the inbox ringing.",
+      "inboundLabel": "Aceitar chamadas recebidas",
+      "inboundHelper": "Deixe os clientes ligarem. Desative para continuar fazendo ligações sem a caixa de entrada tocar.",
       "page": {
         "title": "Chamadas",
         "subtitle": "Histórico de chamadas deste espaço de trabalho",
@@ -5661,7 +5661,7 @@
       "setCustomField": "Definir campo personalizado",
       "clearCustomField": "Limpar campo personalizado",
       "startAnotherFlow": "Iniciar outro fluxo",
-      "startExternalStep": "Start External Step",
+      "startExternalStep": "Iniciar etapa externa",
       "notifyAdmins": "Notificar administradores",
       "transferConversationToHuman": "Transferir conversa para um atendente",
       "sendMetaCapiEvent": "Enviar evento Meta CAPI",
@@ -5726,56 +5726,56 @@
   },
   "contactScan": {
     "menu": {
-      "importFromFile": "Import from File",
-      "automaticScan": "Automatic Customer Scan"
+      "importFromFile": "Importar de arquivo",
+      "automaticScan": "Varredura automática de clientes"
     },
-    "title": "Automatic Customer Scan",
-    "submit": "Automatic Scan",
+    "title": "Varredura automática de clientes",
+    "submit": "Varredura automática",
     "fields": {
       "inbox": "Inbox",
-      "scanFrom": "Scan Inbox from Time"
+      "scanFrom": "Varrer a caixa de entrada a partir de"
     },
     "hint": {
-      "range": "The system will scan customers who have messaged the page from {from} until now.",
-      "beforeChoose": "After scanning, you must wait another 24 hours before you can use this feature again."
+      "range": "O sistema vai varrer os clientes que mandaram mensagem para a página de {from} até agora.",
+      "beforeChoose": "Depois da varredura, você precisa esperar mais 24 horas para usar este recurso de novo."
     },
     "status": {
-      "idle": "No scan has been run yet for this inbox. Choose a start date and run your first Automatic Customer Scan.",
-      "running": "The system is performing an automatic scan; estimated completion time is {eta}.",
-      "nextScan": "Next scan time: {at}",
-      "finished": "The system completed the last customer scan request at {at}.",
-      "total": "Total customers scanned: {count}",
-      "waitCooldown": "You must wait another 24 hours before you can use this feature again.",
-      "failed": "The last scan failed. You can try again once the cooldown ends.",
-      "partial": "The last scan finished partially — some conversations could not be imported."
+      "idle": "Nenhuma varredura foi feita nesta caixa de entrada ainda. Escolha uma data de início e rode sua primeira Varredura automática de clientes.",
+      "running": "O sistema está fazendo uma varredura automática; previsão de conclusão: {eta}.",
+      "nextScan": "Próxima varredura: {at}",
+      "finished": "O sistema concluiu a última varredura de clientes em {at}.",
+      "total": "Total de clientes varridos: {count}",
+      "waitCooldown": "Você precisa esperar mais 24 horas para usar este recurso de novo.",
+      "failed": "A última varredura falhou. Você pode tentar de novo quando o tempo de espera acabar.",
+      "partial": "A última varredura terminou parcialmente — algumas conversas não puderam ser importadas."
     },
     "errors": {
-      "contactScanFromTimeInvalid": "Scan-from time must be in the past.",
-      "contactScanInboxNotFound": "Inbox not found.",
-      "contactScanChannelUnsupported": "This channel does not support Automatic Customer Scan.",
-      "contactScanIntegrationDisconnected": "This inbox is not connected.",
-      "contactScanCooldown": "This inbox was scanned recently. Please wait before scanning again.",
-      "contactScanAlreadyRunning": "A scan is already running for this inbox.",
-      "contactScanForbidden": "You do not have permission to run an Automatic Customer Scan."
+      "contactScanFromTimeInvalid": "A data de início da varredura precisa estar no passado.",
+      "contactScanInboxNotFound": "Caixa de entrada não encontrada.",
+      "contactScanChannelUnsupported": "Este canal não suporta a Varredura automática de clientes.",
+      "contactScanIntegrationDisconnected": "Esta caixa de entrada não está conectada.",
+      "contactScanCooldown": "Esta caixa de entrada foi varrida há pouco tempo. Aguarde antes de varrer de novo.",
+      "contactScanAlreadyRunning": "Já tem uma varredura em andamento nesta caixa de entrada.",
+      "contactScanForbidden": "Você não tem permissão para rodar uma Varredura automática de clientes."
     },
     "histories": {
-      "title": "Scan History",
+      "title": "Histórico de varreduras",
       "columns": {
-        "channel": "Channel",
-        "scanFrom": "Scan from",
-        "importedContacts": "Imported contacts",
-        "scannedConversations": "Scanned conversations",
-        "finishedAt": "Finished at",
-        "error": "Error"
+        "channel": "Canal",
+        "scanFrom": "Varrer a partir de",
+        "importedContacts": "Contatos importados",
+        "scannedConversations": "Conversas varridas",
+        "finishedAt": "Concluída em",
+        "error": "Erro"
       },
       "status": {
-        "init": "Queued",
-        "running": "Running",
-        "succeeded": "Succeeded",
-        "partial": "Partial",
-        "failed": "Failed"
+        "init": "Na fila",
+        "running": "Em andamento",
+        "succeeded": "Concluída",
+        "partial": "Parcial",
+        "failed": "Falhou"
       },
-      "empty": "No scans have been run yet."
+      "empty": "Nenhuma varredura foi feita ainda."
     }
   },
   "auditLogs": {
@@ -5987,53 +5987,53 @@
   "pollManager": {
     "title": "Gerenciador de enquetes",
     "description": "Conduza sistemas de enquete ou votação. Você também pode usá-lo para coletar a opinião dos clientes.",
-    "feature": "Poll",
-    "deleteDescription": "Deleting a poll also deletes its candidates and votes. This cannot be undone.",
+    "feature": "Enquete",
+    "deleteDescription": "Excluir uma enquete também exclui os candidatos e os votos dela. Não dá para desfazer.",
     "list": {
-      "startDate": "Start Date",
-      "endDate": "End Date",
-      "votes": "Votes",
-      "getLink": "Get Link"
+      "startDate": "Data de início",
+      "endDate": "Data de término",
+      "votes": "Votos",
+      "getLink": "Pegar link"
     },
     "getLink": {
-      "title": "Get Link",
-      "description": "Share a link that opens a chat and starts the poll.",
+      "title": "Pegar link",
+      "description": "Compartilhe um link que abre um chat e inicia a enquete.",
       "omnichannel": "Omnichannel",
-      "noInboxes": "No connected channels can open this poll yet.",
-      "loadError": "Could not load the links."
+      "noInboxes": "Nenhum canal conectado consegue abrir esta enquete ainda.",
+      "loadError": "Não foi possível carregar os links."
     },
     "form": {
-      "createTitle": "Create poll",
-      "editTitle": "Edit poll",
-      "votingPeriod": "Voting period",
-      "imageRequired": "An image is required.",
+      "createTitle": "Criar enquete",
+      "editTitle": "Editar enquete",
+      "votingPeriod": "Período de votação",
+      "imageRequired": "A imagem é obrigatória.",
       "dateRangeInvalid": "A data de término deve ser posterior à data de início.",
-      "candidatesTitle": "Candidates or Options",
-      "candidateNumber": "Candidate {number}",
-      "moreOptions": "More Options",
-      "afterVoteFlow": "Flow to be sent after the user votes",
-      "afterVoteFlowNone": "None",
-      "removeVotesTitle": "Remove candidates?",
-      "removeVotesDescription": "Deleting candidates also deletes their votes."
+      "candidatesTitle": "Candidatos ou opções",
+      "candidateNumber": "Candidato {number}",
+      "moreOptions": "Mais opções",
+      "afterVoteFlow": "Fluxo enviado depois que o usuário vota",
+      "afterVoteFlowNone": "Nenhum",
+      "removeVotesTitle": "Remover candidatos?",
+      "removeVotesDescription": "Excluir candidatos também exclui os votos deles."
     },
     "analytics": {
-      "title": "Analytics",
-      "results": "Results",
-      "votesPerGender": "Votes per gender",
-      "totalVotes": "Total votes",
-      "noVotes": "No votes yet",
-      "other": "Other",
-      "male": "Male",
-      "female": "Female",
-      "unknown": "Unknown",
-      "loadError": "Could not load the analytics.",
+      "title": "Análises",
+      "results": "Resultados",
+      "votesPerGender": "Votos por gênero",
+      "totalVotes": "Total de votos",
+      "noVotes": "Nenhum voto ainda",
+      "other": "Outro",
+      "male": "Masculino",
+      "female": "Feminino",
+      "unknown": "Desconhecido",
+      "loadError": "Não foi possível carregar as análises.",
       "columns": {
-        "name": "Name",
-        "totalVotes": "Total votes",
+        "name": "Nome",
+        "totalVotes": "Total de votos",
         "totalPercent": "T%",
-        "maleVotes": "Male votes",
+        "maleVotes": "Votos masculinos",
         "malePercent": "M%",
-        "femaleVotes": "Female votes",
+        "femaleVotes": "Votos femininos",
         "femalePercent": "F%"
       }
     }
@@ -6367,75 +6367,75 @@
     "liveReplyNote": "O Instagram só permite uma resposta privada a um comentário ao vivo, e apenas enquanto você está ao vivo. Respostas públicas, ocultar e curtir não estão disponíveis."
   },
   "threadsCommentAutomation": {
-    "title": "Threads Comment Automation",
-    "description": "Automate public Threads comment replies for your contacts.",
-    "create": "Create Automation",
-    "replies": "Replies",
-    "empty": "No Threads comment automations yet.",
-    "publicOnlyNote": "Threads currently supports public replies only.",
-    "trackCommentsOn": "Track comments on",
-    "publicReply": "Public reply to comment",
+    "title": "Automação de comentários do Threads",
+    "description": "Automatize respostas públicas aos comentários dos seus contatos no Threads.",
+    "create": "Criar automação",
+    "replies": "Respostas",
+    "empty": "Nenhuma automação de comentários do Threads ainda.",
+    "publicOnlyNote": "No momento, o Threads só aceita respostas públicas.",
+    "trackCommentsOn": "Monitorar comentários em",
+    "publicReply": "Resposta pública ao comentário",
     "publicReplyDescription": "Send a public reply to matching Threads comments. Até 10 mensagens de texto (suporta spintax), cada uma publicada como uma resposta separada.",
-    "replyMessage": "Reply message",
-    "replyFlow": "Reply flow",
-    "replyAIAgent": "Reply AI Agent",
-    "includeKeywordsType": "Reply to",
-    "includeKeywords": "Keywords to match",
+    "replyMessage": "Mensagem de resposta",
+    "replyFlow": "Fluxo de resposta",
+    "replyAIAgent": "Agente de IA de resposta",
+    "includeKeywordsType": "Responder a",
+    "includeKeywords": "Palavras-chave",
     "excludeKeywords": "Excluir comentários que contêm",
-    "keywordsPlaceholder": "Type and press Enter...",
-    "replyAfter": "Reply after",
-    "replyAfterValue": "Value",
-    "specificPostIds": "Specific post IDs",
+    "keywordsPlaceholder": "Digite e aperte Enter...",
+    "replyAfter": "Responder depois de",
+    "replyAfterValue": "Valor",
+    "specificPostIds": "IDs de posts específicos",
     "postIdPlaceholder": "Insira os IDs numéricos das publicações e pressione Enter (não o código do link)...",
     "card": {
-      "targeting": "Targeting & Reply",
-      "filters": "Filters & Options",
-      "replyTiming": "Reply Timing",
+      "targeting": "Alvo e resposta",
+      "filters": "Filtros e opções",
+      "replyTiming": "Tempo de resposta",
       "hideComments": "Ocultar comentários"
     },
     "postType": {
-      "all": "All posts",
-      "specificPosts": "Specific posts"
+      "all": "Todos os posts",
+      "specificPosts": "Posts específicos"
     },
     "replyType": {
-      "text": "Text message",
-      "flow": "Flow",
-      "AIAgent": "AI Agent",
-      "none": "No reply"
+      "text": "Mensagem de texto",
+      "flow": "Fluxo",
+      "AIAgent": "Agente de IA",
+      "none": "Sem resposta"
     },
     "keywordsType": {
-      "all": "All comments",
-      "equal": "Exact match",
-      "contain": "Contains"
+      "all": "Todos os comentários",
+      "equal": "Correspondência exata",
+      "contain": "Contém"
     },
     "replyAfterType": {
-      "immediately": "Immediately",
-      "seconds": "After X seconds",
-      "minutes": "After X minutes",
-      "hours": "After X hours",
-      "randomWithin3Minutes": "Random within 3 minutes",
-      "randomWithin5Minutes": "Random within 5 minutes",
-      "randomWithin10Minutes": "Random within 10 minutes",
-      "randomWithin20Minutes": "Random within 20 minutes",
-      "randomWithin30Minutes": "Random within 30 minutes",
-      "randomWithin60Minutes": "Random within 60 minutes"
+      "immediately": "Imediatamente",
+      "seconds": "Depois de X segundos",
+      "minutes": "Depois de X minutos",
+      "hours": "Depois de X horas",
+      "randomWithin3Minutes": "Aleatório em até 3 minutos",
+      "randomWithin5Minutes": "Aleatório em até 5 minutos",
+      "randomWithin10Minutes": "Aleatório em até 10 minutos",
+      "randomWithin20Minutes": "Aleatório em até 20 minutos",
+      "randomWithin30Minutes": "Aleatório em até 30 minutos",
+      "randomWithin60Minutes": "Aleatório em até 60 minutos"
     },
     "options": {
-      "replyToNewContactsOnly": "Only reply to new contacts",
-      "replyOncePerUserPerPost": "Reply only once to each user per post",
-      "replyToUsersWhoCommentedOnOtherPosts": "Reply to users who commented on other posts",
-      "ignoreCommentReplies": "Don't reply to replies to comments"
+      "replyToNewContactsOnly": "Responder só a contatos novos",
+      "replyOncePerUserPerPost": "Responder só uma vez a cada usuário por post",
+      "replyToUsersWhoCommentedOnOtherPosts": "Responder a usuários que comentaram em outros posts",
+      "ignoreCommentReplies": "Não responder a respostas de comentários"
     },
     "validation": {
-      "postIdsMustBeEmptyForAll": "Post IDs must be empty when targeting all posts.",
-      "postIdsRequired": "Select at least one post ID when targeting specific posts.",
-      "keywordsMustBeEmptyForAll": "Keywords must be empty when matching all comments.",
-      "keywordsRequired": "Enter at least one keyword for the selected match type.",
-      "delayMustBePositive": "Delay value must be greater than zero.",
-      "delayMustBeZero": "Delay value must be zero for the selected timing option.",
-      "atLeastOneFieldRequired": "At least one field is required.",
+      "postIdsMustBeEmptyForAll": "Os IDs de posts devem ficar vazios quando o alvo são todos os posts.",
+      "postIdsRequired": "Selecione pelo menos um ID de post quando o alvo são posts específicos.",
+      "keywordsMustBeEmptyForAll": "As palavras-chave devem ficar vazias quando a regra vale para todos os comentários.",
+      "keywordsRequired": "Digite pelo menos uma palavra-chave para o tipo de correspondência escolhido.",
+      "delayMustBePositive": "O tempo de espera precisa ser maior que zero.",
+      "delayMustBeZero": "O tempo de espera precisa ser zero para a opção de tempo escolhida.",
+      "atLeastOneFieldRequired": "Preencha pelo menos um campo.",
       "replyTextRequired": "Insira pelo menos uma mensagem de resposta.",
-      "hideKeywordsRequired": "Enter at least one keyword to hide comments by keyword."
+      "hideKeywordsRequired": "Digite pelo menos uma palavra-chave para ocultar comentários por palavra-chave."
     },
     "hideCommentsDescription": "Somente respostas de primeiro nível às suas publicações podem ser ocultadas.",
     "hideComments": {
@@ -6458,106 +6458,106 @@
     "loadPostsError": "Não foi possível carregar as publicações. Você ainda pode inserir os IDs manualmente."
   },
   "tiktokCommentAutomation": {
-    "title": "TikTok Comment Automation",
-    "description": "Automate replies, likes and hiding on comments under your TikTok videos.",
-    "create": "Create Automation",
-    "replies": "Replies",
-    "empty": "No TikTok comment automations yet.",
-    "deliveryDelayNote": "TikTok delivers comment events within five minutes, so replies are not instant. Any reply delay you set is added on top of that.",
-    "trackCommentsOn": "Track comments on",
-    "publicReply": "Public reply to comment",
+    "title": "Automação de comentários do TikTok",
+    "description": "Automatize respostas, curtidas e ocultação de comentários nos seus vídeos do TikTok.",
+    "create": "Criar automação",
+    "replies": "Respostas",
+    "empty": "Nenhuma automação de comentários do TikTok ainda.",
+    "deliveryDelayNote": "O TikTok entrega os eventos de comentário em até cinco minutos, então as respostas não são instantâneas. Qualquer tempo de espera que você definir é somado a isso.",
+    "trackCommentsOn": "Monitorar comentários em",
+    "publicReply": "Resposta pública ao comentário",
     "publicReplyDescription": "Send a public reply to matching TikTok comments. Até 10 mensagens de texto (suporta spintax), cada uma publicada como uma resposta separada.",
-    "replyMessage": "Reply message",
-    "replyFlow": "Reply flow",
-    "replyAIAgent": "Reply AI Agent",
-    "includeKeywordsType": "Reply to",
-    "includeKeywords": "Keywords to match",
+    "replyMessage": "Mensagem de resposta",
+    "replyFlow": "Fluxo de resposta",
+    "replyAIAgent": "Agente de IA de resposta",
+    "includeKeywordsType": "Responder a",
+    "includeKeywords": "Palavras-chave",
     "excludeKeywords": "Excluir comentários que contêm",
-    "keywordsPlaceholder": "Type and press Enter...",
-    "replyAfter": "Reply after",
-    "replyAfterValue": "Value",
-    "specificPostIds": "Specific video IDs",
-    "postIdPlaceholder": "Enter video IDs and press Enter...",
-    "hideCommentsDescription": "Hidden comments stay visible to their author only.",
+    "keywordsPlaceholder": "Digite e aperte Enter...",
+    "replyAfter": "Responder depois de",
+    "replyAfterValue": "Valor",
+    "specificPostIds": "IDs de vídeos específicos",
+    "postIdPlaceholder": "Digite os IDs dos vídeos e aperte Enter...",
+    "hideCommentsDescription": "Comentários ocultos continuam visíveis só para quem os escreveu.",
     "card": {
-      "targeting": "Targeting & Reply",
-      "filters": "Filters & Options",
-      "hideComments": "Hide Comments",
-      "replyTiming": "Reply Timing"
+      "targeting": "Alvo e resposta",
+      "filters": "Filtros e opções",
+      "hideComments": "Ocultar comentários",
+      "replyTiming": "Tempo de resposta"
     },
     "postType": {
-      "all": "All videos",
-      "specificPosts": "Specific videos"
+      "all": "Todos os vídeos",
+      "specificPosts": "Vídeos específicos"
     },
     "replyType": {
-      "text": "Text message",
-      "flow": "Flow",
-      "AIAgent": "AI Agent",
-      "none": "No reply"
+      "text": "Mensagem de texto",
+      "flow": "Fluxo",
+      "AIAgent": "Agente de IA",
+      "none": "Sem resposta"
     },
     "keywordsType": {
-      "all": "All comments",
-      "equal": "Exact match",
-      "contain": "Contains"
+      "all": "Todos os comentários",
+      "equal": "Correspondência exata",
+      "contain": "Contém"
     },
     "replyAfterType": {
-      "immediately": "Immediately",
-      "seconds": "After X seconds",
-      "minutes": "After X minutes",
-      "hours": "After X hours",
-      "randomWithin3Minutes": "Random within 3 minutes",
-      "randomWithin5Minutes": "Random within 5 minutes",
-      "randomWithin10Minutes": "Random within 10 minutes",
-      "randomWithin20Minutes": "Random within 20 minutes",
-      "randomWithin30Minutes": "Random within 30 minutes",
-      "randomWithin60Minutes": "Random within 60 minutes"
+      "immediately": "Imediatamente",
+      "seconds": "Depois de X segundos",
+      "minutes": "Depois de X minutos",
+      "hours": "Depois de X horas",
+      "randomWithin3Minutes": "Aleatório em até 3 minutos",
+      "randomWithin5Minutes": "Aleatório em até 5 minutos",
+      "randomWithin10Minutes": "Aleatório em até 10 minutos",
+      "randomWithin20Minutes": "Aleatório em até 20 minutos",
+      "randomWithin30Minutes": "Aleatório em até 30 minutos",
+      "randomWithin60Minutes": "Aleatório em até 60 minutos"
     },
     "options": {
-      "replyToNewContactsOnly": "Only reply to new contacts",
-      "replyOncePerUserPerPost": "Reply only once to each user per video",
-      "replyToUsersWhoCommentedOnOtherPosts": "Reply to users who commented on other videos",
-      "ignoreCommentReplies": "Don't reply to replies to comments",
-      "likeUserComment": "Like the user's comment"
+      "replyToNewContactsOnly": "Responder só a contatos novos",
+      "replyOncePerUserPerPost": "Responder só uma vez a cada usuário por vídeo",
+      "replyToUsersWhoCommentedOnOtherPosts": "Responder a usuários que comentaram em outros vídeos",
+      "ignoreCommentReplies": "Não responder a respostas de comentários",
+      "likeUserComment": "Curtir o comentário do usuário"
     },
     "hide": {
-      "all": "Hide every comment",
-      "hasPhoneNumber": "Hide comments containing a phone number",
-      "hasLink": "Hide comments containing a link",
-      "hasKeywords": "Hide comments containing keywords",
-      "keywords": "Keywords to hide",
-      "showCommentsAfter": "Show hidden comments again after"
+      "all": "Ocultar todos os comentários",
+      "hasPhoneNumber": "Ocultar comentários com número de telefone",
+      "hasLink": "Ocultar comentários com link",
+      "hasKeywords": "Ocultar comentários com palavras-chave",
+      "keywords": "Palavras-chave para ocultar",
+      "showCommentsAfter": "Mostrar de novo os comentários ocultos depois de"
     },
     "showCommentsAfter": {
-      "none": "Never",
-      "6h": "6 hours",
-      "12h": "12 hours",
-      "1d": "1 day",
-      "2d": "2 days",
-      "3d": "3 days",
-      "4d": "4 days",
-      "5d": "5 days",
-      "6d": "6 days",
-      "7d": "7 days",
-      "8d": "8 days",
-      "9d": "9 days",
-      "10d": "10 days"
+      "none": "Nunca",
+      "6h": "6 horas",
+      "12h": "12 horas",
+      "1d": "1 dia",
+      "2d": "2 dias",
+      "3d": "3 dias",
+      "4d": "4 dias",
+      "5d": "5 dias",
+      "6d": "6 dias",
+      "7d": "7 dias",
+      "8d": "8 dias",
+      "9d": "9 dias",
+      "10d": "10 dias"
     },
     "validation": {
-      "postIdsMustBeEmptyForAll": "Video IDs must be empty when targeting all videos.",
-      "postIdsRequired": "Select at least one video ID when targeting specific videos.",
-      "keywordsMustBeEmptyForAll": "Keywords must be empty when matching all comments.",
-      "keywordsRequired": "Enter at least one keyword for the selected match type.",
-      "delayMustBePositive": "Delay value must be greater than zero.",
-      "delayMustBeZero": "Delay value must be zero for the selected timing option.",
-      "hideKeywordsRequired": "Enter at least one keyword to hide comments by keyword.",
-      "atLeastOneFieldRequired": "At least one field is required.",
+      "postIdsMustBeEmptyForAll": "Os IDs de vídeos devem ficar vazios quando o alvo são todos os vídeos.",
+      "postIdsRequired": "Selecione pelo menos um ID de vídeo quando o alvo são vídeos específicos.",
+      "keywordsMustBeEmptyForAll": "As palavras-chave devem ficar vazias quando a regra vale para todos os comentários.",
+      "keywordsRequired": "Digite pelo menos uma palavra-chave para o tipo de correspondência escolhido.",
+      "delayMustBePositive": "O tempo de espera precisa ser maior que zero.",
+      "delayMustBeZero": "O tempo de espera precisa ser zero para a opção de tempo escolhida.",
+      "hideKeywordsRequired": "Digite pelo menos uma palavra-chave para ocultar comentários por palavra-chave.",
+      "atLeastOneFieldRequired": "Preencha pelo menos um campo.",
       "replyTextRequired": "Insira pelo menos uma mensagem de resposta."
     },
-    "privateReply": "Private reply (Comment-to-Message)",
-    "privateReplyDescription": "Send a direct message to the commenter. TikTok only allows this for comments it flags as high intent, so it will not fire for every matching comment.",
-    "privateReplyMessage": "Private reply message",
-    "privateReplyHighIntentTitle": "TikTok decides which comments can be messaged",
-    "privateReplyHighIntentNotice": "Comment-to-Message must be enabled on the connected TikTok account, and the account must be a Business Account registered in Vietnam, Indonesia or Thailand. TikTok sends the direct message only for first-level comments it flags as high intent, within 48 hours, once per comment, and not if the commenter already messaged you in the past 24 hours."
+    "privateReply": "Resposta privada (Comentário para Mensagem)",
+    "privateReplyDescription": "Envie uma mensagem direta para quem comentou. O TikTok só permite isso em comentários que ele marca como de alta intenção, então não vai disparar para todo comentário que corresponder.",
+    "privateReplyMessage": "Mensagem da resposta privada",
+    "privateReplyHighIntentTitle": "O TikTok decide quais comentários podem receber mensagem",
+    "privateReplyHighIntentNotice": "O Comentário para Mensagem precisa estar ativado na conta do TikTok conectada, e a conta precisa ser uma Conta Comercial registrada no Vietnã, na Indonésia ou na Tailândia. O TikTok só envia a mensagem direta para comentários de primeiro nível que ele marca como de alta intenção, em até 48 horas, uma vez por comentário, e não envia se a pessoa já tiver te mandado mensagem nas últimas 24 horas."
   },
   "commentAutomationMissedComments": {
     "action": "Processar comentários perdidos",
@@ -6618,7 +6618,7 @@
     "replyType": {
       "text": "Mensagem de texto",
       "flow": "Fluxo",
-      "AIAgent": "AI Agent",
+      "AIAgent": "Agente de IA",
       "none": "Sem resposta"
     },
     "keywordsType": {
@@ -6691,7 +6691,7 @@
       "description": "Mostre botões dos seus canais de chat no seu site. O visitante clica em um para iniciar uma conversa e executar o fluxo deste link ref.",
       "authorizedDomains": {
         "label": "Domínios autorizados",
-        "placeholder": "example.com",
+        "placeholder": "exemplo.com.br",
         "description": "Somente estes domínios e seus subdomínios podem exibir o widget. Deixe vazio para permitir qualquer site.",
         "invalid": "Estes domínios não são válidos: {domains}. Digite apenas o domínio, como example.com."
       },
@@ -6776,7 +6776,7 @@
       "fontSize": "Tamanho da fonte",
       "fontFamily": "Família da fonte",
       "fontFamilyArial": "Arial",
-      "fontFamilySerif": "Serif",
+      "fontFamilySerif": "Serifada",
       "fontFamilyRoboto": "Roboto",
       "fontFamilyGreatVibes": "Great Vibes",
       "align": "Alinhamento",
@@ -7036,11 +7036,11 @@
     "title": "Agendamento de compromissos",
     "description": "Crie e gerencie seus agendamentos de compromissos.",
     "flowModes": {
-      "bookFromCustomField": "Book appointment",
-      "checkAvailabilityFromCustomField": "Check availability",
-      "book": "Open booking page",
-      "checkAvailability": "Open availability page",
-      "cancel": "Cancel appointment"
+      "bookFromCustomField": "Agendar horário",
+      "checkAvailabilityFromCustomField": "Ver disponibilidade",
+      "book": "Abrir página de agendamento",
+      "checkAvailability": "Abrir página de disponibilidade",
+      "cancel": "Cancelar agendamento"
     },
     "fields": {
       "mode": "Modo",
@@ -7384,51 +7384,51 @@
       "supportEnabledUntil": "Ativado até {time}",
       "supportOff": "Desativado",
       "searchPlaceholder": "Pesquisar por nome, e-mail do proprietário ou ID",
-      "descriptionConsentDisabled": "All workspaces can be opened by platform administrators.",
-      "supportAccessible": "Accessible",
-      "periodStart": "Period start",
-      "periodEnd": "Period end",
-      "requestedBy": "Requested by",
-      "workspaceId": "Workspace ID",
-      "language": "Language",
-      "planSnapshot": "Plan at deletion",
-      "ownerQuota": "Owner quota",
-      "usagePeriods": "Usage periods",
-      "deletedTitle": "Deleted workspaces",
-      "deletedDescription": "Purge evidence for deleted workspaces.",
-      "purgedAt": "Purged at",
-      "deletionRequestedAt": "Deletion requested at",
-      "scheduledDeletionAt": "Scheduled deletion at",
-      "evidence": "Evidence",
-      "usage": "Usage snapshot",
-      "members": "Members",
-      "notAvailable": "Not available",
-      "createButton": "Create workspace",
-      "createTitle": "Create workspace for an owner",
-      "createDescription": "Creates a workspace for the owner's email, adding any member emails you list. A new email gets a mailed temporary password.",
-      "ownerEmail": "Owner email",
-      "memberEmails": "Member emails",
-      "membersHint": "Every member gets the permissions selected below. New emails get a mailed temporary password.",
-      "createdSummary": "Workspace created for {ownerEmail} — {memberCount} member(s) added, {newAccountCount} new account(s) emailed a temporary password."
+      "descriptionConsentDisabled": "Todos os espaços de trabalho podem ser abertos pelos administradores da plataforma.",
+      "supportAccessible": "Acessível",
+      "periodStart": "Início do período",
+      "periodEnd": "Fim do período",
+      "requestedBy": "Solicitado por",
+      "workspaceId": "ID do espaço de trabalho",
+      "language": "Idioma",
+      "planSnapshot": "Plano na exclusão",
+      "ownerQuota": "Cota do proprietário",
+      "usagePeriods": "Períodos de uso",
+      "deletedTitle": "Espaços de trabalho excluídos",
+      "deletedDescription": "Comprovantes de limpeza dos espaços de trabalho excluídos.",
+      "purgedAt": "Limpo em",
+      "deletionRequestedAt": "Exclusão solicitada em",
+      "scheduledDeletionAt": "Exclusão agendada para",
+      "evidence": "Comprovantes",
+      "usage": "Resumo de uso",
+      "members": "Membros",
+      "notAvailable": "Não disponível",
+      "createButton": "Criar espaço de trabalho",
+      "createTitle": "Criar espaço de trabalho para um proprietário",
+      "createDescription": "Cria um espaço de trabalho para o e-mail do proprietário e adiciona os e-mails de membros que você listar. Um e-mail novo recebe uma senha temporária por e-mail.",
+      "ownerEmail": "E-mail do proprietário",
+      "memberEmails": "E-mails dos membros",
+      "membersHint": "Todos os membros recebem as permissões selecionadas abaixo. E-mails novos recebem uma senha temporária por e-mail.",
+      "createdSummary": "Espaço de trabalho criado para {ownerEmail} — {memberCount} membro(s) adicionado(s), {newAccountCount} conta(s) nova(s) recebeu(ram) senha temporária por e-mail."
     },
     "admins": {
-      "title": "Platform administrators",
-      "description": "Manage users who can access the platform administration console.",
-      "addTitle": "Add platform administrator",
-      "addDescription": "Grant platform administration access to a root-tenant user.",
-      "addButton": "Add administrator",
-      "role": "Role",
-      "bootstrap": "Environment bootstrap administrator",
+      "title": "Administradores da plataforma",
+      "description": "Gerencie os usuários que podem acessar o painel de administração da plataforma.",
+      "addTitle": "Adicionar administrador da plataforma",
+      "addDescription": "Dê acesso de administração da plataforma a um usuário do tenant raiz.",
+      "addButton": "Adicionar administrador",
+      "role": "Função",
+      "bootstrap": "Administrador inicial do ambiente",
       "roles": {
-        "superAdmin": "Super admin",
-        "support": "Support"
+        "superAdmin": "Superadministrador",
+        "support": "Suporte"
       },
-      "remove": "Remove administrator",
-      "empty": "No platform administrators are configured.",
-      "added": "Platform administrator added.",
-      "removed": "Platform administrator removed.",
-      "addError": "Could not add the platform administrator.",
-      "removeError": "Could not remove the platform administrator."
+      "remove": "Remover administrador",
+      "empty": "Nenhum administrador da plataforma configurado.",
+      "added": "Administrador da plataforma adicionado.",
+      "removed": "Administrador da plataforma removido.",
+      "addError": "Não foi possível adicionar o administrador da plataforma.",
+      "removeError": "Não foi possível remover o administrador da plataforma."
     },
     "auditLogs": {
       "title": "Logs de auditoria da plataforma",
@@ -7560,19 +7560,19 @@
     "unavailableDescription": "Este espaço de trabalho não está mais disponível."
   },
   "connectSessionPage": {
-    "metadataTitle": "Connecting…",
-    "processingTitle": "Finishing up…",
-    "processingDescription": "You can close this window. The application that started this connection will finish setting things up shortly.",
-    "completedTitle": "Connected!",
-    "completedDescription": "You can close this window now.",
-    "failedTitle": "Connection failed.",
-    "failedDescription": "Something went wrong while connecting. Please try again from the application that started this.",
-    "cancelledTitle": "Connection cancelled.",
-    "cancelledDescription": "You can close this window.",
-    "expiredTitle": "This link has expired.",
-    "expiredDescription": "Please start the connection again from the application that started this.",
-    "invalidTitle": "This link is no longer valid.",
-    "invalidDescription": "This connection link is invalid or has already been used."
+    "metadataTitle": "Conectando…",
+    "processingTitle": "Finalizando…",
+    "processingDescription": "Você pode fechar esta janela. O aplicativo que iniciou esta conexão vai terminar a configuração em instantes.",
+    "completedTitle": "Conectado!",
+    "completedDescription": "Você já pode fechar esta janela.",
+    "failedTitle": "A conexão falhou.",
+    "failedDescription": "Algo deu errado na conexão. Tente de novo pelo aplicativo que a iniciou.",
+    "cancelledTitle": "Conexão cancelada.",
+    "cancelledDescription": "Você pode fechar esta janela.",
+    "expiredTitle": "Este link expirou.",
+    "expiredDescription": "Inicie a conexão de novo pelo aplicativo que a iniciou.",
+    "invalidTitle": "Este link não é mais válido.",
+    "invalidDescription": "Este link de conexão é inválido ou já foi usado."
   },
   "templatesPublicPage": {
     "invalidTitle": "Este link não está mais disponível.",
@@ -8444,17 +8444,17 @@
       "confirmationFlowId": "Fluxo de confirmação",
       "cancellationFlowId": "Fluxo de cancelamento",
       "externalConnectionId": "Calendário externo",
-      "externalEventTitleTemplate": "Event title template",
-      "externalEventDescriptionTemplate": "Event description template",
-      "externalEventAttendeesTemplate": "Attendees template",
+      "externalEventTitleTemplate": "Modelo de título do evento",
+      "externalEventDescriptionTemplate": "Modelo de descrição do evento",
+      "externalEventAttendeesTemplate": "Modelo de participantes",
       "reminders": "Lembretes",
       "reminderTimingValue": "Valor",
       "reminderTimingUnit": "Unidade"
     },
     "placeholders": {
-      "externalEventTitleTemplate": "Appointment: '{{booking_calendar}}'",
-      "externalEventDescriptionTemplate": "Add appointment details or variables",
-      "externalEventAttendeesTemplate": "one@example.com, another@example.com"
+      "externalEventTitleTemplate": "Agendamento: '{{booking_calendar}}'",
+      "externalEventDescriptionTemplate": "Adicione detalhes do agendamento ou variáveis",
+      "externalEventAttendeesTemplate": "um@exemplo.com, outro@exemplo.com"
     },
     "externalEventDisclosure": "Template values and attendees are shared with the connected Google Calendar.",
     "locationTypes": {
@@ -8524,7 +8524,7 @@
       "date": "Data"
     },
     "providers": {
-      "googleCalendar": "Google Calendar"
+      "googleCalendar": "Google Agenda"
     },
     "dialogs": {
       "editTitle": "Editar ID do calendário",
@@ -8545,7 +8545,7 @@
     "comingSoonDescription": "Esta página pública de agendamento ainda não está disponível."
   },
   "metaConversions": {
-    "title": "Conversions API",
+    "title": "API de Conversões",
     "description": "Envie eventos de conversão de conversas do Messenger, Instagram e WhatsApp para a Meta.",
     "datasetId": "ID do conjunto de dados",
     "reconnect": "Reconectar permissões",
@@ -8556,7 +8556,7 @@
       "description": "Enfileire um evento LeadSubmitted para Messenger, Instagram ou WhatsApp."
     },
     "status": {
-      "title": "Meta Conversions API",
+      "title": "API de Conversões da Meta",
       "ready": "Pronto",
       "unsupported": "Não compatível",
       "notConnected": "Não conectado",
@@ -8588,7 +8588,7 @@
     "fields": {
       "eventType": {
         "label": "Tipo de evento",
-        "leadSubmitted": "Lead Submitted",
+        "leadSubmitted": "Lead enviado",
         "purchase": "Compra",
         "initiateCheckout": "Início do checkout",
         "addToCart": "Adicionar ao carrinho",
@@ -8633,14 +8633,14 @@
       "contentCategoryPlaceholder": "A categoria do conteúdo associado ao evento",
       "contentName": "Nome do conteúdo",
       "contentNamePlaceholder": "O nome da página ou produto associado ao evento",
-      "orderId": "Order ID",
-      "orderIdPlaceholder": "e.g. ORDER-12345",
+      "orderId": "ID do pedido",
+      "orderIdPlaceholder": "ex.: PEDIDO-12345",
       "contents": {
-        "label": "Line items",
-        "item": "line item",
-        "id": "Product ID",
-        "quantity": "Quantity",
-        "itemPrice": "Item price"
+        "label": "Itens do pedido",
+        "item": "item do pedido",
+        "id": "ID do produto",
+        "quantity": "Quantidade",
+        "itemPrice": "Preço do item"
       },
       "customEventName": "Nome do evento personalizado",
       "customEventNamePlaceholder": "ex.: MyCustomEvent",
@@ -8680,8 +8680,8 @@
       "connect": "Conectar"
     },
     "limitedDataUse": {
-      "label": "Limited Data Use (US privacy)",
-      "description": "Restrict Meta's use of event data for users in applicable US states. Meta auto-detects the user's location from this event; no location data is sent by ChatbotX."
+      "label": "Uso limitado de dados (privacidade nos EUA)",
+      "description": "Restringe o uso dos dados de eventos pela Meta para usuários nos estados dos EUA aplicáveis. A Meta detecta a localização do usuário a partir deste evento; o DarkChat não envia nenhum dado de localização."
     },
     "actionSource": {
       "label": "Origem da ação",
@@ -9175,12 +9175,12 @@
         "title": "Distribuição dos resultados"
       },
       "googleReport": {
-        "title": "Reported by Google Ads",
-        "description": "Conversions Google Ads itself recorded for these days, next to what ChatbotX sent and Google confirmed.",
-        "sent": "Confirmed by ChatbotX",
-        "reported": "Reported by Google",
-        "note": "Google can take hours to update its reports, and counts follow the action's own settings, so small gaps are normal.",
-        "unavailable": "Google Ads reporting is not available right now."
+        "title": "Informado pelo Google Ads",
+        "description": "Conversões que o próprio Google Ads registrou nesses dias, ao lado do que o DarkChat enviou e o Google confirmou.",
+        "sent": "Confirmado pelo DarkChat",
+        "reported": "Informado pelo Google",
+        "note": "O Google pode levar horas para atualizar os relatórios, e as contagens seguem as configurações da própria ação, então pequenas diferenças são normais.",
+        "unavailable": "Os relatórios do Google Ads não estão disponíveis agora."
       }
     }
   },
@@ -9544,30 +9544,30 @@
     "title": "Campos do bot"
   },
   "aiAgentActions": {
-    "title": "AI Actions",
-    "description": "Let the AI automatically take actions while talking to customers.",
-    "when": "When",
-    "whenPlaceholder": "Describe when the AI should do this...",
-    "whatShouldAIDo": "What should the AI do?",
-    "action": "Action {number}",
-    "actionType": "Action type",
+    "title": "Ações da IA",
+    "description": "Deixe a IA executar ações automaticamente enquanto conversa com os clientes.",
+    "when": "Quando",
+    "whenPlaceholder": "Descreva quando a IA deve fazer isso...",
+    "whatShouldAIDo": "O que a IA deve fazer?",
+    "action": "Ação {number}",
+    "actionType": "Tipo de ação",
     "addRule": "Add action rule",
-    "addAction": "Add action",
-    "duplicateRule": "Duplicate rule",
-    "removeRule": "Remove rule",
-    "removeAction": "Remove action",
-    "moveUp": "Move action up",
-    "moveDown": "Move action down",
-    "flow": "Flow",
-    "admin": "Admin",
+    "addAction": "Adicionar ação",
+    "duplicateRule": "Duplicar regra",
+    "removeRule": "Remover regra",
+    "removeAction": "Remover ação",
+    "moveUp": "Mover ação para cima",
+    "moveDown": "Mover ação para baixo",
+    "flow": "Fluxo",
+    "admin": "Administrador",
     "tag": "Tag",
-    "customField": "Custom field",
+    "customField": "Campo personalizado",
     "actionPrompt": {
-      "label": "Action prompt",
-      "description": "Private instructions used only when the AI evaluates action rules.",
-      "placeholder": "Add optional instructions for matching action rules...",
-      "open": "Configure action prompt",
-      "reset": "Reset"
+      "label": "Prompt de ações",
+      "description": "Instruções privadas usadas só quando a IA avalia as regras de ação.",
+      "placeholder": "Adicione instruções opcionais para identificar as regras de ação...",
+      "open": "Configurar prompt de ações",
+      "reset": "Redefinir"
     },
     "actionTypes": {
       "sendFlow": "Enviar fluxo",
@@ -9611,7 +9611,7 @@
       "other": "Outro"
     },
     "pill": {
-      "standby": "Standby ({owner})",
+      "standby": "Em espera ({owner})",
       "owned": "Ativo",
       "tooltip": "Atendida por {owner}"
     },
@@ -9640,7 +9640,7 @@
       "success": "Conversa devolvida ao assistente de IA"
     },
     "composer": {
-      "aiStandbyHint": "Replying takes over this conversation from the AI assistant.",
+      "aiStandbyHint": "Ao responder, você assume esta conversa no lugar do assistente de IA.",
       "title": "Você está em standby (somente escuta)",
       "description": "Um parceiro terceiro está atendendo esta conversa. A caixa de mensagem está bloqueada para evitar respostas duplicadas.",
       "takeOver": "Assumir",
@@ -9831,7 +9831,7 @@
       "variablesHint": "Digite {open} ou clique em {button} para inserir um campo personalizado. Os valores só aparecem no link web para um contato conhecido."
     },
     "json": {
-      "title": "Flow JSON",
+      "title": "JSON do fluxo",
       "description": "Flow JSON do WhatsApp (versão 7.3). Cole no WhatsApp Manager ou no Flows Playground.",
       "copy": "Copiar JSON",
       "contactVariablesWarning": "Este JSON ainda contém campos personalizados como '{{first_name}}'. O WhatsApp os exibe exatamente como foram escritos, então remova-os antes de colar no WhatsApp."
@@ -9924,7 +9924,7 @@
       "Footer": "Botão Footer",
       "Form": "Formulário",
       "If": "Se / Senão",
-      "Switch": "Switch"
+      "Switch": "Interruptor"
     },
     "actions": {
       "navigate": "Ir para a tela",
@@ -10151,7 +10151,7 @@
       "tiktok": "TikTok",
       "threads": "Threads",
       "email": "Email SMTP",
-      "gamification": "Gamification"
+      "gamification": "Gamificação"
     },
     "list": {
       "campaign": "Campanha",
@@ -10314,7 +10314,7 @@
         "description": "Pontos por cada comentário durante uma transmissão ao vivo."
       },
       "keywords": {
-        "label": "Keywords",
+        "label": "Palavras-chave",
         "description": "Pontos quando uma mensagem corresponde a qualquer palavra-chave da ferramenta Keywords deste canal."
       },
       "storyMention": {
@@ -10450,7 +10450,7 @@
     },
     "auditLog": {
       "title": "Log de auditoria",
-      "admin": "Admin",
+      "admin": "Administrador",
       "change": "Alteração",
       "time": "Horário",
       "reason": "Motivo",
@@ -10694,7 +10694,7 @@
         "label": "Origem da loja",
         "description": "Selecione a origem da loja usada para gerenciar seus produtos, estoque e pedidos. Com o Shopify / WooCommerce, todos os produtos e pedidos são gerenciados diretamente na sua loja Shopify / WooCommerce.",
         "options": {
-          "chatbotx": "ChatbotX",
+          "chatbotx": "DarkChat",
           "shopify": "Shopify",
           "woocommerce": "WooCommerce"
         }
@@ -10857,13 +10857,13 @@
     "shopify": {
       "shopDomain": {
         "label": "Domínio da loja",
-        "placeholder": "your-store.myshopify.com",
+        "placeholder": "sua-loja.myshopify.com",
         "hint": "Informe o domínio .myshopify.com da sua loja Shopify.",
         "connectedHint": "O domínio da sua loja Shopify conectada."
       },
       "authKind": {
         "label": "Autenticação",
-        "description": "Como o ChatbotX acessa sua loja: com o token de acesso da Admin API de um app personalizado ou com o Client ID e o secret de um app criado no Shopify Dev Dashboard.",
+        "description": "Como o DarkChat acessa sua loja: com o token de acesso da Admin API de um app personalizado ou com o Client ID e o secret de um app criado no Shopify Dev Dashboard.",
         "options": {
           "token": "Token de acesso da Admin API",
           "clientCredentials": "Client ID e secret (app do Dev Dashboard)"
@@ -11337,9 +11337,9 @@
       "paymentProviderInUse": "Há pedidos em aberto que ainda precisam desta conta Stripe. Conclua ou cancele-os primeiro."
     },
     "platform": {
-      "connectClientId": "Connect client ID",
+      "connectClientId": "ID de cliente do Connect",
       "connectClientIdHint": "Em Stripe Dashboard → Settings → Connect → Onboarding options → OAuth (começa com ca_). As lojas conectam a própria conta Stripe por ele.",
-      "redirectUri": "Redirect URI",
+      "redirectUri": "URI de redirecionamento",
       "webhookReady": "As lojas podem conectar o Stripe e os pagamentos delas são confirmados automaticamente.",
       "webhookMissing": "O webhook de pagamentos não existe. Salve estas configurações novamente para criá-lo.",
       "connectMissing": "Adicione o Connect client ID para que as lojas possam conectar a conta Stripe delas."
@@ -11354,8 +11354,8 @@
     "sandbox": "Sandbox",
     "liveMode": "Ao vivo",
     "fields": {
-      "clientId": "Client ID",
-      "clientSecret": "Secret"
+      "clientId": "ID do cliente",
+      "clientSecret": "Segredo"
     },
     "dialog": {
       "description": "Crie um app REST em <link>PayPal Developer → Apps & Credentials</link> e cole o Client ID e o Secret dele. O modo ao vivo ou sandbox é detectado pelas chaves."
@@ -11762,62 +11762,62 @@
     }
   },
   "oauthConsent": {
-    "title": "Authorize {clientName}",
-    "description": "This application is requesting access to your workspace.",
-    "permissionsTitle": "Requested permissions",
-    "signedInAs": "Signed in as",
-    "approve": "Approve",
-    "deny": "Deny",
+    "title": "Autorizar {clientName}",
+    "description": "Este aplicativo está pedindo acesso ao seu espaço de trabalho.",
+    "permissionsTitle": "Permissões solicitadas",
+    "signedInAs": "Conectado como",
+    "approve": "Aprovar",
+    "deny": "Negar",
     "failed": "Não foi possível concluir a autorização. Tente novamente.",
-    "workspaceLabel": "Workspace",
+    "workspaceLabel": "Espaço de trabalho",
     "workspacePlaceholder": "Selecione um workspace",
     "workspaceHint": "{clientName} só pode agir neste workspace. Para trocar depois, desconecte e conecte novamente.",
     "noWorkspaces": "Você não é administrador de nenhum workspace, então não pode autorizar este aplicativo."
   },
   "chatbotxMcp": {
-    "title": "ChatbotX MCP",
-    "workspaceId": "Workspace ID",
-    "streamableUrl": "Streamable HTTP URL",
-    "sseUrl": "Legacy SSE URL",
+    "title": "DarkChat MCP",
+    "workspaceId": "ID do espaço de trabalho",
+    "streamableUrl": "URL HTTP Streamable",
+    "sseUrl": "URL SSE (legado)",
     "guide": {
-      "title": "Connect an MCP client",
-      "step1": "Copy the configuration for your MCP client.",
-      "step2": "Paste it into the client.",
-      "step3": "The client opens a browser. Sign in and approve access.",
-      "step4": "Your workspace tools appear after approval.",
-      "ownerOnly": "Only workspace owners and superAdmins can authorize MCP access."
+      "title": "Conectar um cliente MCP",
+      "step1": "Copie a configuração do seu cliente MCP.",
+      "step2": "Cole no cliente.",
+      "step3": "O cliente abre um navegador. Entre e aprove o acesso.",
+      "step4": "As ferramentas do seu espaço de trabalho aparecem depois da aprovação.",
+      "ownerOnly": "Só proprietários do espaço de trabalho e superadministradores podem autorizar o acesso MCP."
     },
     "clients": {
       "claudeCode": "Claude Code",
       "claudeDesktop": "Claude Desktop",
       "cursor": "Cursor",
       "chatgpt": "ChatGPT",
-      "stdio": "stdio fallback",
-      "stdioHint": "Use a workspace token for this fallback."
+      "stdio": "stdio (alternativa)",
+      "stdioHint": "Use um token do espaço de trabalho para esta alternativa."
     },
     "grants": {
-      "title": "Authorized applications",
-      "description": "Grants belong to your account and apply to every workspace you administer; revoking disconnects the client everywhere.",
-      "empty": "OAuth grants appear here after you connect an MCP client.",
-      "client": "Client",
-      "scopes": "Scopes",
-      "firstAuthorizedAt": "First authorized",
-      "lastRefreshedAt": "Last refreshed",
-      "activeUntil": "Active until",
-      "noActiveToken": "No active token",
-      "revoke": "Revoke",
-      "revokeConfirmTitle": "Revoke application access?",
-      "revokeConfirmDescription": "Revoke access for {clientName}? This disconnects the client everywhere.",
-      "revokedSuccess": "Application access revoked.",
-      "notFound": "OAuth grant no longer exists"
+      "title": "Aplicativos autorizados",
+      "description": "As autorizações pertencem à sua conta e valem para todos os espaços de trabalho que você administra; revogar desconecta o cliente em todos eles.",
+      "empty": "As autorizações OAuth aparecem aqui depois que você conecta um cliente MCP.",
+      "client": "Cliente",
+      "scopes": "Escopos",
+      "firstAuthorizedAt": "Autorizado pela primeira vez",
+      "lastRefreshedAt": "Última renovação",
+      "activeUntil": "Ativo até",
+      "noActiveToken": "Nenhum token ativo",
+      "revoke": "Revogar",
+      "revokeConfirmTitle": "Revogar o acesso do aplicativo?",
+      "revokeConfirmDescription": "Revogar o acesso de {clientName}? Isso desconecta o cliente em todos os lugares.",
+      "revokedSuccess": "Acesso do aplicativo revogado.",
+      "notFound": "A autorização OAuth não existe mais"
     }
   },
   "connectionStatus": {
     "column": "Status",
-    "reconnecting": "The provider is reconnecting this account. Messages are held until it finishes.",
-    "accessRemoved": "The provider removed access to this account. Reconnect to resume.",
-    "needsReconnect": "Reconnect required.",
-    "inactive": "This channel is inactive."
+    "reconnecting": "O provedor está reconectando esta conta. As mensagens ficam retidas até terminar.",
+    "accessRemoved": "O provedor removeu o acesso a esta conta. Reconecte para continuar.",
+    "needsReconnect": "É preciso reconectar.",
+    "inactive": "Este canal está inativo."
   },
   "inbox": {
     "createAppointment": {
@@ -11910,8 +11910,8 @@
     }
   },
   "accountDeletion": {
-    "title": "Delete account",
-    "description": "Your owned workspaces will be deleted with your account.",
+    "title": "Excluir conta",
+    "description": "Os espaços de trabalho que você possui serão excluídos junto com sua conta.",
     "workspacesTitle": "Espaços de trabalho que serão excluídos",
     "noWorkspaces": "Você não possui nenhum espaço de trabalho.",
     "warningGracePeriod": "A exclusão começa após um período de carência de 24 horas.",
@@ -11920,27 +11920,27 @@
     "signedInAs": "Conectado como {email}",
     "confirmationLabel": "Confirmação",
     "confirmationHint": "Digite <code>DELETE</code> para confirmar.",
-    "confirmationError": "Type DELETE exactly to confirm.",
-    "supportRequired": "Contact support to delete this reseller account.",
-    "submit": "Delete account",
+    "confirmationError": "Digite DELETE exatamente para confirmar.",
+    "supportRequired": "Fale com o suporte para excluir esta conta de revendedor.",
+    "submit": "Excluir conta",
     "cancel": "Cancelar",
     "backToSignIn": "Voltar para entrar",
-    "receivedTitle": "Deletion request received",
-    "receivedDescription": "Your account and owned workspaces are scheduled for deletion."
+    "receivedTitle": "Pedido de exclusão recebido",
+    "receivedDescription": "Sua conta e os espaços de trabalho que você possui estão agendados para exclusão."
   },
   "account": {
-    "title": "Account settings",
-    "description": "Manage your profile and account settings.",
-    "backToWorkspaces": "Workspaces",
+    "title": "Meu perfil",
+    "description": "Gerencie seu perfil e as configurações da conta.",
+    "backToWorkspaces": "Espaços de trabalho",
     "profile": {
-      "title": "Profile",
-      "description": "Update your name and profile image."
+      "title": "Perfil",
+      "description": "Atualize seu nome e sua foto de perfil."
     },
-    "emailReadOnly": "Email can't be changed",
+    "emailReadOnly": "O e-mail não pode ser alterado",
     "dangerZone": {
-      "title": "Danger zone",
-      "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
-      "openSettings": "Delete account"
+      "title": "Zona de perigo",
+      "description": "Exclui sua conta e {count, plural, =0 {os 0 espaços de trabalho} one {o # espaço de trabalho} other {os # espaços de trabalho}} que você possui.",
+      "openSettings": "Excluir conta"
     }
   }
 }

@@ -8,6 +8,22 @@ import { getCurrentUser } from "@/lib/auth/utils"
 export const getShareViewer = cache(getCurrentUser)
 
 /**
+ * The share token a share page should look up. Share links are
+ * `/t/template?id=…&key=…`; `next.config.ts` rewrites them to `/t/{key}`, so
+ * `shareToken` normally already IS the key. If a request ever reaches the
+ * page un-rewritten (`shareToken === "template"`), fall back to the `key`
+ * query instead of looking up the literal "template". Older `/t/{token}`
+ * links are unaffected.
+ */
+export const resolveShareToken = (
+  shareToken: string,
+  key: string | string[] | undefined,
+): string =>
+  shareToken === "template" && typeof key === "string" && key.length > 0
+    ? key
+    : shareToken
+
+/**
  * `generateMetadata` and the page body both need the template; `cache()`
  * dedupes the two calls into a single lookup per request.
  */

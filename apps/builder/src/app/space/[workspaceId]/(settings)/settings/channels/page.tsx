@@ -53,5 +53,21 @@ export default async function SettingsChannelsIndexPage(
     redirect(`/space/${workspaceId}/settings/channels/${channel}${qs}`)
   }
 
+  // DarkChat: sem canal escolhido, abre direto o Instagram (canal principal
+  // do time), mantendo os outros parâmetros da URL.
+  if (!channel && visibleChannels?.includes("instagram")) {
+    const rest = new URLSearchParams()
+    for (const [key, value] of Object.entries(searchParams)) {
+      if (value === undefined) {
+        continue
+      }
+      for (const v of Array.isArray(value) ? value : [value]) {
+        rest.append(key, v)
+      }
+    }
+    const qs = rest.size > 0 ? `?${rest.toString()}` : ""
+    redirect(`/space/${workspaceId}/settings/channels/instagram${qs}`)
+  }
+
   return null
 }
