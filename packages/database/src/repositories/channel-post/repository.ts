@@ -33,6 +33,28 @@ const channelPostScope = (workspaceId: string) =>
   eq(channelPostModel.workspaceId, workspaceId)
 
 export const channelPostRepository = {
+  /**
+   * DarkChat contingency: the publish time of a post by its platform id, or
+   * null when the post is untracked or its metadata was never fetched.
+   */
+  async findPublishedAtByExternalId(
+    input: { externalPostId: string; workspaceId: string },
+    tx: DatabaseClient = db,
+  ): Promise<Date | null> {
+    const [row] = await tx
+      .select({ publishedAt: channelPostModel.publishedAt })
+      .from(channelPostModel)
+      .where(
+        and(
+          channelPostScope(input.workspaceId),
+          eq(channelPostModel.externalPostId, input.externalPostId),
+        ),
+      )
+      .limit(1)
+
+    return row?.publishedAt ?? null
+  },
+
   async findByExternalId(
     input: { channel: string; externalPostId: string; workspaceId: string },
     tx: DatabaseClient = db,

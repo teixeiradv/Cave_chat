@@ -181,6 +181,14 @@ class ChannelPostService extends BaseService {
     }
   }
 
+  /** When a post was published, or null if unknown (see the repository). */
+  findPublishedAt(input: {
+    externalPostId: string
+    workspaceId: string
+  }): Promise<Date | null> {
+    return channelPostRepository.findPublishedAtByExternalId(input)
+  }
+
   async findByIds(input: {
     ids: string[]
     workspaceId: string

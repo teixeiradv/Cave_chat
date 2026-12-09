@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest"
 import {
   isPostClaimedBySpecificAutomation,
+  isWithinContingencyWarmup,
   matchKeywords,
 } from "../automation-matching"
 
@@ -74,5 +75,25 @@ describe("contingency: a post with a specific automation has an owner", () => {
     expect(isPostClaimedBySpecificAutomation([fallback], "f", "post-a")).toBe(
       false,
     )
+  })
+})
+
+describe("contingency waits 20 min after the post is published", () => {
+  const publishedAt = new Date("2026-12-09T12:00:00Z")
+  const at = (minutes: number) =>
+    new Date(publishedAt.getTime() + minutes * 60 * 1000)
+
+  test("silent for a comment 5 min after the post", () => {
+    expect(isWithinContingencyWarmup(publishedAt, at(5))).toBe(true)
+  })
+  test("silent up to just before 20 min", () => {
+    expect(isWithinContingencyWarmup(publishedAt, at(19.9))).toBe(true)
+  })
+  test("answers from 20 min on", () => {
+    expect(isWithinContingencyWarmup(publishedAt, at(20))).toBe(false)
+    expect(isWithinContingencyWarmup(publishedAt, at(600))).toBe(false)
+  })
+  test("an unknown publish time never blocks", () => {
+    expect(isWithinContingencyWarmup(null, at(1))).toBe(false)
   })
 })

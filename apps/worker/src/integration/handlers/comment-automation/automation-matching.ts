@@ -87,6 +87,29 @@ export function isPostClaimedBySpecificAutomation(
   )
 }
 
+/**
+ * DarkChat contingency: how long after a post is published the contingency
+ * waits before answering on it, so a specific automation can be created for
+ * the post first.
+ */
+export const CONTINGENCY_ACTIVATION_DELAY_MS = 20 * 60 * 1000
+
+/**
+ * Whether a comment arrived inside the contingency's waiting window. An
+ * unknown publish time never blocks — the contingency must not stay off for
+ * good because the post's metadata could not be fetched.
+ */
+export function isWithinContingencyWarmup(
+  publishedAt: Date | null,
+  commentedAt: Date,
+  delayMs: number = CONTINGENCY_ACTIVATION_DELAY_MS,
+): boolean {
+  if (!publishedAt) {
+    return false
+  }
+  return commentedAt.getTime() - publishedAt.getTime() < delayMs
+}
+
 export function matchKeywords(
   includeKeywords: CommentIncludeKeywords,
   excludeKeywords: string[],

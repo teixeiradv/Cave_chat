@@ -1,5 +1,6 @@
 import { commentAutomationAnalyticsService } from "@chatbotx.io/analytics"
 import {
+  channelPostService,
   commentAutomationService,
   contactInboxService,
   contactService,
@@ -31,6 +32,7 @@ import {
   computeDelayMs,
   isCommentReply,
   isPostClaimedBySpecificAutomation,
+  isWithinContingencyWarmup,
   matchKeywords,
   matchMentionCount,
   matchPost,
@@ -226,6 +228,21 @@ export async function processCommentAutomation(
   // The incoming comment's own message row, looked up at most once per run —
   // tag tracking reads it before the loop, and every automation hangs its
   // like/hide/parent threading off it inside.
+  // DarkChat contingency: the post's publish time, read at most once per run
+  // and only when a contingency automation gets this far.
+  let postPublishedAt: Date | null | undefined
+  const loadPostPublishedAt = async (): Promise<Date | null> => {
+    if (postPublishedAt !== undefined) {
+      return postPublishedAt
+    }
+    const publishedAt: Date | null = await channelPostService.findPublishedAt({
+      externalPostId: postId,
+      workspaceId,
+    })
+    postPublishedAt = publishedAt
+    return publishedAt
+  }
+
   const messageRepo = await createMessageRepository()
   let commentMessage: MessageModel | null | undefined
   const loadCommentMessage = async (): Promise<MessageModel | null> => {
@@ -360,6 +377,24 @@ export async function processCommentAutomation(
           postId,
           workspaceId,
           reason: "contingency: post has a specific automation",
+        })
+        collectMiss(automation.id, "postNotMatched")
+        continue
+      }
+      // DarkChat contingency waits 20 min after the post is published, so a
+      // specific automation can be created for it first.
+      if (
+        automation.options.fallback &&
+        automation.post.type !== "postIds" &&
+        automation.post.type !== "live" &&
+        isWithinContingencyWarmup(await loadPostPublishedAt(), occurredAt)
+      ) {
+        logAutomationSkipped({
+          automationId: automation.id,
+          commentId,
+          postId,
+          workspaceId,
+          reason: "contingency: post published less than 20 min ago",
         })
         collectMiss(automation.id, "postNotMatched")
         continue
