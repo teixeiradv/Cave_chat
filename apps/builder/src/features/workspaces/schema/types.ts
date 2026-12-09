@@ -7,7 +7,7 @@ export const allCountryCodes = [
   ...Object.keys(getAllCountries()),
 ]
 export const allCountryOptions = [
-  { value: UNKNOWN_COUNTRY, label: "Unknown" },
+  { value: UNKNOWN_COUNTRY, label: "Não definido" },
   ...Object.values(getAllCountries()).map((country) => ({
     value: country.id,
     label: country.name,

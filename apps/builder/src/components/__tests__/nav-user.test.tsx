@@ -92,19 +92,12 @@ vi.mock("@/features/auth/sign-out", () => ({
   SignOut: () => null,
 }))
 
-vi.mock(
-  "@/features/workspaces/components/refresh-all-channel-tokens-button",
-  () => ({
-    RefreshAllChannelTokensButton: () => null,
-  }),
-)
+vi.mock("../reload-permissions-menu-item", () => ({
+  ReloadPermissionsMenuItem: () => null,
+}))
 
 vi.mock("@/lib/auth/avatar", () => ({
   useUserAvatarUrl: (avatar: string) => avatar,
-}))
-
-vi.mock("../lang-selector", () => ({
-  LangSelector: () => null,
 }))
 
 vi.mock("../theme-switcher", () => ({

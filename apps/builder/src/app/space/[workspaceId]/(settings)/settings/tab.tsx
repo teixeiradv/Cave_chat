@@ -24,14 +24,22 @@ const SETTINGS_GROUPS: { label: string; links: SettingsLink[] }[] = [
     label: "Leads",
     links: [
       { label: "Inbox", path: "inbox-teams", inSettings: true },
-      { label: "Campos personalizados", path: "custom-fields", inSettings: false },
+      {
+        label: "Campos personalizados",
+        path: "custom-fields",
+        inSettings: false,
+      },
       { label: "Etiquetas", path: "tags", inSettings: false },
     ],
   },
   {
     label: "Chat",
     links: [
-      { label: "Menus persistentes", path: "user-persistent-menus", inSettings: true },
+      {
+        label: "Menus persistentes",
+        path: "user-persistent-menus",
+        inSettings: true,
+      },
     ],
   },
   {
@@ -53,14 +61,13 @@ export function SettingsTab({
   const workspaceId = useWorkspaceId()
 
   return (
-    <nav
-      aria-label="Configurações"
-      className="w-full shrink-0 md:w-56"
-    >
+    <nav aria-label="Configurações" className="w-full shrink-0 md:w-56">
       <div className="px-3 pb-2">
-        <div className="font-semibold text-base">Configurações da conta</div>
+        <div className="font-semibold text-base">
+          Configurações do espaço de trabalho
+        </div>
         <div className="text-muted-foreground text-xs">
-          Gerencie suas configurações de conta
+          Canais, equipe e integrações deste espaço
         </div>
       </div>
       {SETTINGS_GROUPS.map((group) => (

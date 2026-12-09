@@ -7,6 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@chatbotx.io/ui/components/ui/tooltip"
+import { cn } from "@chatbotx.io/ui/lib/utils"
 import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -71,38 +72,45 @@ export function WorkspaceStatusSwitch({
     }
   }
 
-  const switchElement = (
-    <Switch
-      checked={isActive}
-      className="absolute start-3 top-3 z-10"
-      disabled={!canManageStatus || scheduledForDeletion}
-      onCheckedChange={
-        canManageStatus && !scheduledForDeletion
-          ? handleCheckedChange
-          : undefined
-      }
-      onClick={(e) => e.stopPropagation()}
-    />
-  )
+  const canToggle = canManageStatus && !scheduledForDeletion
+  const statusLabel = isActive ? "Automações ligadas" : "Automações pausadas"
+  let helpText =
+    "Desligue para pausar todas as respostas automáticas deste espaço (fluxos, comentários e IA). Ao ligar, você pode definir um horário de atividade."
+  if (scheduledForDeletion) {
+    helpText = t("workspace.deletion.navDisabledTooltip")
+  } else if (!canManageStatus) {
+    helpText = t("workspace.schedule.permissionRequired")
+  }
 
-  const disabledTooltip = scheduledForDeletion
-    ? t("workspace.deletion.navDisabledTooltip")
-    : t("workspace.schedule.permissionRequired")
-
+  // DarkChat: the switch used to float unlabeled in the card corner. It now
+  // sits in the card footer with a visible label and an explanatory tooltip.
   return (
     <>
-      {canManageStatus && !scheduledForDeletion ? (
-        switchElement
-      ) : (
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <span className="absolute z-10 inline-flex">{switchElement}</span>
-            }
-          />
-          <TooltipContent>{disabledTooltip}</TooltipContent>
-        </Tooltip>
-      )}
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            // biome-ignore lint/a11y/noLabelWithoutControl: the Switch below is the control
+            <label
+              className={cn(
+                "inline-flex min-w-0 items-center gap-2 text-xs",
+                canToggle ? "cursor-pointer" : "cursor-default",
+                isActive ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              <Switch
+                aria-label={statusLabel}
+                checked={isActive}
+                disabled={!canToggle}
+                onCheckedChange={canToggle ? handleCheckedChange : undefined}
+                onClick={(e) => e.stopPropagation()}
+                size="sm"
+              />
+              <span className="truncate">{statusLabel}</span>
+            </label>
+          }
+        />
+        <TooltipContent className="max-w-64">{helpText}</TooltipContent>
+      </Tooltip>
 
       <WorkspaceScheduleDialog
         onOpenChange={setShowScheduleDialog}

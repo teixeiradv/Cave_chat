@@ -83,38 +83,6 @@ export function UpdateWorkspaceBasicForm({
             className="flex flex-col gap-2"
             onSubmit={handleSubmitWithAction}
           >
-            <SettingRow
-              description={t("fields.workspaceId.description")}
-              label={t("fields.workspaceId.label")}
-            >
-              <div className="flex gap-x-2">
-                <Input
-                  className="flex-1"
-                  defaultValue={workspace.id}
-                  disabled
-                />
-                <Button onClick={() => onCopy(workspace.id)} size={"icon"}>
-                  <CopyIcon />
-                </Button>
-              </div>
-            </SettingRow>
-
-            <SettingRow description={""} label={t("fields.userId.label")}>
-              <div className="flex gap-x-2">
-                <Input
-                  className="flex-1"
-                  defaultValue={session?.data?.user.id}
-                  disabled
-                />
-                <Button
-                  onClick={() => onCopy(session?.data?.user.id ?? "")}
-                  size={"icon"}
-                >
-                  <CopyIcon />
-                </Button>
-              </div>
-            </SettingRow>
-
             <SettingRow description={""} label={t("fields.name.label")}>
               <InputField name="name" />
             </SettingRow>
@@ -150,6 +118,44 @@ export function UpdateWorkspaceBasicForm({
                 {t("actions.confirm")}
               </Button>
             </div>
+            <details className="group mt-2 rounded-md border px-3 py-2">
+              <summary className="cursor-pointer select-none text-muted-foreground text-sm">
+                Informações técnicas (IDs para suporte e integrações)
+              </summary>
+              <div className="mt-2 flex flex-col gap-2">
+                <SettingRow
+                  description={t("fields.workspaceId.description")}
+                  label={t("fields.workspaceId.label")}
+                >
+                  <div className="flex gap-x-2">
+                    <Input
+                      className="flex-1"
+                      defaultValue={workspace.id}
+                      disabled
+                    />
+                    <Button onClick={() => onCopy(workspace.id)} size={"icon"}>
+                      <CopyIcon />
+                    </Button>
+                  </div>
+                </SettingRow>
+
+                <SettingRow description={""} label={t("fields.userId.label")}>
+                  <div className="flex gap-x-2">
+                    <Input
+                      className="flex-1"
+                      defaultValue={session?.data?.user.id}
+                      disabled
+                    />
+                    <Button
+                      onClick={() => onCopy(session?.data?.user.id ?? "")}
+                      size={"icon"}
+                    >
+                      <CopyIcon />
+                    </Button>
+                  </div>
+                </SettingRow>
+              </div>
+            </details>
           </form>
         </Form>
       </CardContent>

@@ -40,7 +40,7 @@ export default async function CreateTemplatePage({
     <div className="flex flex-col gap-4">
       <AppBreadcrumb
         items={[
-          { label: t("tools.title"), href: `/space/${workspaceId}/tools` },
+          { label: "Início", href: `/space/${workspaceId}/dashboard` },
           {
             label: t("templates.title"),
             href: `/space/${workspaceId}/templates`,

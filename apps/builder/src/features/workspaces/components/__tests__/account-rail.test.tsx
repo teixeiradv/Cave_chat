@@ -175,12 +175,12 @@ describe("account rail", () => {
     expect(findLink("/portal/billing")).toBeUndefined()
   })
 
-  it("omits the menu divider when no menu items render on community edition", async () => {
+  it("always renders the template store link (and so the menu divider)", async () => {
     await render({ cloud: false })
 
+    expect(findLink("/store")).toBeDefined()
     const menu = container.querySelector("#account-rail-menu")
-    expect(menu?.classList.contains("border-t")).toBe(false)
-    expect(menu?.classList.contains("pt-4")).toBe(false)
+    expect(menu?.classList.contains("border-t")).toBe(true)
   })
 
   it("keeps the menu divider when the admin link renders on community edition", async () => {

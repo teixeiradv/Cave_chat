@@ -3,7 +3,13 @@
 import { Button } from "@chatbotx.io/ui/components/ui/button"
 import { Input } from "@chatbotx.io/ui/components/ui/input"
 import { cn } from "@chatbotx.io/ui/lib/utils"
-import { SearchIcon, StoreIcon } from "lucide-react"
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  SearchIcon,
+  StoreIcon,
+  UploadIcon,
+} from "lucide-react"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { parseAsString, useQueryState } from "nuqs"
@@ -16,6 +22,10 @@ import {
 
 type StoreCatalogProps = {
   tenantName: string
+  /** Viewer is a platform super admin: the empty state links to the admin. */
+  canPublish?: boolean
+  /** Viewer has a session: the empty state links back to the panel. */
+  isSignedIn?: boolean
   categories: { id: string; name: string }[]
   templates: StoreCatalogTemplate[]
 }
@@ -30,6 +40,8 @@ export function StoreCatalog({
   tenantName,
   categories,
   templates,
+  canPublish = false,
+  isSignedIn = false,
 }: StoreCatalogProps) {
   const t = useTranslations("templateStore.store")
   const tTitle = useTranslations("templateStore")
@@ -42,8 +54,56 @@ export function StoreCatalog({
     parseAsString.withDefault("").withOptions({ clearOnDefault: true }),
   )
 
+  const heading = (
+    <div className="space-y-2">
+      <h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
+        {tTitle("title")}
+      </h1>
+      <p className="max-w-2xl text-muted-foreground">
+        {t("subtitle")} Escolha um modelo de automação pronto, veja o que ele
+        faz e instale no seu espaço de trabalho.
+      </p>
+    </div>
+  )
+
   if (templates.length === 0) {
-    return <StoreMessage icon={<StoreIcon />} text={t("empty")} />
+    return (
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pt-4 sm:pt-10">
+        {heading}
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed bg-card px-6 py-16 text-center">
+          <span className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary [&>svg]:size-6">
+            <StoreIcon />
+          </span>
+          <div className="space-y-1">
+            <p className="font-semibold">{t("empty")}</p>
+            <p className="max-w-md text-muted-foreground text-sm">
+              {canPublish
+                ? "Publique templates no painel de administração para que eles apareçam aqui para todos os usuários."
+                : "Assim que novos modelos forem publicados, eles aparecem aqui. Enquanto isso, você pode criar suas automações do zero no painel."}
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {canPublish ? (
+              <Button
+                nativeButton={false}
+                render={<Link href="/admin/template-store" />}
+              >
+                <UploadIcon aria-hidden />
+                Publicar templates
+              </Button>
+            ) : null}
+            <Button
+              nativeButton={false}
+              render={<Link href="/" />}
+              variant={canPublish ? "outline" : "default"}
+            >
+              <ArrowLeftIcon aria-hidden />
+              {isSignedIn ? "Voltar ao painel" : "Ir para o painel"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   const showCategoryFilter = shouldShowCategoryFilter({ categories, templates })
@@ -66,12 +126,7 @@ export function StoreCatalog({
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pt-4 sm:pt-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <h1 className="font-bold text-3xl tracking-tight sm:text-4xl">
-            {tTitle("title")}
-          </h1>
-          <p className="text-muted-foreground">{t("subtitle")}</p>
-        </div>
+        {heading}
         <div className="relative w-full sm:max-w-xs">
           <SearchIcon className="pointer-events-none absolute start-3 top-3 size-4 text-muted-foreground" />
           <Input
@@ -126,7 +181,7 @@ export function StoreCatalog({
           {visible.map((template) => (
             <li key={template.templateId}>
               <Link
-                className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
+                className="group flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
                 href={template.href}
               >
                 <div className="flex items-center gap-4">
@@ -154,10 +209,19 @@ export function StoreCatalog({
                   </div>
                 </div>
                 {template.description ? (
-                  <p className="line-clamp-3 text-muted-foreground text-sm">
+                  <p className="line-clamp-2 text-muted-foreground text-sm">
                     {template.description}
                   </p>
                 ) : null}
+                {/* DarkChat: explicit affordance; the share page shows the
+                    details and the "Instalar" button. */}
+                <span className="mt-auto inline-flex items-center gap-1 font-medium text-primary text-sm">
+                  Ver detalhes e usar
+                  <ArrowRightIcon
+                    aria-hidden
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
               </Link>
             </li>
           ))}

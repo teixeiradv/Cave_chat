@@ -6,11 +6,15 @@ import { getTranslations } from "next-intl/server"
 import { PublicMessage } from "@/components/public-message"
 import { PublicTemplateCard } from "@/features/templates/components/public-template-card"
 import { getTenantSettings } from "@/features/tenant/utils"
-import { findPublicTemplate, resolveTemplateImageUrl } from "./share-page-data"
+import {
+  findPublicTemplate,
+  resolveShareToken,
+  resolveTemplateImageUrl,
+} from "./share-page-data"
 
 type PublicTemplatePageProps = {
   params: Promise<{ shareToken: string }>
-  searchParams: Promise<{ id?: string | string[] }>
+  searchParams: Promise<{ id?: string | string[]; key?: string | string[] }>
 }
 
 /**
@@ -21,7 +25,10 @@ type PublicTemplatePageProps = {
 export async function generateMetadata(
   props: PublicTemplatePageProps,
 ): Promise<Metadata> {
-  const { shareToken } = await props.params
+  const shareToken = resolveShareToken(
+    (await props.params).shareToken,
+    (await props.searchParams).key,
+  )
   const [t, template, { storageUrl }] = await Promise.all([
     getTranslations("templatesPublicPage"),
     findPublicTemplate(shareToken),
@@ -56,7 +63,10 @@ export async function generateMetadata(
 export default async function PublicTemplatePage(
   props: PublicTemplatePageProps,
 ) {
-  const { shareToken } = await props.params
+  const shareToken = resolveShareToken(
+    (await props.params).shareToken,
+    (await props.searchParams).key,
+  )
   const t = await getTranslations("templatesPublicPage")
 
   const template = await findPublicTemplate(shareToken)

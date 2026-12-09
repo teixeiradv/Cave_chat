@@ -80,7 +80,9 @@ export function NavMain({
   label,
   crossZone = false,
   disabledTooltip,
+  className,
 }: {
+  className?: string
   items: NavItem[]
   label?: string
   crossZone?: boolean
@@ -95,7 +97,7 @@ export function NavMain({
   const closeMobileSidebar = () => setOpenMobile(false)
 
   return (
-    <SidebarGroup>
+    <SidebarGroup className={className}>
       {label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
       <SidebarMenu>
         {items.map((item) => {

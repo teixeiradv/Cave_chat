@@ -9,7 +9,9 @@ import {
 } from "@chatbotx.io/ui/components/ui/sidebar"
 import {
   HouseIcon,
+  LayoutTemplateIcon,
   type LucideIcon,
+  SettingsIcon,
   UserIcon,
   WorkflowIcon,
 } from "lucide-react"
@@ -36,10 +38,12 @@ import {
   type WorkspacePermissionKey,
 } from "@/lib/auth/permission-routes"
 
-// CaveChat: menu lateral no jeito da Gaio — só as seções Geral, Automações e
-// Leads. As páginas de Leads e Automações viram abas no cabeçalho
-// (workspace-section-header.tsx). O "Assistente" (agentes de IA) saiu: veio
-// junto com o front da Gaio e não faz parte do CaveChat.
+// DarkChat: menu lateral no jeito da Gaio — Início, Automações, Leads e
+// Templates, com Configurações fixo embaixo (só superAdmin). Aberto, mostra
+// ícone + nome; recolhido, mostra só o ícone com o nome no tooltip. As páginas
+// de Leads e Automações viram abas no cabeçalho (workspace-section-header.tsx).
+// O "Assistente" (agentes de IA) saiu: veio junto com o front da Gaio e não
+// faz parte do DarkChat.
 type SidebarNavItem = {
   title: string
   url: string
@@ -101,7 +105,7 @@ export function AppSidebar({
 
   const items: SidebarNavItem[] = [
     {
-      title: "Geral",
+      title: "Início",
       url: `/space/${workspaceId}/dashboard`,
       icon: HouseIcon,
       permission: PERMISSION_NAV.dashboard,
@@ -123,6 +127,14 @@ export function AppSidebar({
       visible: leadsTabs.length > 0,
       isActive: section === "leads",
     },
+    {
+      title: "Templates",
+      url: `/space/${workspaceId}/templates`,
+      icon: LayoutTemplateIcon,
+      // Mesma permissão que a página exige (TEMPLATE_MANAGE_PERMISSION).
+      permission: PERMISSION_NAV.flows,
+      isActive: section === "templates",
+    },
   ]
 
   const isNavItemVisible = (item: SidebarNavItem): boolean => {
@@ -138,11 +150,21 @@ export function AppSidebar({
       scheduledForDeletion && !item.url.endsWith(SETTINGS_GENERAL_URL_SEGMENT),
   }))
 
-  // "Configurações da conta" fica no menu do avatar, como na Gaio
-  // (antes era um item do menu lateral, só para superAdmin).
+  // Configurações do espaço de trabalho: fixo no pé do menu e também no menu
+  // do avatar, só para superAdmin.
   const settingsUrl = hasWorkspacePermission(permissions, "superAdmin")
     ? `/space/${workspaceId}${SETTINGS_GENERAL_URL_SEGMENT}`
     : undefined
+  const navSettings = settingsUrl
+    ? [
+        {
+          title: "Configurações",
+          url: settingsUrl,
+          icon: SettingsIcon,
+          isActive: section === "settings",
+        },
+      ]
+    : []
 
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -164,6 +186,9 @@ export function AppSidebar({
         />
       </SidebarContent>
       <SidebarFooter>
+        {navSettings.length > 0 && (
+          <NavMain className="p-0" items={navSettings} />
+        )}
         <NavUsage
           metrics={quota.metrics}
           planStatus={quota.planStatus}

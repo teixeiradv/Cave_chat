@@ -14,6 +14,7 @@ vi.mock("@chatbotx.io/auth/tenant", () => ({
 vi.mock("@chatbotx.io/business", () => ({
   isPlatformAdmin: vi.fn(async () => false),
   isSuperAdmin: vi.fn(async () => false),
+  inboxService: { summarizeConnectedByWorkspaces: vi.fn(async () => []) },
   quotaEnforcementService: {},
   userQuotaService: {},
 }))
@@ -88,7 +89,7 @@ describe("MainPage default workspace", () => {
 
     await expect(MainPage()).rejects.toThrow("redirect:/space/ws-new/dashboard")
     expect(mocks.ensureFirstWorkspace).toHaveBeenCalledWith("user-1", {
-      name: "defaultName:Ann",
+      name: "Espaço de Ann",
     })
   })
 
@@ -102,7 +103,7 @@ describe("MainPage default workspace", () => {
 
     await expect(MainPage()).rejects.toThrow("redirect:/space/ws-new/dashboard")
     expect(mocks.ensureFirstWorkspace).toHaveBeenCalledWith("user-1", {
-      name: "defaultName:ann@example.com",
+      name: "Espaço de ann@example.com",
     })
   })
 
