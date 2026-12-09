@@ -11,6 +11,7 @@ import {
   CircleHelpIcon,
   Grid2x2PlusIcon,
   LayoutTemplateIcon,
+  LinkIcon,
   ListTodoIcon,
   MailIcon,
   PaletteIcon,
@@ -52,6 +53,11 @@ export function AdminSidebar({
       title: t("platformAdmin.platformCredentials.title"),
       url: "/admin/platform-credentials",
       icon: Grid2x2PlusIcon,
+    },
+    {
+      title: "Links de cadastro",
+      url: "/admin/signup-links",
+      icon: LinkIcon,
     },
     {
       title: t("platformAdmin.workspaces.title"),
