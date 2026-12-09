@@ -1,6 +1,7 @@
 import { invitationService } from "@chatbotx.io/business"
 import type { BetterAuthOptions } from "better-auth"
 import { isSignUpDisabled } from "./keys"
+import { isSignupLinkBypassActive } from "./signup-link-context"
 import { getTenantId } from "./tenant-context"
 
 type UserCreateBeforeHook = NonNullable<
@@ -25,6 +26,11 @@ export const isSignUpAllowed = async (
   context: SignUpGateContext | null,
 ): Promise<boolean> => {
   if (!isSignUpDisabled()) {
+    return true
+  }
+
+  // A DarkChat magic sign-up link already authorized this sign-up server-side.
+  if (isSignupLinkBypassActive()) {
     return true
   }
 
