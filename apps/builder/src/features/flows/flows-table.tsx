@@ -169,12 +169,12 @@ function FlowsEmptyState({
       <div className="space-y-1">
         <p className="font-medium">
           {variant === "noFlows"
-            ? "Nenhuma automação por aqui ainda"
+            ? "Nenhuma automação nesta pasta"
             : "Nenhuma automação encontrada"}
         </p>
         <p className="max-w-sm text-muted-foreground text-sm">
           {variant === "noFlows"
-            ? "Crie um fluxo para responder comentários e DMs no automático, ou comece de um template pronto."
+            ? "Se você usa pastas, abra uma delas acima para ver as automações. Ou crie uma nova, do zero ou a partir de um template."
             : "Nenhuma automação bate com a busca ou o filtro de status."}
         </p>
       </div>
