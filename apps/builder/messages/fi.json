@@ -6726,7 +6726,8 @@
       "postsTitle": "Julkaisut ja reelsit",
       "postsDescription": "Automatisoi julkaisujen ja reelsien kommentit. Tukee julkisia vastauksia, yksityisiä vastauksia ja kommenttien piilottamista."
     },
-    "liveReplyNote": "Instagram sallii live-kommenttiin vain yksityisen vastauksen ja vain lähetyksen aikana. Julkiset vastaukset, piilottaminen ja tykkääminen eivät ole käytettävissä."
+    "liveReplyNote": "Instagram sallii live-kommenttiin vain yksityisen vastauksen ja vain lähetyksen aikana. Julkiset vastaukset, piilottaminen ja tykkääminen eivät ole käytettävissä.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

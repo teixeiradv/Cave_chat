@@ -6708,7 +6708,8 @@
       "postsTitle": "投稿とリール",
       "postsDescription": "投稿とリールのコメントを自動化します。公開返信、非公開返信、コメントの非表示に対応しています。"
     },
-    "liveReplyNote": "Instagramでは、ライブのコメントには非公開返信のみ、かつ配信中のみ送信できます。公開返信、非表示、いいねは利用できません。"
+    "liveReplyNote": "Instagramでは、ライブのコメントには非公開返信のみ、かつ配信中のみ送信できます。公開返信、非表示、いいねは利用できません。",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

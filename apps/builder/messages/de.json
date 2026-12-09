@@ -6726,7 +6726,8 @@
       "postsTitle": "Beiträge & Reels",
       "postsDescription": "Automatisiere Kommentare zu Beiträgen und Reels. Unterstützt öffentliche Antworten, private Antworten und das Ausblenden von Kommentaren."
     },
-    "liveReplyNote": "Instagram erlaubt auf einen Live-Kommentar nur eine private Antwort und nur, solange du live bist. Öffentliche Antworten, Ausblenden und Liken sind nicht verfügbar."
+    "liveReplyNote": "Instagram erlaubt auf einen Live-Kommentar nur eine private Antwort und nur, solange du live bist. Öffentliche Antworten, Ausblenden und Liken sind nicht verfügbar.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

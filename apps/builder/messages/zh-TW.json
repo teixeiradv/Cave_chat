@@ -6772,7 +6772,8 @@
       "postsTitle": "貼文和 Reels",
       "postsDescription": "自動處理貼文和 Reels 的留言。支援公開回覆、私訊回覆和隱藏留言。"
     },
-    "liveReplyNote": "Instagram 只允許對直播留言傳送私訊回覆，且僅限直播期間。不支援公開回覆、隱藏和按讚。"
+    "liveReplyNote": "Instagram 只允許對直播留言傳送私訊回覆，且僅限直播期間。不支援公開回覆、隱藏和按讚。",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads 留言自動化",

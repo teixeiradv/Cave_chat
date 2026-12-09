@@ -7460,7 +7460,8 @@
       "postsTitle": "Paylaşımlar və Reels",
       "postsDescription": "Paylaşımlar və reels-lərdəki şərhləri avtomatlaşdırın. İctimai cavablar, şəxsi cavablar və şərhlərin gizlədilməsi dəstəklənir."
     },
-    "liveReplyNote": "Instagram canlı yayım şərhlərinə yalnız şəxsi cavaba və yalnız yayım zamanı icazə verir. İctimai cavab, gizlətmə və bəyənmə mövcud deyil."
+    "liveReplyNote": "Instagram canlı yayım şərhlərinə yalnız şəxsi cavaba və yalnız yayım zamanı icazə verir. İctimai cavab, gizlətmə və bəyənmə mövcud deyil.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads şərhlərinin avtomatlaşdırılması",

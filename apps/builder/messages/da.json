@@ -6726,7 +6726,8 @@
       "postsTitle": "Opslag og reels",
       "postsDescription": "Automatiser kommentarer på opslag og reels. Understøtter offentlige svar, private svar og skjulning af kommentarer."
     },
-    "liveReplyNote": "Instagram tillader kun et privat svar på en Live-kommentar, og kun mens du er live. Offentlige svar, skjulning og likes er ikke tilgængelige."
+    "liveReplyNote": "Instagram tillader kun et privat svar på en Live-kommentar, og kun mens du er live. Offentlige svar, skjulning og likes er ikke tilgængelige.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

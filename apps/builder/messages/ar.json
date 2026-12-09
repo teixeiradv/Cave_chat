@@ -7756,7 +7756,8 @@
       "postsTitle": "المنشورات والريلز",
       "postsDescription": "أتمتة التعليقات على المنشورات ومقاطع الريلز. يدعم الردود العامة والردود الخاصة وإخفاء التعليقات."
     },
-    "liveReplyNote": "يسمح Instagram فقط بالرد الخاص على تعليقات البث المباشر، وأثناء البث فقط. الردود العامة والإخفاء والإعجاب غير متاحة."
+    "liveReplyNote": "يسمح Instagram فقط بالرد الخاص على تعليقات البث المباشر، وأثناء البث فقط. الردود العامة والإخفاء والإعجاب غير متاحة.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

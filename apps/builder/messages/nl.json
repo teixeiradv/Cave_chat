@@ -6726,7 +6726,8 @@
       "postsTitle": "Berichten en reels",
       "postsDescription": "Automatiseer reacties op berichten en reels. Ondersteunt openbare antwoorden, privéantwoorden en het verbergen van reacties."
     },
-    "liveReplyNote": "Instagram staat op een Live-reactie alleen een privéantwoord toe, en alleen terwijl je live bent. Openbare antwoorden, verbergen en liken zijn niet beschikbaar."
+    "liveReplyNote": "Instagram staat op een Live-reactie alleen een privéantwoord toe, en alleen terwijl je live bent. Openbare antwoorden, verbergen en liken zijn niet beschikbaar.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

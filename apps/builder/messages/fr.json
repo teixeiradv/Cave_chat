@@ -6726,7 +6726,8 @@
       "postsTitle": "Publications et reels",
       "postsDescription": "Automatisez les commentaires sur les publications et les reels. Prend en charge les réponses publiques, les réponses privées et le masquage des commentaires."
     },
-    "liveReplyNote": "Instagram n'autorise qu'une réponse privée à un commentaire en direct, et uniquement pendant la diffusion. Les réponses publiques, le masquage et les mentions J'aime ne sont pas disponibles."
+    "liveReplyNote": "Instagram n'autorise qu'une réponse privée à un commentaire en direct, et uniquement pendant la diffusion. Les réponses publiques, le masquage et les mentions J'aime ne sont pas disponibles.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

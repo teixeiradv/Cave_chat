@@ -6726,7 +6726,8 @@
       "postsTitle": "Gönderiler ve Reels",
       "postsDescription": "Gönderiler ve reels'lerdeki yorumları otomatikleştirin. Herkese açık yanıtları, özel yanıtları ve yorumları gizlemeyi destekler."
     },
-    "liveReplyNote": "Instagram, canlı yayın yorumlarına yalnızca özel yanıta ve yalnızca yayın sırasında izin verir. Herkese açık yanıt, gizleme ve beğenme kullanılamaz."
+    "liveReplyNote": "Instagram, canlı yayın yorumlarına yalnızca özel yanıta ve yalnızca yayın sırasında izin verir. Herkese açık yanıt, gizleme ve beğenme kullanılamaz.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

@@ -4733,7 +4733,8 @@
       "postsTitle": "帖子和 Reels",
       "postsDescription": "自动处理帖子和 Reels 的评论。支持公开回复、私信回复和隐藏评论。"
     },
-    "liveReplyNote": "Instagram 仅允许对直播评论发送私信回复，且仅限直播期间。不支持公开回复、隐藏和点赞。"
+    "liveReplyNote": "Instagram 仅允许对直播评论发送私信回复，且仅限直播期间。不支持公开回复、隐藏和点赞。",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads 评论自动化",

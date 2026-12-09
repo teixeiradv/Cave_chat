@@ -6816,7 +6816,8 @@
       "postsTitle": "Bài viết & Reels",
       "postsDescription": "Tự động xử lý bình luận trên bài viết và reels. Hỗ trợ trả lời công khai, trả lời riêng và ẩn bình luận."
     },
-    "liveReplyNote": "Instagram chỉ cho phép trả lời riêng bình luận Live, và chỉ trong lúc bạn đang phát. Không hỗ trợ trả lời công khai, ẩn hay thích bình luận."
+    "liveReplyNote": "Instagram chỉ cho phép trả lời riêng bình luận Live, và chỉ trong lúc bạn đang phát. Không hỗ trợ trả lời công khai, ẩn hay thích bình luận.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Tự động hóa bình luận Threads",

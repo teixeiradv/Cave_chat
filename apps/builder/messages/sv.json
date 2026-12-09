@@ -4733,7 +4733,8 @@
       "postsTitle": "Inlägg och reels",
       "postsDescription": "Automatisera kommentarer på inlägg och reels. Stöder offentliga svar, privata svar och att dölja kommentarer."
     },
-    "liveReplyNote": "Instagram tillåter bara ett privat svar på en Live-kommentar, och bara medan du sänder live. Offentliga svar, döljning och gilla-markeringar är inte tillgängliga."
+    "liveReplyNote": "Instagram tillåter bara ett privat svar på en Live-kommentar, och bara medan du sänder live. Offentliga svar, döljning och gilla-markeringar är inte tillgängliga.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

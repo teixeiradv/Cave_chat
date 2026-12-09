@@ -47,4 +47,33 @@ describe("listInstagramMedia", () => {
       expect.objectContaining({ id: "reel-media-id" }),
     ])
   })
+
+  test("walks the next pages so older posts are listed too", async () => {
+    server.use(
+      http.get(
+        `${API_URL}/${DEFAULT_API_VERSION}/${IG_ID}/media`,
+        ({ request }) => {
+          const after = new URL(request.url).searchParams.get("after")
+          if (!after) {
+            return HttpResponse.json({
+              data: [{ id: "new-post", timestamp: "2026-07-16T00:00:00Z" }],
+              paging: { cursors: { after: "c1" }, next: "https://next/1" },
+            })
+          }
+          if (after === "c1") {
+            return HttpResponse.json({
+              data: [{ id: "old-post", timestamp: "2025-01-01T00:00:00Z" }],
+              paging: { cursors: { after: "c2" } },
+            })
+          }
+          return HttpResponse.json({ data: [{ id: "unexpected" }] })
+        },
+      ),
+    )
+
+    await expect(listInstagramMedia({ auth })).resolves.toEqual([
+      expect.objectContaining({ id: "new-post" }),
+      expect.objectContaining({ id: "old-post" }),
+    ])
+  })
 })

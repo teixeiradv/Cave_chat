@@ -6907,7 +6907,8 @@
       "postsTitle": "Postări și reels",
       "postsDescription": "Automatizează comentariile la postări și reels. Acceptă răspunsuri publice, răspunsuri private și ascunderea comentariilor."
     },
-    "liveReplyNote": "Instagram permite doar un răspuns privat la un comentariu live și doar cât timp ești live. Răspunsurile publice, ascunderea și aprecierile nu sunt disponibile."
+    "liveReplyNote": "Instagram permite doar un răspuns privat la un comentariu live și doar cât timp ești live. Răspunsurile publice, ascunderea și aprecierile nu sunt disponibile.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

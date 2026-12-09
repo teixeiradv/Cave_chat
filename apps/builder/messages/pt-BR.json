@@ -6364,7 +6364,8 @@
       "postsTitle": "Publicações e reels",
       "postsDescription": "Automatize comentários em publicações e reels. Suporta respostas públicas, respostas privadas e ocultar comentários."
     },
-    "liveReplyNote": "O Instagram só permite uma resposta privada a um comentário ao vivo, e apenas enquanto você está ao vivo. Respostas públicas, ocultar e curtir não estão disponíveis."
+    "liveReplyNote": "O Instagram só permite uma resposta privada a um comentário ao vivo, e apenas enquanto você está ao vivo. Respostas públicas, ocultar e curtir não estão disponíveis.",
+    "searchPosts": "Buscar pela legenda do post…"
   },
   "threadsCommentAutomation": {
     "title": "Automação de comentários do Threads",

@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@chatbotx.io/ui/components/ui/dialog"
+import { Input } from "@chatbotx.io/ui/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -54,6 +55,7 @@ export function SelectInstagramPostsDialog({
 
   const [selectedIds, setSelectedIds] = useState<string[]>(value)
   const [selectedPageId, setSelectedPageId] = useState<string>(ALL_PAGES_VALUE)
+  const [search, setSearch] = useState("")
 
   useEffect(() => {
     if (open) {
@@ -66,6 +68,14 @@ export function SelectInstagramPostsDialog({
     pagePosts = posts.filter((post) => post.inboxId === inboxId)
   } else if (selectedPageId !== ALL_PAGES_VALUE) {
     pagePosts = posts.filter((post) => post.accountId === selectedPageId)
+  }
+  // DarkChat: up to ~1000 posts are listed, so they can be searched by caption.
+  const query = search.trim().toLowerCase()
+  if (query) {
+    pagePosts = pagePosts.filter(
+      (post) =>
+        post.message?.toLowerCase().includes(query) || post.id.includes(query),
+    )
   }
   const instagramMedia = splitInstagramMediaPosts(pagePosts)
 
@@ -109,6 +119,12 @@ export function SelectInstagramPostsDialog({
             </SelectContent>
           </Select>
         )}
+
+        <Input
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder={t("instagramCommentAutomation.searchPosts")}
+          value={search}
+        />
 
         <Tabs defaultValue="published">
           <TabsList className="w-full">

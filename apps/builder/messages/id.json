@@ -6726,7 +6726,8 @@
       "postsTitle": "Postingan & Reels",
       "postsDescription": "Otomatiskan komentar di postingan dan reels. Mendukung balasan publik, balasan pribadi, dan menyembunyikan komentar."
     },
-    "liveReplyNote": "Instagram hanya mengizinkan balasan pribadi untuk komentar Live, dan hanya selama Anda live. Balasan publik, menyembunyikan, dan menyukai tidak tersedia."
+    "liveReplyNote": "Instagram hanya mengizinkan balasan pribadi untuk komentar Live, dan hanya selama Anda live. Balasan publik, menyembunyikan, dan menyukai tidak tersedia.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",

@@ -37,13 +37,20 @@ export type InstagramMediaListItem = {
 
 type InstagramPaginatedResponse<T> = {
   data: T[]
+  paging?: { cursors?: { after?: string }; next?: string }
 }
+
+/**
+ * DarkChat: how many pages of media to walk (100 per page), so older posts
+ * can be picked for a trigger. Stops early when there is no next page.
+ */
+const MEDIA_MAX_PAGES = 10
 
 /**
  * Lists the authenticated Instagram account's own media. On graph.instagram.com
  * (Instagram Login) the account is addressed via the `me` alias — matching
- * `sendMessage` (`apis/message.ts`) — so this uses `me/media`. Only the first page is
- * returned, mirroring the Messenger `listPublishedPosts` behaviour.
+ * `sendMessage` (`apis/message.ts`) — so this uses `me/media`. Walks up to
+ * `MEDIA_MAX_PAGES` pages so older posts are listed too.
  */
 export const listInstagramMedia = (props: {
   auth: InstagramAuthValue
@@ -53,19 +60,29 @@ export const listInstagramMedia = (props: {
   const endpoint = `${version}/me/media`
 
   return rescue(endpoint, async () => {
-    const res = await instagramBusinessClient.get<
-      InstagramPaginatedResponse<InstagramMediaListItem>
-    >(endpoint, {
-      headers: {
-        Authorization: `Bearer ${auth.tokens.accessToken}`,
-      },
-      searchParams: {
-        fields:
-          "id,caption,media_product_type,media_type,media_url,thumbnail_url,timestamp,permalink",
-        limit: "100",
-      },
-    })
-    return res.data
+    const media: InstagramMediaListItem[] = []
+    let after: string | undefined
+    for (let page = 0; page < MEDIA_MAX_PAGES; page++) {
+      const res = await instagramBusinessClient.get<
+        InstagramPaginatedResponse<InstagramMediaListItem>
+      >(endpoint, {
+        headers: {
+          Authorization: `Bearer ${auth.tokens.accessToken}`,
+        },
+        searchParams: {
+          fields:
+            "id,caption,media_product_type,media_type,media_url,thumbnail_url,timestamp,permalink",
+          limit: "100",
+          ...(after ? { after } : {}),
+        },
+      })
+      media.push(...res.data)
+      after = res.paging?.cursors?.after
+      if (!(res.paging?.next && after) || res.data.length === 0) {
+        break
+      }
+    }
+    return media
   })
 }
 

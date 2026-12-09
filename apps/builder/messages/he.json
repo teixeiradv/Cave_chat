@@ -4371,7 +4371,8 @@
       "postsTitle": "פוסטים ו-Reels",
       "postsDescription": "אוטומציה לתגובות בפוסטים וב-Reels. תומך בתשובות ציבוריות, תשובות פרטיות והסתרת תגובות."
     },
-    "liveReplyNote": "Instagram מאפשר רק תשובה פרטית לתגובה בשידור חי, ורק בזמן השידור. תשובות ציבוריות, הסתרה ולייקים אינם זמינים."
+    "liveReplyNote": "Instagram מאפשר רק תשובה פרטית לתגובה בשידור חי, ורק בזמן השידור. תשובות ציבוריות, הסתרה ולייקים אינם זמינים.",
+    "searchPosts": "Search by post caption…"
   },
   "threadsCommentAutomation": {
     "title": "Threads Comment Automation",
