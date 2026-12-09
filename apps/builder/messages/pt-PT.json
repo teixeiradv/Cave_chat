@@ -6687,7 +6687,10 @@
       "ignoreCommentReplies": "Não responder a respostas a comentários",
       "ignoreCommentRepliesDescription": "Ignorar a automatização em comentários que sejam respostas a outros comentários e não comentários de nível superior.",
       "trackUserTags": "Registar se um utilizador marca outros utilizadores",
-      "trackUserTagsDescription": "Conta as contas identificadas em cada comentário e soma-as aos totais do contacto em todos os comentários. Utilize '{{total_tagged}}' para todas as contas identificadas e '{{total_new_tagged}}' para contas que nunca enviaram mensagem à sua página nem foram contactos."
+      "trackUserTagsDescription": "Conta as contas identificadas em cada comentário e soma-as aos totais do contacto em todos os comentários. Utilize '{{total_tagged}}' para todas as contas identificadas e '{{total_new_tagged}}' para contas que nunca enviaram mensagem à sua página nem foram contactos.",
+      "fallback": "Contingência",
+      "fallbackDescription": "Vale para todos os posts e Reels, mas fica calada num post que já tem outra automação ativa de post específico. Se essa automação for pausada ou excluída, a contingência volta a responder no post. Não vale para lives.",
+      "fallbackBadge": "Contingência"
     },
     "hideComments": {
       "all": "Ocultar todos os comentários",

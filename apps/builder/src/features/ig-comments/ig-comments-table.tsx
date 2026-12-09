@@ -173,6 +173,13 @@ export function IgCommentsTable({
             </Tooltip>
             <LockBadge resourceId={row.original.id} />
             <LiveAutomationBadge post={row.original.post} />
+            {row.original.options.fallback &&
+            row.original.post.type !== "postIds" &&
+            row.original.post.type !== "live" ? (
+              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 font-medium text-[10px] text-amber-600 dark:text-amber-400">
+                {t("instagramCommentAutomation.options.fallbackBadge")}
+              </span>
+            ) : null}
             {missedCommentsInProgress.has(row.original.id) ? (
               <MissedCommentsProcessingLabel />
             ) : null}

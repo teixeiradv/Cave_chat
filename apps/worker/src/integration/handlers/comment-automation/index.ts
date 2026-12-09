@@ -30,6 +30,7 @@ import { integrationService } from "../../../services/integrations"
 import {
   computeDelayMs,
   isCommentReply,
+  isPostClaimedBySpecificAutomation,
   matchKeywords,
   matchMentionCount,
   matchPost,
@@ -335,6 +336,30 @@ export async function processCommentAutomation(
           postId,
           workspaceId,
           reason: "post does not match",
+        })
+        collectMiss(automation.id, "postNotMatched")
+        continue
+      }
+      // DarkChat contingency: checked against every active automation of the
+      // account (not the replay-filtered list), so a post with a specific
+      // automation stays with it even when a missed comment is replayed.
+      if (
+        automation.options.fallback &&
+        automation.post.type !== "postIds" &&
+        automation.post.type !== "live" &&
+        (isLive ||
+          isPostClaimedBySpecificAutomation(
+            context.automations,
+            automation.id,
+            postId,
+          ))
+      ) {
+        logAutomationSkipped({
+          automationId: automation.id,
+          commentId,
+          postId,
+          workspaceId,
+          reason: "contingency: post has a specific automation",
         })
         collectMiss(automation.id, "postNotMatched")
         continue

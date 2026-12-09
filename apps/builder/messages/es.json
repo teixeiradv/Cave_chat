@@ -6691,7 +6691,10 @@
       "ignoreCommentReplies": "No responder a respuestas de comentarios",
       "ignoreCommentRepliesDescription": "Omite la automatización para comentarios que son respuestas a otros comentarios, no comentarios de primer nivel.",
       "trackUserTags": "Registrar si un usuario etiqueta a otros usuarios",
-      "trackUserTagsDescription": "Cuenta las cuentas etiquetadas en cada comentario y las suma a los totales del contacto en todos los comentarios. Usa '{{total_tagged}}' para todas las cuentas etiquetadas y '{{total_new_tagged}}' para las que nunca han escrito a tu página ni han sido contacto."
+      "trackUserTagsDescription": "Cuenta las cuentas etiquetadas en cada comentario y las suma a los totales del contacto en todos los comentarios. Usa '{{total_tagged}}' para todas las cuentas etiquetadas y '{{total_new_tagged}}' para las que nunca han escrito a tu página ni han sido contacto.",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "hideComments": {
       "all": "Ocultar todos los comentarios",

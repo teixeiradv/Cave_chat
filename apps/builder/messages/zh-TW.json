@@ -6737,7 +6737,10 @@
       "ignoreCommentReplies": "忽略留言底下的回覆",
       "ignoreCommentRepliesDescription": "若留言是對其他留言的回覆，而非頂層留言，則跳過自動化處理。",
       "trackUserTags": "追蹤使用者是否標記了其他使用者",
-      "trackUserTagsDescription": "統計每則留言中被標記的帳號數,並在所有留言中累加到聯絡人的總數。使用 '{{total_tagged}}' 表示所有被標記的帳號,使用 '{{total_new_tagged}}' 表示從未傳訊息給您的粉絲專頁或從未成為聯絡人的帳號。"
+      "trackUserTagsDescription": "統計每則留言中被標記的帳號數,並在所有留言中累加到聯絡人的總數。使用 '{{total_tagged}}' 表示所有被標記的帳號,使用 '{{total_new_tagged}}' 表示從未傳訊息給您的粉絲專頁或從未成為聯絡人的帳號。",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "hideComments": {
       "all": "隱藏所有留言",

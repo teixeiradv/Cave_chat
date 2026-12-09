@@ -27,15 +27,16 @@ export type TriggerTemplate = {
   postMode: "all" | "postIds"
   postIds: string[]
   publicReplies: string[]
+  contingency: boolean
 }
 
 export function toTriggerTemplate(
   automation: Pick<
     IgCommentResource,
-    "includeKeywords" | "post" | "publicReply"
+    "includeKeywords" | "post" | "publicReply" | "options"
   >,
 ): TriggerTemplate {
-  const { includeKeywords, post, publicReply } = automation
+  const { includeKeywords, post, publicReply, options } = automation
   const keywordMode =
     includeKeywords.type === "equal" || includeKeywords.type === "contain"
       ? includeKeywords.type
@@ -48,6 +49,7 @@ export function toTriggerTemplate(
     postMode: post.type === "postIds" ? "postIds" : "all",
     postIds: post.type === "postIds" ? post.value : [],
     publicReplies: replies.length > 0 ? replies : [""],
+    contingency: post.type !== "postIds" && options.fallback === true,
   }
 }
 

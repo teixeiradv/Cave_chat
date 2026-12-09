@@ -17,6 +17,8 @@ export type FlowTrigger = {
   keywordType: string
   keywords: string[]
   publicReplies: number
+  /** DarkChat contingency automation (`options.fallback`). */
+  isContingency: boolean
 }
 
 type FlowTriggersValue = {

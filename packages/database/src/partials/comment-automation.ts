@@ -318,6 +318,16 @@ export const commentOptionsSchema = z.object({
     .describe(
       "Only reply when the comment has a photo attachment; otherwise this automation skips the comment and the next automation is tried. GIFs and stickers do not count. Facebook and Threads only; ignored on Instagram and TikTok. Omitted means off.",
     ),
+  /**
+   * DarkChat contingency. Optional for the same reason as above — absent
+   * reads as off.
+   */
+  fallback: z
+    .boolean()
+    .optional()
+    .describe(
+      "Contingency automation: it covers every feed post and reel, but stays silent on a post that another active automation targets by specific post id (`post.type = postIds`) on the same account — whether or not that automation's keywords match the comment. Pausing or deleting that specific automation hands the post back to the contingency. Not applied to lives. Omitted means off.",
+    ),
 })
 export type CommentOptions = z.infer<typeof commentOptionsSchema>
 

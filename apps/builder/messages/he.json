@@ -4336,7 +4336,10 @@
       "ignoreCommentReplies": "אין להשיב לתשובות לתגובות",
       "ignoreCommentRepliesDescription": "דילוג על האוטומציה בתגובות שהן תשובות לתגובות אחרות ואינן תגובות ברמה העליונה.",
       "trackUserTags": "עקוב אם משתמש מתייג משתמשים אחרים",
-      "trackUserTagsDescription": "סופר את החשבונות שתויגו בכל תגובה ומוסיף אותם לסכומים המצטברים של איש הקשר בכל התגובות. השתמשו ב-'{{total_tagged}}' לכל החשבונות שתויגו וב-'{{total_new_tagged}}' לחשבונות שמעולם לא שלחו הודעה לדף שלכם או היו אנשי קשר."
+      "trackUserTagsDescription": "סופר את החשבונות שתויגו בכל תגובה ומוסיף אותם לסכומים המצטברים של איש הקשר בכל התגובות. השתמשו ב-'{{total_tagged}}' לכל החשבונות שתויגו וב-'{{total_new_tagged}}' לחשבונות שמעולם לא שלחו הודעה לדף שלכם או היו אנשי קשר.",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "hideComments": {
       "all": "הסתרת כל התגובות",

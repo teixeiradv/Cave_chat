@@ -96,3 +96,49 @@ jobs:
         run: |
           echo "Pushed ${IMAGE}:caverna and ${IMAGE}:sha-${{ steps.vars.outputs.short }}" >> "$GITHUB_STEP_SUMMARY"
           echo "Next: Coolify -> CaveChat -> Pull latest and restart" >> "$GITHUB_STEP_SUMMARY"
+
+  # DarkChat worker = v1.21.0 + the fork's own worker changes (e.g. the comment
+  # contingency rule). Coolify's worker uses ghcr.io/teixeiradv/cavechat-worker:caverna
+  # once switched from the upstream chatbotx-worker:1.21.0 image.
+  worker:
+    name: Build and push worker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      WORKER_IMAGE: ghcr.io/teixeiradv/cavechat-worker
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Short SHA
+        id: vars
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./apps/worker/docker/Dockerfile
+          push: true
+          platforms: linux/amd64
+          tags: |
+            ${{ env.WORKER_IMAGE }}:caverna
+            ${{ env.WORKER_IMAGE }}:sha-${{ steps.vars.outputs.short }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha,scope=cavechat-worker
+          cache-to: type=gha,scope=cavechat-worker,mode=min

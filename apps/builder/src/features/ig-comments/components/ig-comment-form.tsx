@@ -469,6 +469,16 @@ export function IgCommentForm({
                 name="options.trackUserTags"
                 required
               />
+              {postType === "postIds" || postType === "live" ? null : (
+                <SwitchField
+                  description={t(
+                    "instagramCommentAutomation.options.fallbackDescription",
+                  )}
+                  descriptionType="tooltip"
+                  label={t("instagramCommentAutomation.options.fallback")}
+                  name="options.fallback"
+                />
+              )}
             </div>
           </CardContent>
         </Card>

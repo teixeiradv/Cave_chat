@@ -7425,7 +7425,10 @@
       "ignoreCommentReplies": "Şərhlərə verilən cavabları cavablama",
       "ignoreCommentRepliesDescription": "Əsas şərhlərə deyil, digər şərhlərə cavab olan şərhlərə avtomatlaşdırmanı tətbiq etməyin.",
       "trackUserTags": "İstifadəçinin digər istifadəçiləri etiketləməsini izlə",
-      "trackUserTagsDescription": "Neçə istifadəçinin etiketləndiyini öyrənmək üçün '{{total_tagged}}' dəyişənindən istifadə edin. Kontakt siyahısında olmayan neçə şəxsin etiketləndiyini öyrənmək üçün '{{total_new_tagged}}' dəyişənindən istifadə edin."
+      "trackUserTagsDescription": "Neçə istifadəçinin etiketləndiyini öyrənmək üçün '{{total_tagged}}' dəyişənindən istifadə edin. Kontakt siyahısında olmayan neçə şəxsin etiketləndiyini öyrənmək üçün '{{total_new_tagged}}' dəyişənindən istifadə edin.",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "hideComments": {
       "all": "Bütün şərhləri gizlət",

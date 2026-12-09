@@ -105,6 +105,8 @@ type WizardState = {
   postMode: PostMode
   postIds: string[]
   publicReplies: string[]
+  /** DarkChat contingency (`options.fallback`); only with "Qualquer post". */
+  contingency: boolean
 }
 
 const newWizard = (kinds: ("feed" | "live")[]): WizardState => ({
@@ -115,6 +117,7 @@ const newWizard = (kinds: ("feed" | "live")[]): WizardState => ({
   postMode: "all",
   postIds: [],
   publicReplies: [""],
+  contingency: false,
 })
 
 function postFor(
@@ -178,6 +181,7 @@ function buildRequest(props: {
       replyToUsersWhoCommentedOnOtherPosts: true,
       ignoreCommentReplies: !isLive,
       trackUserTags: false,
+      fallback: !isLive && wizard.postMode === "all" && wizard.contingency,
     },
     hideComments: {
       all: false,
@@ -529,6 +533,16 @@ export function GaioTriggerPicker({
                         round
                       />
                     </div>
+                    {wizard.postMode === "all" ? (
+                      <OptionRow
+                        checked={wizard.contingency}
+                        description="Fica calada nos posts que já têm uma automação de post específico ativa. Se ela for pausada ou excluída, a contingência volta a responder no post."
+                        label="Usar como contingência"
+                        onClick={() =>
+                          patch({ contingency: !wizard.contingency })
+                        }
+                      />
+                    ) : null}
                     {wizard.postMode === "postIds" ? (
                       <IgCommentPostsStoreProvider
                         variant={variant}

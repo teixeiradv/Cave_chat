@@ -64,6 +64,29 @@ export function matchPost(
   return post.value.some((v) => v === postId || normalizePostId(v) === target)
 }
 
+/**
+ * DarkChat contingency: a `fallback` automation steps aside on a post that
+ * another active automation of the same run targets by specific post id.
+ * Keywords are not considered — a post with a specific automation "has an
+ * owner". `automations` must be the account's active automations, so a paused
+ * or deleted specific automation hands the post back.
+ */
+export function isPostClaimedBySpecificAutomation(
+  automations: ReadonlyArray<{
+    id: string
+    post: CommentPost
+  }>,
+  fallbackAutomationId: string,
+  postId: string,
+): boolean {
+  return automations.some(
+    (other) =>
+      other.id !== fallbackAutomationId &&
+      other.post.type === "postIds" &&
+      matchPost(other.post, postId, false),
+  )
+}
+
 export function matchKeywords(
   includeKeywords: CommentIncludeKeywords,
   excludeKeywords: string[],

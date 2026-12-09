@@ -4669,7 +4669,10 @@
       "replyToNewContactsOnly": "Svara endast nya kontakter",
       "replyToNewContactsOnlyDescription": "Svara automatiskt endast personer som aldrig tidigare har varit en kontakt i din arbetsyta.",
       "replyToUsersWhoCommentedOnOtherPosts": "Svara användare som har kommenterat andra inlägg",
-      "replyToUsersWhoCommentedOnOtherPostsDescription": "Fortsätt svara användare som redan har kommenterat dina andra inlägg."
+      "replyToUsersWhoCommentedOnOtherPostsDescription": "Fortsätt svara användare som redan har kommenterat dina andra inlägg.",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "postIdPlaceholder": "Ange ett inläggs-ID per rad...",
     "postIdTab": "Inläggs-ID",

@@ -59,6 +59,11 @@ async function loadFlowTriggers(
           keywordType: keywords?.type ?? "all",
           keywords: keywords?.value ?? [],
           publicReplies,
+          isContingency:
+            post?.type !== "postIds" &&
+            post?.type !== "live" &&
+            (automation.options as { fallback?: boolean } | null)?.fallback ===
+              true,
         }
       })
   } catch {

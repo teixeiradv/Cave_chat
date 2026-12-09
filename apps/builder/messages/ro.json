@@ -6843,7 +6843,10 @@
       "replyToNewContactsOnly": "Răspunde doar contactelor noi",
       "replyToNewContactsOnlyDescription": "Răspunde automat doar persoanelor care nu au fost niciodată contact în spațiul tău de lucru.",
       "replyToUsersWhoCommentedOnOtherPosts": "Răspunde utilizatorilor care au comentat la alte postări",
-      "replyToUsersWhoCommentedOnOtherPostsDescription": "Continuă să răspunzi utilizatorilor care au comentat deja la alte postări ale tale."
+      "replyToUsersWhoCommentedOnOtherPostsDescription": "Continuă să răspunzi utilizatorilor care au comentat deja la alte postări ale tale.",
+      "fallback": "Contingency",
+      "fallbackDescription": "Covers every post and reel, but stays silent on a post that already has another active automation for that specific post. If that automation is paused or deleted, the contingency answers on the post again. Does not apply to lives.",
+      "fallbackBadge": "Contingency"
     },
     "postIdPlaceholder": "Introdu ID-urile postărilor, câte unul pe linie...",
     "postIdTab": "ID postare",

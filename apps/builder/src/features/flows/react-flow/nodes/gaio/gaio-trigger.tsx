@@ -115,8 +115,15 @@ export const GaioTriggerCard = () => {
               >
                 <MessageCircleIcon className="size-4 shrink-0 text-muted-foreground" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate font-medium">
-                    {postLabel(trigger)}
+                  <span className="flex items-center gap-1.5">
+                    <span className="truncate font-medium">
+                      {postLabel(trigger)}
+                    </span>
+                    {trigger.isContingency ? (
+                      <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 font-medium text-[10px] text-amber-600 dark:text-amber-400">
+                        Contingência
+                      </span>
+                    ) : null}
                   </span>
                   <span className="truncate text-muted-foreground text-xs">
                     {keywordLabel(trigger)}
