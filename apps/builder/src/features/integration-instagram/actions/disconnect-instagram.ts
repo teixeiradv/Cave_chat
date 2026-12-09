@@ -62,7 +62,13 @@ export const disconnectInstagram = async (ctx: {
       ? isRevokedTokenErrorFacebook(error)
       : isRevokedTokenError(error)
 
-    if (!isRevoked) {
+    // DarkChat: a channel connected through a Meta app that was later deleted
+    // can never call the Graph API again ((#190) "Application has been
+    // deleted"), so it must still be removable locally.
+    const isDeletedApp =
+      error instanceof Error && /application has been deleted/i.test(error.message)
+
+    if (!(isRevoked || isDeletedApp)) {
       throw error
     }
   }
