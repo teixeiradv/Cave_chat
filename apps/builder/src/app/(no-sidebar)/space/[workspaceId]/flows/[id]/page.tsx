@@ -46,10 +46,14 @@ async function loadFlowTriggers(
           value?: string[]
         }
         const publicReply = automation.publicReply as ReplyLike
-        const publicReplies =
+        const publicReplyTexts =
           publicReply?.type === "text"
-            ? (publicReply.values?.length ?? (publicReply.value ? 1 : 0))
-            : 0
+            ? (
+                publicReply.values?.map((item) => item.value ?? "") ??
+                (publicReply.value ? [publicReply.value] : [])
+              ).filter((text) => text.trim().length > 0)
+            : []
+        const publicReplies = publicReplyTexts.length
         return {
           id: String(automation.id),
           name: String(automation.name ?? ""),
@@ -59,6 +63,9 @@ async function loadFlowTriggers(
           keywordType: keywords?.type ?? "all",
           keywords: keywords?.value ?? [],
           publicReplies,
+          publicReplyTexts,
+          postIds: post?.value ?? [],
+          options: (automation.options ?? {}) as Record<string, unknown>,
           isContingency:
             post?.type !== "postIds" &&
             post?.type !== "live" &&

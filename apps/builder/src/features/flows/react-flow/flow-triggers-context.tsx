@@ -17,6 +17,12 @@ export type FlowTrigger = {
   keywordType: string
   keywords: string[]
   publicReplies: number
+  /** The public reply texts, for editing the trigger in the wizard. */
+  publicReplyTexts: string[]
+  /** `post.value` (post ids when `postType` is `postIds`). */
+  postIds: string[]
+  /** The automation's full `options`, kept as-is when the wizard saves. */
+  options: Record<string, unknown>
   /** DarkChat contingency automation (`options.fallback`). */
   isContingency: boolean
 }

@@ -24,14 +24,19 @@ import {
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useAction } from "next-safe-action/hooks"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { createIgCommentAction } from "@/features/ig-comments/actions/create-ig-comment.action"
+import { updateIgCommentAction } from "@/features/ig-comments/actions/update-ig-comment.action"
 import { SelectInstagramPostsDialog } from "@/features/ig-comments/components/select-instagram-posts-dialog"
 import { IgCommentPostsStoreProvider } from "@/features/ig-comments/provider/ig-comment-posts-store-context"
-import type { CreateIgCommentRequest } from "@/features/ig-comments/schema/action"
+import type {
+  CreateIgCommentRequest,
+  UpdateIgCommentRequest,
+} from "@/features/ig-comments/schema/action"
 import { useOnlyConnectedInstagramVariant } from "@/features/shared/comment-automation/automation-account-field"
 import { AI_MODERATION_DEFAULTS } from "@/features/shared/comment-automation/lib/ai-moderation-defaults"
+import type { FlowTrigger } from "../../flow-triggers-context"
 import {
   SavedRepliesPicker,
   TriggerTemplatePicker,
@@ -107,6 +112,48 @@ type WizardState = {
   publicReplies: string[]
   /** DarkChat contingency (`options.fallback`); only with "Qualquer post". */
   contingency: boolean
+  /** Set when the wizard edits an existing trigger instead of creating one. */
+  editing?: {
+    id: string
+    /** Kept when "Qualquer post" stays picked (e.g. Reels-only, ads). */
+    originalPostType: string
+    /** Saved back as-is, with only `fallback` changed. */
+    options: Record<string, unknown>
+  }
+}
+
+/** Post types the wizard shows as "Qualquer post" and keeps on save. */
+const ANY_POST_TYPES = new Set(["all", "published", "reels", "ads"])
+
+/** Keyword types the wizard can edit; "mentions" needs the full form. */
+export const isTriggerEditableInWizard = (trigger: FlowTrigger) =>
+  trigger.keywordType !== "mentions" &&
+  (trigger.postType === "postIds" ||
+    trigger.postType === "live" ||
+    ANY_POST_TYPES.has(trigger.postType))
+
+const wizardFromTrigger = (trigger: FlowTrigger): WizardState => {
+  const isLive = trigger.postType === "live"
+  const keywordMode: KeywordMode =
+    trigger.keywordType === "equal" || trigger.keywordType === "contain"
+      ? trigger.keywordType
+      : "all"
+  return {
+    kinds: [isLive ? "live" : "feed"],
+    step: 1,
+    keywordMode,
+    keywords: keywordMode === "all" ? [] : trigger.keywords,
+    postMode: trigger.postType === "postIds" ? "postIds" : "all",
+    postIds: trigger.postType === "postIds" ? trigger.postIds : [],
+    publicReplies:
+      trigger.publicReplyTexts.length > 0 ? trigger.publicReplyTexts : [""],
+    contingency: trigger.isContingency,
+    editing: {
+      id: trigger.id,
+      originalPostType: trigger.postType,
+      options: trigger.options,
+    },
+  }
 }
 
 const newWizard = (kinds: ("feed" | "live")[]): WizardState => ({
@@ -130,7 +177,56 @@ function postFor(
   if (wizard.postMode === "postIds") {
     return { type: "postIds", value: wizard.postIds }
   }
+  const original = wizard.editing?.originalPostType
+  if (original && ANY_POST_TYPES.has(original)) {
+    return {
+      type: original as "all" | "published" | "reels" | "ads",
+      value: [],
+    }
+  }
   return { type: "all", value: [] }
+}
+
+const publicReplyFor = (
+  isLive: boolean,
+  wizard: WizardState,
+): CreateIgCommentRequest["publicReply"] => {
+  const replies = wizard.publicReplies
+    .map((value) => value.trim())
+    .filter(Boolean)
+  // Meta's Live API is private-reply-only.
+  return !isLive && replies.length > 0
+    ? {
+        type: "text",
+        value: replies[0] ?? null,
+        values: replies.map((value) => ({ value })),
+      }
+    : { type: "none", value: null, values: [{ value: "" }] }
+}
+
+const keywordsFor = (
+  wizard: WizardState,
+): CreateIgCommentRequest["includeKeywords"] =>
+  wizard.keywordMode === "all" || wizard.keywords.length === 0
+    ? { type: "all", value: [] }
+    : { type: wizard.keywordMode, value: wizard.keywords }
+
+/** Only the fields the wizard owns; everything else stays as saved. */
+function buildUpdate(wizard: WizardState): UpdateIgCommentRequest {
+  const isLive = wizard.kinds.includes("live")
+  const post = postFor(isLive, wizard)
+  const saved = (wizard.editing?.options ?? {}) as NonNullable<
+    UpdateIgCommentRequest["options"]
+  >
+  return {
+    post,
+    includeKeywords: keywordsFor(wizard),
+    publicReply: publicReplyFor(isLive, wizard),
+    options: {
+      ...saved,
+      fallback: !isLive && post.type !== "postIds" && wizard.contingency,
+    },
+  }
 }
 
 const STEP_TITLES = [
@@ -148,9 +244,6 @@ function buildRequest(props: {
 }): CreateIgCommentRequest {
   const { wizard, kind, variant, flowId, name } = props
   const isLive = kind === "live"
-  const replies = wizard.publicReplies
-    .map((value) => value.trim())
-    .filter(Boolean)
   return {
     name,
     type: variant,
@@ -159,19 +252,8 @@ function buildRequest(props: {
     folderId: undefined,
     post: postFor(isLive, wizard),
     privateReply: { type: "flow", value: flowId },
-    // Meta's Live API is private-reply-only.
-    publicReply:
-      !isLive && replies.length > 0
-        ? {
-            type: "text",
-            value: replies[0] ?? null,
-            values: replies.map((value) => ({ value })),
-          }
-        : { type: "none", value: null, values: [{ value: "" }] },
-    includeKeywords:
-      wizard.keywordMode === "all" || wizard.keywords.length === 0
-        ? { type: "all", value: [] }
-        : { type: wizard.keywordMode, value: wizard.keywords },
+    publicReply: publicReplyFor(isLive, wizard),
+    includeKeywords: keywordsFor(wizard),
     excludeKeywords: [],
     excludeKeywordsType: "contain",
     options: {
@@ -245,12 +327,17 @@ export function GaioTriggerPicker({
   workspaceId,
   flowId,
   flowName,
+  editTrigger,
+  onEditClose,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   workspaceId: string
   flowId: string
   flowName: string
+  /** Opens the wizard on this existing trigger (edit mode). */
+  editTrigger?: FlowTrigger | null
+  onEditClose?: () => void
 }) {
   const router = useRouter()
   const onlyConnected = useOnlyConnectedInstagramVariant()
@@ -259,9 +346,22 @@ export function GaioTriggerPicker({
   const [wizard, setWizard] = useState<WizardState | null>(null)
   const [keywordDraft, setKeywordDraft] = useState("")
   const [postsOpen, setPostsOpen] = useState(false)
-  const { executeAsync, isPending } = useAction(
+  const { executeAsync, isPending: isCreating } = useAction(
     createIgCommentAction.bind(null, workspaceId),
   )
+  const [isUpdating, setIsUpdating] = useState(false)
+  const isPending = isCreating || isUpdating
+
+  useEffect(() => {
+    if (editTrigger) {
+      setWizard(wizardFromTrigger(editTrigger))
+    }
+  }, [editTrigger])
+
+  const closeWizard = () => {
+    setWizard(null)
+    onEditClose?.()
+  }
 
   const base = `/space/${workspaceId}`
   const toggle = (kind: TriggerKind) =>
@@ -322,6 +422,29 @@ export function GaioTriggerPicker({
       return
     }
     const final = { ...wizard, ...override }
+    if (final.editing) {
+      setIsUpdating(true)
+      try {
+        const result = await updateIgCommentAction.bind(
+          null,
+          workspaceId,
+          final.editing.id,
+        )(buildUpdate(final))
+        if (result?.serverError || result?.validationErrors) {
+          toast.error(
+            result.serverError ??
+              "Não foi possível salvar o gatilho. Revise os campos.",
+          )
+          return
+        }
+      } finally {
+        setIsUpdating(false)
+      }
+      toast.success("Gatilho atualizado")
+      closeWizard()
+      router.refresh()
+      return
+    }
     for (const kind of final.kinds) {
       const label = kind === "live" ? "Live" : "Feed/Reels"
       const result = await executeAsync(
@@ -344,7 +467,7 @@ export function GaioTriggerPicker({
     toast.success(
       final.kinds.length > 1 ? "Gatilhos adicionados" : "Gatilho adicionado",
     )
-    setWizard(null)
+    closeWizard()
     router.refresh()
   }
 
@@ -388,7 +511,7 @@ export function GaioTriggerPicker({
       </Dialog>
 
       <Sheet
-        onOpenChange={(next) => (next ? null : setWizard(null))}
+        onOpenChange={(next) => (next ? null : closeWizard())}
         open={wizard !== null}
       >
         <SheetContent
@@ -398,7 +521,10 @@ export function GaioTriggerPicker({
           {wizard ? (
             <>
               <SheetHeader className="border-b">
-                <SheetTitle>{STEP_TITLES[wizard.step - 1]}</SheetTitle>
+                <SheetTitle>
+                  {wizard.editing ? "Editar gatilho · " : ""}
+                  {STEP_TITLES[wizard.step - 1]}
+                </SheetTitle>
               </SheetHeader>
 
               <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
@@ -426,10 +552,22 @@ export function GaioTriggerPicker({
 
                 {wizard.step === 1 ? (
                   <>
-                    <TriggerTemplatePicker
-                      onApply={(template) => patch(template)}
-                      workspaceId={workspaceId}
-                    />
+                    {wizard.editing ? (
+                      <a
+                        className="text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
+                        href={`${base}/ig-comments/${wizard.editing.id}`}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        Configurações avançadas (horários, ocultar comentários,
+                        atraso…)
+                      </a>
+                    ) : (
+                      <TriggerTemplatePicker
+                        onApply={(template) => patch(template)}
+                        workspaceId={workspaceId}
+                      />
+                    )}
                     <div>
                       <p className="font-semibold">
                         Quais palavras ou frases ativam a automação?

@@ -11,7 +11,10 @@ import Link from "next/link"
 import { useState } from "react"
 import { useInboxListState } from "@/features/inboxes/provider/inbox-hook"
 import { type FlowTrigger, useFlowTriggers } from "../../flow-triggers-context"
-import { GaioTriggerPicker } from "./gaio-trigger-wizard"
+import {
+  GaioTriggerPicker,
+  isTriggerEditableInWizard,
+} from "./gaio-trigger-wizard"
 import { InstagramBadge } from "./gaio-ui"
 
 const postLabel = (trigger: FlowTrigger) => {
@@ -55,6 +58,7 @@ export const GaioTriggerCard = () => {
   const value = useFlowTriggers()
   const { inboxes, status } = useInboxListState()
   const [connectionDialogOpen, setConnectionDialogOpen] = useState(false)
+  const [editing, setEditing] = useState<FlowTrigger | null>(null)
   if (!value) {
     return null
   }
@@ -105,49 +109,70 @@ export const GaioTriggerCard = () => {
               Nenhum gatilho aponta para esta automação ainda.
             </p>
           ) : (
-            triggers.map((trigger) => (
-              <Link
-                className="flex items-center gap-2 rounded-lg bg-muted px-3 py-2.5 text-sm transition hover:bg-accent"
-                href={`${base}/ig-comments/${trigger.id}`}
-                key={trigger.id}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <MessageCircleIcon className="size-4 shrink-0 text-muted-foreground" />
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="flex items-center gap-1.5">
-                    <span className="truncate font-medium">
-                      {postLabel(trigger)}
+            triggers.map((trigger) => {
+              const content = (
+                <>
+                  <MessageCircleIcon className="size-4 shrink-0 text-muted-foreground" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="flex items-center gap-1.5">
+                      <span className="truncate font-medium">
+                        {postLabel(trigger)}
+                      </span>
+                      {trigger.isContingency ? (
+                        <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 font-medium text-[10px] text-amber-600 dark:text-amber-400">
+                          Contingência
+                        </span>
+                      ) : null}
                     </span>
-                    {trigger.isContingency ? (
-                      <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 font-medium text-[10px] text-amber-600 dark:text-amber-400">
-                        Contingência
+                    <span className="truncate text-muted-foreground text-xs">
+                      {keywordLabel(trigger)}
+                    </span>
+                    {trigger.publicReplies > 0 ? (
+                      <span className="truncate text-muted-foreground text-xs">
+                        Responde no comentário ({trigger.publicReplies}{" "}
+                        {trigger.publicReplies === 1 ? "resposta" : "respostas"}
+                        )
                       </span>
                     ) : null}
                   </span>
-                  <span className="truncate text-muted-foreground text-xs">
-                    {keywordLabel(trigger)}
+                  <span
+                    className={cn(
+                      "shrink-0 rounded-full px-1.5 py-0.5 font-medium text-[10px]",
+                      trigger.isActive
+                        ? "bg-green-500/15 text-green-600 dark:text-green-400"
+                        : "bg-muted-foreground/15 text-muted-foreground",
+                    )}
+                  >
+                    {trigger.isActive ? "Ativo" : "Pausado"}
                   </span>
-                  {trigger.publicReplies > 0 ? (
-                    <span className="truncate text-muted-foreground text-xs">
-                      Responde no comentário ({trigger.publicReplies}{" "}
-                      {trigger.publicReplies === 1 ? "resposta" : "respostas"})
-                    </span>
-                  ) : null}
-                </span>
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full px-1.5 py-0.5 font-medium text-[10px]",
-                    trigger.isActive
-                      ? "bg-green-500/15 text-green-600 dark:text-green-400"
-                      : "bg-muted-foreground/15 text-muted-foreground",
-                  )}
+                  <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+                </>
+              )
+              const rowClass =
+                "flex w-full items-center gap-2 rounded-lg bg-muted px-3 py-2.5 text-start text-sm transition hover:bg-accent"
+              // Same wizard as "Adicionar gatilho", prefilled; types it cannot
+              // show (comments that tag people) keep the full form.
+              return isTriggerEditableInWizard(trigger) ? (
+                <button
+                  className={rowClass}
+                  key={trigger.id}
+                  onClick={() => setEditing(trigger)}
+                  type="button"
                 >
-                  {trigger.isActive ? "Ativo" : "Pausado"}
-                </span>
-                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
-              </Link>
-            ))
+                  {content}
+                </button>
+              ) : (
+                <Link
+                  className={rowClass}
+                  href={`${base}/ig-comments/${trigger.id}`}
+                  key={trigger.id}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {content}
+                </Link>
+              )
+            })
           )}
           <div className="mt-1 flex flex-col gap-1.5">
             <button
@@ -177,8 +202,10 @@ export const GaioTriggerCard = () => {
       <div className="pointer-events-none absolute top-6 left-full h-0.5 w-[72px] bg-muted-foreground/50" />
       {/* DarkChat: Gaio's "O que inicia essa automação?" + 3-step wizard. */}
       <GaioTriggerPicker
+        editTrigger={editing}
         flowId={flowId}
         flowName={flowName}
+        onEditClose={() => setEditing(null)}
         onOpenChange={setConnectionDialogOpen}
         open={connectionDialogOpen}
         workspaceId={workspaceId}
