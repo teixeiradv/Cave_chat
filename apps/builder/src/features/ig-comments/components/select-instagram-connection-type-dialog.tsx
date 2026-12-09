@@ -8,6 +8,7 @@ import {
 } from "@chatbotx.io/ui/components/ui/dialog"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
+import { useOnlyConnectedInstagramVariant } from "@/features/shared/comment-automation/automation-account-field"
 import {
   AutomationTypeCard,
   AutomationTypeCardGrid,
@@ -36,7 +37,10 @@ export function SelectInstagramConnectionTypeDialog({
   createQuery?: string
 }) {
   const t = useTranslations()
-  const [variant, setVariant] = useState<IgCommentVariant | null>(null)
+  const [chosenVariant, setVariant] = useState<IgCommentVariant | null>(null)
+  // DarkChat: skip the connection-type step when only one type is connected.
+  const onlyConnectedVariant = useOnlyConnectedInstagramVariant()
+  const variant = chosenVariant ?? onlyConnectedVariant
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {

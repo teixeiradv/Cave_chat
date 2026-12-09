@@ -56,6 +56,32 @@ export function useAutomationAccounts(type: CommentAutomationType) {
   return { accounts: query.data?.accounts ?? [], isLoading: query.isLoading }
 }
 
+/**
+ * DarkChat: which Instagram connection type has an account in this workspace.
+ * When only one has, the "connection type" step is skipped — choosing the
+ * other one used to open a form with no account to pick, so "Create" never
+ * enabled. `null` while loading, or when both (or neither) are connected.
+ */
+export function useOnlyConnectedInstagramVariant():
+  | "instagram"
+  | "instagramFacebook"
+  | null {
+  const direct = useAutomationAccounts("instagram")
+  const viaFacebook = useAutomationAccounts("instagramFacebook")
+  if (direct.isLoading || viaFacebook.isLoading) {
+    return null
+  }
+  const hasDirect = direct.accounts.length > 0
+  const hasFacebook = viaFacebook.accounts.length > 0
+  if (hasDirect && !hasFacebook) {
+    return "instagram"
+  }
+  if (hasFacebook && !hasDirect) {
+    return "instagramFacebook"
+  }
+  return null
+}
+
 /** See `isAccountChoiceMissing`. */
 export function useAccountChoiceMissing(type: CommentAutomationType): boolean {
   const { control } = useFormContext<AccountScopedFormValues>()

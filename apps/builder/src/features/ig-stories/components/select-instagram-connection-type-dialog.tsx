@@ -9,6 +9,7 @@ import {
 } from "@chatbotx.io/ui/components/ui/dialog"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
+import { useOnlyConnectedInstagramVariant } from "@/features/shared/comment-automation/automation-account-field"
 
 function InstagramIcon() {
   return (
@@ -69,6 +70,11 @@ export function SelectInstagramConnectionTypeDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const t = useTranslations()
+  // DarkChat: hide the connection type that has no account — its form has
+  // nothing to pick, so "Create" never enables.
+  const onlyConnectedVariant = useOnlyConnectedInstagramVariant()
+  const showDirect = onlyConnectedVariant !== "instagramFacebook"
+  const showFacebook = onlyConnectedVariant !== "instagram"
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
@@ -78,50 +84,58 @@ export function SelectInstagramConnectionTypeDialog({
             {t("instagramStoryAutomation.connectionType.title")}
           </DialogTitle>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
-            <InstagramIcon />
-            <h3 className="font-semibold">
-              {t("instagramStoryAutomation.connectionType.instagramTitle")}
-            </h3>
-            <p className="flex-1 text-muted-foreground text-sm">
-              {t(
-                "instagramStoryAutomation.connectionType.instagramDescription",
-              )}
-            </p>
-            <Link
-              className={buttonVariants({
-                variant: "secondary",
-                className: "w-full",
-              })}
-              href={`/space/${workspaceId}/ig-stories/create?variant=instagram`}
-            >
-              {t("actions.continue")}
-            </Link>
-          </div>
+        <div
+          className={
+            showDirect && showFacebook ? "grid grid-cols-2 gap-4" : "grid gap-4"
+          }
+        >
+          {showDirect && (
+            <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
+              <InstagramIcon />
+              <h3 className="font-semibold">
+                {t("instagramStoryAutomation.connectionType.instagramTitle")}
+              </h3>
+              <p className="flex-1 text-muted-foreground text-sm">
+                {t(
+                  "instagramStoryAutomation.connectionType.instagramDescription",
+                )}
+              </p>
+              <Link
+                className={buttonVariants({
+                  variant: "secondary",
+                  className: "w-full",
+                })}
+                href={`/space/${workspaceId}/ig-stories/create?variant=instagram`}
+              >
+                {t("actions.continue")}
+              </Link>
+            </div>
+          )}
 
-          <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
-            <FacebookIcon />
-            <h3 className="font-semibold">
-              {t(
-                "instagramStoryAutomation.connectionType.instagramFacebookTitle",
-              )}
-            </h3>
-            <p className="flex-1 text-muted-foreground text-sm">
-              {t(
-                "instagramStoryAutomation.connectionType.instagramFacebookDescription",
-              )}
-            </p>
-            <Link
-              className={buttonVariants({
-                variant: "secondary",
-                className: "w-full",
-              })}
-              href={`/space/${workspaceId}/ig-stories/create?variant=instagramFacebook`}
-            >
-              {t("actions.continue")}
-            </Link>
-          </div>
+          {showFacebook && (
+            <div className="flex flex-col items-center gap-3 rounded-lg border p-6 text-center">
+              <FacebookIcon />
+              <h3 className="font-semibold">
+                {t(
+                  "instagramStoryAutomation.connectionType.instagramFacebookTitle",
+                )}
+              </h3>
+              <p className="flex-1 text-muted-foreground text-sm">
+                {t(
+                  "instagramStoryAutomation.connectionType.instagramFacebookDescription",
+                )}
+              </p>
+              <Link
+                className={buttonVariants({
+                  variant: "secondary",
+                  className: "w-full",
+                })}
+                href={`/space/${workspaceId}/ig-stories/create?variant=instagramFacebook`}
+              >
+                {t("actions.continue")}
+              </Link>
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>
