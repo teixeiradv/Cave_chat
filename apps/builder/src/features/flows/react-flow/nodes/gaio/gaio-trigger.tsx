@@ -9,9 +9,9 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
-import { SelectInstagramConnectionTypeDialog } from "@/features/ig-comments/components/select-instagram-connection-type-dialog"
 import { useInboxListState } from "@/features/inboxes/provider/inbox-hook"
 import { type FlowTrigger, useFlowTriggers } from "../../flow-triggers-context"
+import { GaioTriggerPicker } from "./gaio-trigger-wizard"
 import { InstagramBadge } from "./gaio-ui"
 
 const postLabel = (trigger: FlowTrigger) => {
@@ -61,11 +61,6 @@ export const GaioTriggerCard = () => {
   const { workspaceId, flowId, flowName, triggers } = value
   const base = `/space/${workspaceId}`
   const hasInstagram = inboxes.some((inbox) => inbox.channel === "instagram")
-  const createQuery = new URLSearchParams({
-    flowId,
-    name: `Gatilho: ${flowName}`.slice(0, 255),
-    returnTo: `${base}/flows/${flowId}`,
-  }).toString()
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: only stops the click from selecting the start block
@@ -173,8 +168,10 @@ export const GaioTriggerCard = () => {
       </div>
       {/* Connector to the start block, like Gaio's first edge. */}
       <div className="pointer-events-none absolute top-6 left-full h-0.5 w-[72px] bg-muted-foreground/50" />
-      <SelectInstagramConnectionTypeDialog
-        createQuery={createQuery}
+      {/* DarkChat: Gaio's "O que inicia essa automação?" + 3-step wizard. */}
+      <GaioTriggerPicker
+        flowId={flowId}
+        flowName={flowName}
         onOpenChange={setConnectionDialogOpen}
         open={connectionDialogOpen}
         workspaceId={workspaceId}
