@@ -16,7 +16,7 @@ type BrandIconProps = {
   className?: string
 }
 
-export const BrandIcon = ({ alt = "CaveChat", className }: BrandIconProps) => {
+export const BrandIcon = ({ alt = "DarkChat", className }: BrandIconProps) => {
   const currentTheme = useCurrentTheme()
   const [mounted, setMounted] = useState(false)
   const { logoLightUrl, logoDarkUrl, faviconUrl } = useTenantSettings()

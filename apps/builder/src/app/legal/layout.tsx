@@ -5,7 +5,7 @@ import { BrandLogo } from "@/components/brand-logo"
 /**
  * Public legal pages (privacy policy, terms and data deletion). Meta requires
  * these URLs in the app settings before Instagram / Messenger / WhatsApp can
- * go live, so they live on the CaveChat domain and need no sign-in
+ * go live, so they live on the DarkChat domain and need no sign-in
  * (`/legal` is in `PUBLIC_ROUTES`).
  */
 export default function LegalLayout({ children }: { children: ReactNode }) {
@@ -13,7 +13,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
     <div className="min-h-svh bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto flex h-16 max-w-3xl items-center px-4 sm:px-6">
-          <Link aria-label="CaveChat" href="/">
+          <Link aria-label="DarkChat" href="/">
             <BrandLogo size="sm" />
           </Link>
         </div>

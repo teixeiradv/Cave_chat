@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { LEGAL_CONTACT_EMAIL, LEGAL_UPDATED_AT } from "../contact"
 
-export const metadata: Metadata = { title: "Termos de uso · CaveChat" }
+export const metadata: Metadata = { title: "Termos de uso · DarkChat" }
 
 export default function TermsPage() {
   return (
@@ -9,7 +9,7 @@ export default function TermsPage() {
       <h1>Termos de uso</h1>
       <p>Última atualização: {LEGAL_UPDATED_AT}</p>
       <p>
-        Ao usar o CaveChat você concorda com estes termos. O CaveChat permite
+        Ao usar o DarkChat você concorda com estes termos. O DarkChat permite
         conectar contas do Instagram, Facebook Messenger, WhatsApp e outros
         canais para criar automações de mensagens e atender pessoas.
       </p>
@@ -25,7 +25,7 @@ export default function TermsPage() {
           Política de Mensagens do WhatsApp Business e similares).
         </li>
         <li>
-          Não use o CaveChat para spam, golpes, conteúdo ilegal ou mensagens
+          Não use o DarkChat para spam, golpes, conteúdo ilegal ou mensagens
           que as pessoas não pediram.
         </li>
       </ul>

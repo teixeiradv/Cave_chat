@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { LEGAL_CONTACT_EMAIL, LEGAL_UPDATED_AT } from "../contact"
 
-export const metadata: Metadata = { title: "Política de privacidade · CaveChat" }
+export const metadata: Metadata = { title: "Política de privacidade · DarkChat" }
 
 export default function PrivacyPolicyPage() {
   return (
@@ -9,7 +9,7 @@ export default function PrivacyPolicyPage() {
       <h1>Política de privacidade</h1>
       <p>Última atualização: {LEGAL_UPDATED_AT}</p>
       <p>
-        O CaveChat é uma plataforma de automação de mensagens e atendimento
+        O DarkChat é uma plataforma de automação de mensagens e atendimento
         usada por criadores e empresas para responder pessoas no Instagram,
         Facebook Messenger, WhatsApp e outros canais. Esta política explica
         quais dados tratamos, para quê e quais são os seus direitos, conforme a
@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
       <h2>Dados que tratamos</h2>
       <ul>
         <li>
-          Dados da conta de quem usa o CaveChat: nome, e-mail e dados de
+          Dados da conta de quem usa o DarkChat: nome, e-mail e dados de
           acesso.
         </li>
         <li>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
       <h2>Por quanto tempo guardamos</h2>
       <p>
         Os dados ficam guardados enquanto a conta conectada estiver ativa no
-        CaveChat. Ao desconectar um canal ou excluir a conta, os dados ligados a
+        DarkChat. Ao desconectar um canal ou excluir a conta, os dados ligados a
         ele são apagados.
       </p>
 

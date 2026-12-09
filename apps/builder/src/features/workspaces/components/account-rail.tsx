@@ -85,7 +85,7 @@ export const AccountRail = async ({
     // to `max-h`.
     <aside className="flex w-full shrink-0 flex-col rounded-xl border bg-card md:sticky md:top-8 md:h-[calc(100vh-4rem)] md:w-72">
       <Link
-        aria-label="CaveChat"
+        aria-label="DarkChat"
         className="flex h-14 shrink-0 items-center border-b px-6"
         href="/"
       >

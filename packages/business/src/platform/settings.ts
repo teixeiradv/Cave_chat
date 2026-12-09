@@ -48,7 +48,7 @@ const buildDefaults = (helpItems: TenantHelpItemModel[]): TenantSettings => {
     appUrl: derived.appUrl,
     publicRealtimeUrl: derived.publicRealtimeUrl,
     storageUrl: derived.storageUrl,
-    name: "CaveChat",
+    name: "DarkChat",
     logoLightUrl: `${derived.appUrl}/brand/v2/mark-512.png`,
     logoDarkUrl: `${derived.appUrl}/brand/v2/mark-512.png`,
     faviconUrl: `${derived.appUrl}/brand/v2/favicon-96.png`,

@@ -24,12 +24,12 @@ const SIZES = {
 /**
  * CaveChat logo: the mark as a sharp PNG plus the wordmark as live text in the
  * interface font, so it stays crisp at any size and always matches the UI.
- * "Cave" follows the theme foreground; "Chat" is the brand red.
+ * "Dark" follows the theme foreground; "Chat" is the brand red.
  */
 export const BrandLogo = ({
   size = "sm",
   className,
-  alt = "CaveChat",
+  alt = "DarkChat",
 }: BrandLogoProps) => {
   const s = SIZES[size]
   return (
@@ -54,7 +54,7 @@ export const BrandLogo = ({
         )}
         role="img"
       >
-        <span className="text-foreground">Cave</span>
+        <span className="text-foreground">Dark</span>
         <span className="text-[#fa0101]">Chat</span>
       </span>
     </span>
