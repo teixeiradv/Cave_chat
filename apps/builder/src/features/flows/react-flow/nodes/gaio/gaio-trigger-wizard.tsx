@@ -32,6 +32,10 @@ import { IgCommentPostsStoreProvider } from "@/features/ig-comments/provider/ig-
 import type { CreateIgCommentRequest } from "@/features/ig-comments/schema/action"
 import { useOnlyConnectedInstagramVariant } from "@/features/shared/comment-automation/automation-account-field"
 import { AI_MODERATION_DEFAULTS } from "@/features/shared/comment-automation/lib/ai-moderation-defaults"
+import {
+  SavedRepliesPicker,
+  TriggerTemplatePicker,
+} from "./gaio-trigger-presets"
 
 /**
  * DarkChat: the Gaio "Adicionar gatilho" flow, inside the flow editor.
@@ -418,6 +422,10 @@ export function GaioTriggerPicker({
 
                 {wizard.step === 1 ? (
                   <>
+                    <TriggerTemplatePicker
+                      onApply={(template) => patch(template)}
+                      workspaceId={workspaceId}
+                    />
                     <div>
                       <p className="font-semibold">
                         Quais palavras ou frases ativam a automação?
@@ -554,6 +562,11 @@ export function GaioTriggerPicker({
                         (ou clique em Pular) para não responder.
                       </p>
                     </div>
+                    <SavedRepliesPicker
+                      onChange={(replies) => patch({ publicReplies: replies })}
+                      replies={wizard.publicReplies}
+                      workspaceId={workspaceId}
+                    />
                     <div className="flex flex-col gap-2">
                       {wizard.publicReplies.map((reply, index) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: controlled inputs; replies have no id and may repeat
