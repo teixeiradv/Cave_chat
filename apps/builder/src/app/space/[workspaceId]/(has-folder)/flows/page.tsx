@@ -7,6 +7,7 @@ import { FlowsTable } from "@/features/flows/flows-table"
 import { listFlowsRSC } from "@/features/flows/queries"
 import {
   countFlowsByStatus,
+  listFlowRunStatsByFlowIds,
   listFlowTriggersByFlowIds,
 } from "@/features/flows/queries/flow-list-extras"
 import { listFlowsSearchParams } from "@/features/flows/schema/query"
@@ -43,6 +44,12 @@ export default async function FlowsPage(props: {
       ),
     ),
     countFlowsByStatus({ workspaceId, folderId, name: search.name }),
+    flowsPromise.then(({ data }) =>
+      listFlowRunStatsByFlowIds(
+        workspaceId,
+        data.map((flow) => flow.id),
+      ),
+    ),
   ])
 
   return (

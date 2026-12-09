@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto"
 import { automatedResponseService } from "@chatbotx.io/automated-response"
-import { broadcastService, contactActivityService } from "@chatbotx.io/business"
+import {
+  broadcastService,
+  contactActivityService,
+  flowListSummaryService,
+} from "@chatbotx.io/business"
 import { and, db, eq } from "@chatbotx.io/database/client"
 import { createMessageRepository } from "@chatbotx.io/database/repositories"
 import { contactsOnBroadcastsModel } from "@chatbotx.io/database/schema"
@@ -375,6 +379,25 @@ export const runFlowNode = async (
     targetType = "node"
     targetId = targetNode.id
     targetNodeId = targetNode.id
+
+    // DarkChat: a run entering the start node fresh (not a mid-node
+    // continuation) is one activation of the flow, shown in the flows list.
+    // Best effort: a failed count never blocks the flow.
+    if (targetNode.data.isStartNode && !props.startFromStepId) {
+      try {
+        await flowListSummaryService.recordRun({
+          workspaceId: conversation.workspaceId,
+          flowId: props.flowId,
+          flowVersionId: flowVersion.id,
+          conversationId: conversation.id,
+        })
+      } catch (err) {
+        logger.warn(
+          { err, flowId: props.flowId },
+          "Failed to record flow activation",
+        )
+      }
+    }
   }
 
   try {

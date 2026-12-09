@@ -11943,5 +11943,11 @@
       "description": "Deletes your account and the {count, plural, =0 {0 workspaces} one {# workspace} other {# workspaces}} you own.",
       "openSettings": "Delete account"
     }
+  },
+  "flowRunStats": {
+    "activations": "Activations",
+    "activationsHint": "How many times the automation was triggered (counted since 2026-12-09).",
+    "contacts": "Contacts",
+    "contactsHint": "How many different contacts triggered the automation (counted since 2026-10-23)."
   }
 }

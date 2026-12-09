@@ -2,7 +2,11 @@ import "server-only"
 
 import { flowListSummaryService } from "@chatbotx.io/business"
 import { logger } from "@/lib/log"
-import type { FlowStatusCounts, FlowTriggersByFlowId } from "./flow-list-types"
+import type {
+  FlowRunStatsByFlowId,
+  FlowStatusCounts,
+  FlowTriggersByFlowId,
+} from "./flow-list-types"
 
 /**
  * Trigger chips for the listed flows (one batched query per source table, see
@@ -21,6 +25,25 @@ export async function listFlowTriggersByFlowIds(
     })
   } catch (err) {
     logger.error({ err, workspaceId }, "Failed to load flow triggers")
+    return null
+  }
+}
+
+/**
+ * DarkChat: activations and distinct contacts per listed flow. `null` on
+ * failure, so the list shows "—" rather than a false zero.
+ */
+export async function listFlowRunStatsByFlowIds(
+  workspaceId: string,
+  flowIds: string[],
+): Promise<FlowRunStatsByFlowId | null> {
+  try {
+    return await flowListSummaryService.listRunStatsByFlowIds({
+      workspaceId,
+      flowIds,
+    })
+  } catch (err) {
+    logger.error({ err, workspaceId }, "Failed to load flow run stats")
     return null
   }
 }

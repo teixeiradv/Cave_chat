@@ -11943,5 +11943,11 @@
       "description": "Exclui sua conta e {count, plural, =0 {os 0 espaços de trabalho} one {o # espaço de trabalho} other {os # espaços de trabalho}} que você possui.",
       "openSettings": "Excluir conta"
     }
+  },
+  "flowRunStats": {
+    "activations": "Ativações",
+    "activationsHint": "Quantas vezes a automação foi ativada (contado a partir de 09/12/2026).",
+    "contacts": "Contatos",
+    "contactsHint": "Quantos contatos diferentes ativaram a automação (contado a partir de 23/10/2026)."
   }
 }

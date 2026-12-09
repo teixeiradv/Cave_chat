@@ -48,6 +48,7 @@ import { FlowsTableToolbarActions } from "./flows-table-toolbar-actions"
 import { ImportFlowDialog } from "./import-flow-dialog"
 import type { listFlowsRSC } from "./queries"
 import type {
+  FlowRunStatsByFlowId,
   FlowStatusCounts,
   FlowTriggersByFlowId,
 } from "./queries/flow-list-types"
@@ -60,6 +61,7 @@ type FlowsTableProps = {
       Awaited<ReturnType<typeof listFlowsRSC>>,
       FlowTriggersByFlowId | null,
       FlowStatusCounts | null,
+      FlowRunStatsByFlowId | null,
     ]
   >
   workspaceId: string
@@ -248,7 +250,8 @@ function FlowsTableContent({
   const router = useRouter()
   const invalidateFlows = useInvalidateFlows()
 
-  const [{ data, pageCount }, triggersByFlowId, counts] = use(promises)
+  const [{ data, pageCount }, triggersByFlowId, counts, runStatsByFlowId] =
+    use(promises)
   const [statusFilter, setStatusFilter] = useStatusFilter()
 
   const [rowAction, setRowAction] =
@@ -261,8 +264,9 @@ function FlowsTableContent({
         locale,
         invalidateFlows,
         triggersByFlowId,
+        runStatsByFlowId,
       }),
-    [t, locale, invalidateFlows, triggersByFlowId],
+    [t, locale, invalidateFlows, triggersByFlowId, runStatsByFlowId],
   )
 
   const { table } = useDataTable({

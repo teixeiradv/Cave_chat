@@ -76,7 +76,11 @@ const importService = {
 const messengerWelcomeMessageFlowService = {
   listCurrentByFlow: vi.fn(async () => []),
 }
+const flowListSummaryService = {
+  listRunStatsByFlowIds: vi.fn(async () => ({})),
+}
 vi.mock("@chatbotx.io/business", () => ({
+  flowListSummaryService,
   flowService,
   flowVersionService,
   messengerWelcomeMessageFlowService,

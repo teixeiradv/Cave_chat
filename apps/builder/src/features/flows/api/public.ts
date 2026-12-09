@@ -1,4 +1,5 @@
 import {
+  flowListSummaryService,
   flowService,
   flowVersionService,
   messengerWelcomeMessageFlowService,
@@ -130,13 +131,28 @@ export const flowsPublicRouter = {
     )
     .output(
       publicListResponse(
-        flowResource.pick({
-          id: true,
-          name: true,
-          folderId: true,
-          active: true,
-          enableInInbox: true,
-        }),
+        flowResource
+          .pick({
+            id: true,
+            name: true,
+            folderId: true,
+            active: true,
+            enableInInbox: true,
+          })
+          .extend({
+            activations: z
+              .number()
+              .int()
+              .describe(
+                "How many times the flow was started, counted since 2026-12-09.",
+              ),
+            contacts: z
+              .number()
+              .int()
+              .describe(
+                "How many different contacts ran the flow, counted since 2026-10-23.",
+              ),
+          }),
       ),
     )
     .errors(possibleErrorsOnFindingResource)
@@ -153,7 +169,19 @@ export const flowsPublicRouter = {
         workspaceId: context.workspace.id,
         sort: input.sort ?? [{ id: "createdAt", desc: true }],
       })
-      return { data: data.map(toPublicFlowListItem), pageCount }
+      // Same lookup as the builder's flows list (activations and contacts).
+      const stats = await flowListSummaryService.listRunStatsByFlowIds({
+        workspaceId: context.workspace.id,
+        flowIds: data.map((flow) => flow.id),
+      })
+      return {
+        data: data.map((flow) => ({
+          ...toPublicFlowListItem(flow),
+          activations: stats[flow.id]?.activations ?? 0,
+          contacts: stats[flow.id]?.contacts ?? 0,
+        })),
+        pageCount,
+      }
     }),
 
   get: workspaceTokenAuthAPI

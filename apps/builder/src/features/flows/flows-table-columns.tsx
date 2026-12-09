@@ -52,6 +52,8 @@ import {
 import { updateFlowAction } from "./actions/update-flow-action"
 import { downloadFlowExport } from "./lib/download-flow-export"
 import type {
+  FlowRunStats,
+  FlowRunStatsByFlowId,
   FlowTriggerSummary,
   FlowTriggersByFlowId,
 } from "./queries/flow-list-types"
@@ -66,6 +68,8 @@ type GetColumnsProps = {
   locale: string
   /** `null` when the trigger lookup failed: show no chip rather than a wrong one. */
   triggersByFlowId: FlowTriggersByFlowId | null
+  /** `null` when the stats lookup failed: show "—" rather than a false zero. */
+  runStatsByFlowId: FlowRunStatsByFlowId | null
 }
 
 export function getFlowColumns({
@@ -74,6 +78,7 @@ export function getFlowColumns({
   locale,
   invalidateFlows,
   triggersByFlowId,
+  runStatsByFlowId,
 }: GetColumnsProps): ColumnDef<FlowResource>[] {
   return [
     {
@@ -161,6 +166,48 @@ export function getFlowColumns({
         label: t("fields.status.label"),
       },
       size: 140,
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      id: "activations",
+      header: () => (
+        <FlowStatHeader
+          hint={t("flowRunStats.activationsHint")}
+          title={t("flowRunStats.activations")}
+        />
+      ),
+      cell: ({ row }) => (
+        <FlowStatValue
+          field="activations"
+          flowId={row.original.id}
+          locale={locale}
+          stats={runStatsByFlowId}
+        />
+      ),
+      meta: { label: t("flowRunStats.activations") },
+      size: 110,
+      enableSorting: false,
+      enableHiding: false,
+    },
+    {
+      id: "contacts",
+      header: () => (
+        <FlowStatHeader
+          hint={t("flowRunStats.contactsHint")}
+          title={t("flowRunStats.contacts")}
+        />
+      ),
+      cell: ({ row }) => (
+        <FlowStatValue
+          field="contacts"
+          flowId={row.original.id}
+          locale={locale}
+          stats={runStatsByFlowId}
+        />
+      ),
+      meta: { label: t("flowRunStats.contacts") },
+      size: 110,
       enableSorting: false,
       enableHiding: false,
     },
@@ -564,5 +611,40 @@ export function FlowRowActions({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+/** DarkChat: header of a usage column, with its counting rule on hover. */
+function FlowStatHeader({ title, hint }: { title: string; hint: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={<span className="cursor-help whitespace-nowrap">{title}</span>}
+      />
+      <TooltipContent>
+        <p className="max-w-60">{hint}</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/** DarkChat: one usage number of a flow; "—" when the lookup failed. */
+function FlowStatValue({
+  stats,
+  flowId,
+  field,
+  locale,
+}: {
+  stats: FlowRunStatsByFlowId | null
+  flowId: string
+  field: keyof FlowRunStats
+  locale: string
+}) {
+  if (!stats) {
+    return <span className="text-muted-foreground text-sm">—</span>
+  }
+  const value = stats[flowId]?.[field] ?? 0
+  return (
+    <span className="text-sm tabular-nums">{value.toLocaleString(locale)}</span>
   )
 }

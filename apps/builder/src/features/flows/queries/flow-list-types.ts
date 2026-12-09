@@ -1,4 +1,6 @@
 export type {
+  FlowRunStats,
+  FlowRunStatsByFlowId,
   FlowTriggerKind,
   FlowTriggerSummary,
   FlowTriggersByFlowId,

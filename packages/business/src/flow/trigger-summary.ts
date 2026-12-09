@@ -1,5 +1,6 @@
 import {
   flowRepository,
+  flowRunStatsRepository,
   flowTriggerLinkRepository,
 } from "@chatbotx.io/database/repositories"
 
@@ -24,6 +25,10 @@ export type FlowTriggerSummary = {
 }
 
 export type FlowTriggersByFlowId = Record<string, FlowTriggerSummary[]>
+
+/** DarkChat: how many times each flow started and how many contacts ran it. */
+export type FlowRunStats = { activations: number; contacts: number }
+export type FlowRunStatsByFlowId = Record<string, FlowRunStats>
 
 const keywordsOf = (raw: unknown): { any: boolean; keywords: string[] } => {
   const value = raw as { type?: string; value?: string[] } | null
@@ -91,6 +96,43 @@ export const flowListSummaryService = {
       })
     }
     return result
+  },
+
+  /**
+   * DarkChat: activations (every start of the flow, counted since this was
+   * deployed) and distinct contacts (since contact activity tracking began)
+   * per flow. Flows never run get no entry.
+   */
+  async listRunStatsByFlowIds(input: {
+    workspaceId: string
+    flowIds: string[]
+  }): Promise<FlowRunStatsByFlowId> {
+    const [activations, contacts] = await Promise.all([
+      flowRunStatsRepository.countActivationsByFlowIds(input),
+      flowRunStatsRepository.countContactsByFlowIds(input),
+    ])
+    const result: FlowRunStatsByFlowId = {}
+    for (const row of activations) {
+      const key = String(row.flowId)
+      result[key] ??= { activations: 0, contacts: 0 }
+      result[key].activations = Number(row.total)
+    }
+    for (const row of contacts) {
+      const key = String(row.flowId)
+      result[key] ??= { activations: 0, contacts: 0 }
+      result[key].contacts = Number(row.total)
+    }
+    return result
+  },
+
+  /** DarkChat: records one start of a flow (one activation). */
+  async recordRun(input: {
+    workspaceId: string
+    flowId: string
+    flowVersionId: string
+    conversationId: string | null
+  }): Promise<void> {
+    await flowRunStatsRepository.recordRun(input)
   },
 
   /** Total and active flows in a folder (and name search). */
