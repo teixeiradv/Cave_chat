@@ -20,6 +20,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   PlusIcon,
+  Trash2Icon,
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
@@ -329,6 +330,7 @@ export function GaioTriggerPicker({
   flowName,
   editTrigger,
   onEditClose,
+  onDeleteTrigger,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -338,6 +340,8 @@ export function GaioTriggerPicker({
   /** Opens the wizard on this existing trigger (edit mode). */
   editTrigger?: FlowTrigger | null
   onEditClose?: () => void
+  /** Asks the card to confirm and delete the trigger being edited. */
+  onDeleteTrigger?: (trigger: FlowTrigger) => void
 }) {
   const router = useRouter()
   const onlyConnected = useOnlyConnectedInstagramVariant()
@@ -355,6 +359,9 @@ export function GaioTriggerPicker({
   useEffect(() => {
     if (editTrigger) {
       setWizard(wizardFromTrigger(editTrigger))
+    } else {
+      // Edit target gone (closed or deleted): close the edit panel.
+      setWizard((current) => (current?.editing ? null : current))
     }
   }, [editTrigger])
 
@@ -775,15 +782,28 @@ export function GaioTriggerPicker({
               </div>
 
               <div className="flex items-center justify-between border-t p-4">
-                <Button
-                  aria-label="Voltar"
-                  disabled={wizard.step === 1}
-                  onClick={() => patch({ step: wizard.step - 1 })}
-                  size="icon"
-                  variant="secondary"
-                >
-                  <ChevronLeftIcon />
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button
+                    aria-label="Voltar"
+                    disabled={wizard.step === 1}
+                    onClick={() => patch({ step: wizard.step - 1 })}
+                    size="icon"
+                    variant="secondary"
+                  >
+                    <ChevronLeftIcon />
+                  </Button>
+                  {wizard.editing && editTrigger && onDeleteTrigger ? (
+                    <Button
+                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      disabled={isPending}
+                      onClick={() => onDeleteTrigger(editTrigger)}
+                      variant="ghost"
+                    >
+                      <Trash2Icon />
+                      Excluir gatilho
+                    </Button>
+                  ) : null}
+                </div>
                 {isLastStep ? (
                   <Button
                     disabled={!canGoOn || isPending}

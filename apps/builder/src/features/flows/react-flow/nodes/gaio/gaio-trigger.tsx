@@ -5,12 +5,14 @@ import {
   ChevronRightIcon,
   MessageCircleIcon,
   PlusIcon,
+  Trash2Icon,
   TriangleAlertIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 import { useInboxListState } from "@/features/inboxes/provider/inbox-hook"
 import { type FlowTrigger, useFlowTriggers } from "../../flow-triggers-context"
+import { DeleteTriggerDialog } from "./gaio-trigger-delete"
 import {
   GaioTriggerPicker,
   isTriggerEditableInWizard,
@@ -59,6 +61,7 @@ export const GaioTriggerCard = () => {
   const { inboxes, status } = useInboxListState()
   const [connectionDialogOpen, setConnectionDialogOpen] = useState(false)
   const [editing, setEditing] = useState<FlowTrigger | null>(null)
+  const [deleting, setDeleting] = useState<FlowTrigger | null>(null)
   if (!value) {
     return null
   }
@@ -149,28 +152,42 @@ export const GaioTriggerCard = () => {
                 </>
               )
               const rowClass =
-                "flex w-full items-center gap-2 rounded-lg bg-muted px-3 py-2.5 text-start text-sm transition hover:bg-accent"
+                "flex min-w-0 flex-1 items-center gap-2 rounded-lg px-3 py-2.5 text-start text-sm"
               // Same wizard as "Adicionar gatilho", prefilled; types it cannot
               // show (comments that tag people) keep the full form.
-              return isTriggerEditableInWizard(trigger) ? (
-                <button
-                  className={rowClass}
+              return (
+                <div
+                  className="group flex items-center rounded-lg bg-muted transition hover:bg-accent"
                   key={trigger.id}
-                  onClick={() => setEditing(trigger)}
-                  type="button"
                 >
-                  {content}
-                </button>
-              ) : (
-                <Link
-                  className={rowClass}
-                  href={`${base}/ig-comments/${trigger.id}`}
-                  key={trigger.id}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {content}
-                </Link>
+                  {isTriggerEditableInWizard(trigger) ? (
+                    <button
+                      className={rowClass}
+                      onClick={() => setEditing(trigger)}
+                      type="button"
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <Link
+                      className={rowClass}
+                      href={`${base}/ig-comments/${trigger.id}`}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      {content}
+                    </Link>
+                  )}
+                  <button
+                    aria-label="Excluir gatilho"
+                    className="me-1.5 shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
+                    onClick={() => setDeleting(trigger)}
+                    title="Excluir gatilho"
+                    type="button"
+                  >
+                    <Trash2Icon className="size-4" />
+                  </button>
+                </div>
               )
             })
           )}
@@ -205,9 +222,16 @@ export const GaioTriggerCard = () => {
         editTrigger={editing}
         flowId={flowId}
         flowName={flowName}
+        onDeleteTrigger={(trigger) => setDeleting(trigger)}
         onEditClose={() => setEditing(null)}
         onOpenChange={setConnectionDialogOpen}
         open={connectionDialogOpen}
+        workspaceId={workspaceId}
+      />
+      <DeleteTriggerDialog
+        onDeleted={() => setEditing(null)}
+        onOpenChange={(next) => (next ? null : setDeleting(null))}
+        trigger={deleting}
         workspaceId={workspaceId}
       />
     </div>
