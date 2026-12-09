@@ -4026,6 +4026,24 @@ describe("processCommentAutomation multi-text public reply", () => {
     expect(delays).toEqual([0, 3000, 6000])
   })
 
+  test("instagram draws ONE of the texts instead of sending them all", async () => {
+    mockFindActiveAutomations.mockResolvedValue([
+      buildAutomation({ publicReply: multiText }),
+    ])
+    mockContactVariableReplaceAll.mockImplementation(
+      ({ text }: { text: string }) => Promise.resolve(text),
+    )
+
+    await processCommentAutomation(
+      buildJobData({ integrationType: "instagram" }) as any,
+    )
+
+    expect(mockMessageCreate).toHaveBeenCalledTimes(1)
+    expect(["first", "second", "third"]).toContain(
+      mockMessageCreate.mock.calls[0]?.[0].text,
+    )
+  })
+
   test("counts as ONE reply: a single analytics event for the whole set", async () => {
     mockFindActiveAutomations.mockResolvedValue([
       buildAutomation({ publicReply: multiText }),

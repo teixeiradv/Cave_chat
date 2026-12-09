@@ -163,10 +163,17 @@ export async function executePublicReply(
   }
 
   if (publicReply.type === "text") {
-    const texts = resolveReplyTexts(publicReply)
-    if (texts.length === 0) {
+    const allTexts = resolveReplyTexts(publicReply)
+    if (allTexts.length === 0) {
       return null
     }
+    // DarkChat: on Instagram the texts are alternatives — ONE is drawn per
+    // comment (several replies under one comment read as spam). Other
+    // channels keep the upstream "send every text" behavior.
+    const texts =
+      ctx.channelType === "instagram" || ctx.channelType === "instagramFacebook"
+        ? [allTexts[Math.floor(Math.random() * allTexts.length)] as string]
+        : allTexts
 
     // Variables are resolved once for the whole set — they describe the
     // contact, not the message, and one lookup per text would be N round trips
