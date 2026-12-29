@@ -724,10 +724,12 @@ describe("applyContactFilter", () => {
       }),
     )
     expect(unread.sql).toContain('EXISTS (SELECT 1 FROM "Conversation"')
-    expect(unread.sql).toContain('"Conversation"."lastActivityAt" IS NOT NULL')
+    expect(unread.sql).toContain(
+      '"Conversation"."contactRepliedAt" IS NOT NULL',
+    )
     expect(unread.sql).toContain('"Conversation"."agentLastReadAt" IS NULL')
     expect(unread.sql).toContain(
-      '"Conversation"."lastActivityAt" > "Conversation"."agentLastReadAt"',
+      '"Conversation"."contactRepliedAt" > "Conversation"."agentLastReadAt"',
     )
 
     const unreplied = renderContactWhere(
