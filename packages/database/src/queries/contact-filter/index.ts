@@ -795,7 +795,7 @@ function buildConditionWhere(
     case "unread":
       return buildExistsBooleanWhere(
         conversationExists,
-        sql`${conversationModel.lastActivityAt} IS NOT NULL AND (${conversationModel.agentLastReadAt} IS NULL OR ${conversationModel.lastActivityAt} > ${conversationModel.agentLastReadAt})`,
+        sql`${conversationModel.contactRepliedAt} IS NOT NULL AND (${conversationModel.agentLastReadAt} IS NULL OR ${conversationModel.contactRepliedAt} > ${conversationModel.agentLastReadAt})`,
         operator,
         value,
       )
